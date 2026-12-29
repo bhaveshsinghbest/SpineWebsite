@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "node scripts/check-deploy-config.mjs && npm run build",
+  "outputDirectory": "dist/frontend/browser",
+  "regions": ["sin1"],
+  "functions": {
+    "api/website.mjs": {
+      "memory": 1024,
+      "maxDuration": 60,
+      "includeFiles": "dist/frontend/server/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://spinewebsite.onrender.com/api/:path*" },
+    { "source": "/uploads/:path*", "destination": "https://spinewebsite.onrender.com/uploads/:path*" },
+    { "source": "/sitemap.xml", "destination": "https://spinewebsite.onrender.com/sitemap.xml" },
+    { "source": "/sitemap-index.xml", "destination": "https://spinewebsite.onrender.com/sitemap-index.xml" },
+    { "source": "/robots.txt", "destination": "https://spinewebsite.onrender.com/robots.txt" },
+    { "source": "/llms.txt", "destination": "https://spinewebsite.onrender.com/llms.txt" },
+    { "source": "/:path*", "destination": "/api/website?__path=:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/(chunk|main|polyfills|styles)-(.*)\\.(js|css)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ]
+}

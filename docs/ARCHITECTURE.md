@@ -1,17 +1,25 @@
 # Architecture
 
 ```
-Browser ──HTTPS──▶ Nginx ──▶ Angular SSR server (Node/Express, :4200)
-                               │  • renders pages with data from the API
-                               │  • 301 redirects (legacy URLs) + trailing-slash URLs
-                               │  • security headers, compression, static files
-                               └─/api, /uploads, /sitemap.xml, /robots.txt, /llms.txt─▶ Express API (:4000)
-                                                                                      │  routes → controllers → services
-                                                                                      │  auth, RBAC, validation, rate limits
-                                                                                      └─ Drizzle ORM ─▶ PostgreSQL
+Browser ──HTTPS──▶ Website: Angular SSR server (Node/Express)
+                     │  • renders pages with data from the API
+                     │  • 301 redirects (legacy URLs) + trailing-slash URLs
+                     │  • security headers, compression, static files
+                     └─/api, /uploads, /sitemap.xml, /robots.txt, /llms.txt─▶ Express API
+                                                                            │  routes → controllers → services
+                                                                            │  auth, RBAC, validation, rate limits
+                                                                            └─ Drizzle ORM ─▶ PostgreSQL
 ```
 
-There is one public origin. The website server proxies the API, so the browser never calls another domain. During server rendering, data requests go straight to the API (`API_INTERNAL_URL`), and the responses are embedded in the page, so the browser does not fetch them again.
+There is one public origin, so the browser never calls another domain. During server rendering, data requests go straight to the API (`API_INTERNAL_URL`), and the responses are embedded in the page, so the browser does not fetch them again.
+
+The forwarding of API paths happens in different places depending on where the site runs:
+
+| Hosting | Website | Forwarding of the API paths | API | Database |
+|---|---|---|---|---|
+| Production ([DEPLOY.md](DEPLOY.md)) | Vercel: static files on the CDN, pages from the Function `frontend/api/website.mjs` | Vercel rewrites in `frontend/vercel.json` | Render | Neon |
+| Self-hosted ([DEPLOYMENT.md](DEPLOYMENT.md)) | Node server on :4200 behind Nginx | The website server's own proxy | :4000 | PostgreSQL |
+| Local development | `ng serve` on :4200 | Angular dev-server proxy | :4000 | PGlite or PostgreSQL |
 
 ## Frontend: `frontend/`
 

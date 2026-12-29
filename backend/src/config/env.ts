@@ -25,6 +25,8 @@ const schema = z
     PASSWORD_RESET_MINUTES: z.coerce.number().int().min(5).max(24 * 60).default(30),
     /** Secret mixed into the anonymous daily visitor hash (dashboard visitor statistics). */
     VISITOR_HASH_SECRET: z.string().default('spine-advisory-visitors'),
+    /** Shared with the website server (Vercel): its server-side data requests skip the general rate limit. Empty = off. */
+    INTERNAL_API_KEY: z.string().default('').refine((v) => !v || v.length >= 24, 'INTERNAL_API_KEY must be at least 24 characters'),
     COOKIE_SECURE: bool.default(false),
     TRUST_PROXY: z.coerce.number().int().min(0).default(1),
     SMTP_HOST: z.string().default(''),

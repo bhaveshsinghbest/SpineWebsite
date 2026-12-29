@@ -7,7 +7,7 @@
     "dev:api": "npm --prefix backend run dev",
     "dev:web": "npm --prefix frontend start",
     "build": "npm --prefix backend run build && npm --prefix frontend run build",
-    "render:build": "npm --prefix backend ci --include=dev && npm --prefix backend run build && npm --prefix frontend ci --include=dev && npm --prefix frontend run build",
+    "render:build": "npm --prefix backend ci --include=dev && npm --prefix backend run build",
     "render:start": "node scripts/render-start.mjs",
     "test": "npm --prefix backend test",
     "test:e2e": "node tests/e2e.cjs",

@@ -1,7 +1,8 @@
 // Production web server for the Angular website (server-side rendering).
 // - Security headers (Helmet: CSP, HSTS, frame and content-type protections) and compression
 // - 301 redirects for every legacy URL (managed in the admin panel) and the trailing-slash URL convention
-// - Proxies /api, /uploads and the SEO files (sitemap, robots, llms) to the Express API
+// - Proxies /api, /uploads and the SEO files (sitemap, robots, llms) to the Express API (local and single-server
+//   setups; on Vercel these paths are forwarded to the Render API by vercel.json before they reach this server)
 // - Serves the static build with long-lived caching, then renders pages with Angular SSR
 import { AngularNodeAppEngine, createNodeRequestHandler, isMainModule, writeResponseToNodeResponse } from '@angular/ssr/node';
 import compression from 'compression';
@@ -15,10 +16,12 @@ const API = (process.env['API_INTERNAL_URL'] || 'http://localhost:4000').replace
 const isProd = process.env['NODE_ENV'] === 'production';
 
 // Host names the site answers to: the build-time list in angular.json, plus NG_ALLOWED_HOSTS (comma-separated)
-// and, on Render, the service's own address (RENDER_EXTERNAL_HOSTNAME, set by Render automatically).
+// and, on Vercel, the deployment's own addresses (production, branch and per-deployment URLs, set by Vercel).
 const allowedHosts = [
   ...(process.env['NG_ALLOWED_HOSTS'] ?? '').split(','),
-  process.env['RENDER_EXTERNAL_HOSTNAME'] ?? '',
+  process.env['VERCEL_PROJECT_PRODUCTION_URL'] ?? '',
+  process.env['VERCEL_BRANCH_URL'] ?? '',
+  process.env['VERCEL_URL'] ?? '',
 ]
   .map((h) => h.trim().replace(/^https?:\/\//i, '').replace(/[/:].*$/, '').toLowerCase())
   .filter(Boolean);
@@ -82,7 +85,8 @@ async function loadRedirects() {
   if (Date.now() - redirectsLoadedAt < 5 * 60_000) return;
   redirectsLoadedAt = Date.now();
   try {
-    const res = await fetch(`${API}/api/redirects`);
+    const key = process.env['INTERNAL_API_KEY'];
+    const res = await fetch(`${API}/api/redirects`, { headers: key ? { 'X-Internal-Key': key } : {} });
     if (!res.ok) return;
     const rows = (await res.json()) as { from: string; to: string; status: number }[];
     redirectMap = new Map(rows.map((r) => [normalise(r.from), { to: r.to, status: r.status }]));

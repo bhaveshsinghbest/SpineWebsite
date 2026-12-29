@@ -2,7 +2,7 @@
 
 The site runs as three services: **PostgreSQL**, the **API** (`backend`, port 4000) and the **website** (`frontend` SSR server, port 4200), behind **Nginx** for HTTPS. Only the website needs to be reachable through Nginx; the API stays private.
 
-For hosting on **Render** (one web service, managed PostgreSQL, persistent disk), follow [DEPLOY-RENDER.md](DEPLOY-RENDER.md) instead.
+For the hosted setup (website on **Vercel**, API on **Render**, database on **Neon**), follow [DEPLOY.md](DEPLOY.md) instead.
 
 ## Environments
 

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { eq, sql } from 'drizzle-orm';
 import { connect, db, disconnect, migrateDb } from '../src/config/db.ts';
 import { env } from '../src/config/env.ts';
-import { adminUsers, media } from '../src/models/schema.ts';
+import { adminUsers, media, sectors } from '../src/models/schema.ts';
 import { hashPassword } from '../src/utils/password.ts';
 import { createApp } from '../src/app.ts';
 
@@ -43,6 +43,8 @@ beforeAll(async () => {
     { username: ADMIN.username, email: ADMIN_EMAIL, name: 'Admin', role: 'admin', passwordHash: await hashPassword(ADMIN.password) },
     { username: EDITOR.username, email: 'editor@test.local', name: 'Editor', role: 'editor', passwordHash: await hashPassword(EDITOR.password) },
   ]);
+  // The enquiry form only accepts a published sector (or "Other").
+  await db().insert(sectors).values([{ kind: 'sector' as const, slug: 'roads-highways', title: 'Roads & Highways', shortTitle: 'Roads & Highways', icon: 'add_road', tag: 'Tag', metaDescription: 'Meta', summary: 'Summary', answer: 'Answer' }, { kind: 'sector' as const, slug: 'ports-airports', title: 'Ports, Airports & Connectivity', shortTitle: 'Ports & Airports', icon: 'add_road', tag: 'Tag', metaDescription: 'Meta', summary: 'Summary', answer: 'Answer' }]);
   app = createApp();
 });
 afterAll(disconnect);
@@ -178,6 +180,19 @@ describe('public forms', () => {
     const res = await request(app).post('/api/enquiries').send({ ...enquiry, email: 'not-an-email', phone: 'x' });
     expect(res.status).toBe(400);
     expect(Object.keys(res.body.error.details)).toEqual(expect.arrayContaining(['email', 'phone']));
+  });
+
+  it('accepts only a published sector or "Other" as the enquiry sector', async () => {
+    const bad = await request(app).post('/api/enquiries').send({ ...enquiry, area: 'Semiconductors' });
+    expect(bad.status).toBe(400);
+    expect(bad.body.error.details.area).toBeDefined();
+    expect((await request(app).post('/api/enquiries').send({ ...enquiry, area: '' })).status).toBe(400);
+    expect((await request(app).post('/api/enquiries').send({ ...enquiry, name: 'Other Sector', area: 'other' })).status).toBe(201);
+    expect((await request(app).post('/api/enquiries').send({ ...enquiry, name: 'Short Title', area: 'Ports & Airports' })).status).toBe(201);
+    const admin = await signIn(ADMIN);
+    const rows = (await admin.get('/api/admin/enquiries')).body.data as { name: string; area: string }[];
+    expect(rows.find((r) => r.name === 'Other Sector')?.area).toBe('Other');
+    expect(rows.find((r) => r.name === 'Short Title')?.area).toBe('Ports, Airports & Connectivity');
   });
 
   it('silently drops honeypot submissions', async () => {

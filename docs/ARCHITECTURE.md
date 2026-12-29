@@ -30,9 +30,9 @@ There is one public origin. The website server proxies the API, so the browser n
 - `src/routes`: public, auth and admin routers. `src/controllers`: HTTP handling. `src/services`: business logic and queries. `src/validators`: Zod schemas. `src/middleware`: auth, RBAC, CSRF, rate limits, uploads, errors. `src/models/schema.ts`: Drizzle schema. `src/config`: environment and database.
 - **Generic CRUD** (`services/crud.service.ts` + `services/resources.ts`): every admin-managed type, including nested children (service items, sections, FAQs), is saved in one transaction.
 - **REST API**:
-  - Public: `GET /api/site`, `/practices[/:slug]`, `/collections/{sectors|industries|strategic-pillars}[/:slug]`, `/team/:slug`, `/articles[/:slug]`, `/faqs`, `/jobs`, `/testimonials`, `/redirects`, `/health`; `POST /api/enquiries`, `/api/applications`.
+  - Public: `GET /api/site`, `/practices[/:slug]`, `/collections/sectors[/:slug]` (the former Industries and Strategic Pillars were merged into Sectors; their old URLs redirect), `/team/:slug`, `/articles[/:slug]`, `/faqs`, `/jobs`, `/testimonials`, `/redirects`, `/health`; `POST /api/enquiries`, `/api/applications`.
   - Auth: `POST /api/auth/login`, `/logout`, `/change-password`; `GET /api/auth/me`.
-  - Admin (`/api/admin/...`): CRUD for practices, sectors, team, clients, associates, offices, articles, jobs, testimonials and redirects; content blocks; enquiries; applications (with CV download); media; users; activity; dashboard. Lists support `page`, `pageSize`, `q` (search) and `status` filters.
+  - Admin (`/api/admin/...`): CRUD for practices, sectors, projects, team, clients, associates, offices, articles, jobs, testimonials and redirects; content blocks; enquiries; applications (with CV download); media; users; activity; dashboard. Lists support `page`, `pageSize`, `q` (search) and `status` filters.
 - **SEO files** come from the database: `/sitemap.xml` (every published page with `lastmod`), `/robots.txt` and `/llms.txt`.
 - **Email**: Nodemailer notifies the firm of new enquiries and applications. Without SMTP settings, emails are logged instead of sent.
 

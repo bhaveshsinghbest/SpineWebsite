@@ -1,7 +1,8 @@
 import type { Practice } from './types';
 
 // The five practices of Spine Advisory. Item ids are the old WordPress URL
-// slugs and drive redirects: do not rename them. The old private-equity, venture-capital and
+// slugs and drive redirects: do not rename them. Project management is one service (Engineering → PMC & PMUs);
+// the former Information Technology practice was refocused on Digital Infrastructure (company profile). The old private-equity, venture-capital and
 // angle-investment pages now redirect to the single 'investment' item.
 
 export const practices: Practice[] = [
@@ -92,15 +93,15 @@ export const practices: Practice[] = [
         ],
       },
       {
-        id: 'pmc',
-        title: 'Project Management Consultancy (PMC)',
+        id: 'concession-agreements',
+        title: 'Contracts & Concession Agreements',
         description:
-          'Project management support to authorities and developers through the pre-construction and construction phases. The PMC role covers planning and scheduling, monitoring of physical and financial progress, coordination among contractors, consultants and government departments, review of contractor claims and payments, and structured reporting to management so that delays and cost overruns are identified and addressed early.',
+          'Drafting and review of model concession agreements, contracts and legal schedules for PPP and EPC projects. Spine customises concession terms to the needs of each sector — risk allocation, payment mechanisms, performance standards and termination provisions — and has drafted model concession agreements and bid documents adopted by central logistics programmes.',
         deliverables: [
-          'Project master schedule',
-          'Monthly progress reports',
-          'Payment and claims review',
-          'Risk and issue register',
+          'Model concession agreement',
+          'Contract and legal schedules',
+          'Sector-specific concession terms',
+          'Responses to bidder queries',
         ],
       },
       {
@@ -444,14 +445,14 @@ export const practices: Practice[] = [
       },
       {
         id: 'project-management-consulting',
-        title: 'Project Management Consulting',
+        title: 'Project Management Consultancy & PMUs',
         description:
-          'Technical project management for owners and developers during design and construction. Spine sets up the project control framework, reviews contractor work programmes, monitors progress, quality and safety, manages design interfaces and coordinates approvals with statutory bodies. Regular reporting gives management an accurate view of schedule, cost and emerging technical risk so that corrective action can be taken in time.',
+          'One project management service for authorities, owners and developers from pre-construction to completion: project planning and scheduling, cost management (budgets, estimates and monitoring), risk management, quality assurance, stakeholder coordination, and progress monitoring and reporting. Spine deploys technical and financial experts in on-site and remote Project Management and Monitoring Units (PMUs) that track KPIs, resolve bottlenecks and coordinate multi-agency tasks, and reviews contractor programmes, claims and payments so that delays and cost overruns are addressed early.',
         deliverables: [
-          'Project control framework',
-          'Work programme review',
-          'Progress and quality reports',
-          'Interface and approvals tracker',
+          'Project master schedule and control framework',
+          'Monthly progress and cost reports',
+          'Risk and issue register',
+          'Claims and payment review',
         ],
       },
       {
@@ -522,82 +523,51 @@ export const practices: Practice[] = [
     ],
   },
   {
-    slug: 'technology',
-    title: 'Information Technology',
-    icon: 'terminal',
+    slug: 'digital-infrastructure',
+    title: 'Digital Infrastructure',
+    icon: 'lan',
     metaDescription:
-      'Enterprise applications, ERP, industrial automation, mobile solutions and MIS analytics for infrastructure operators, toll systems and project authorities.',
+      'Planning, costing and structuring of optical fibre (OFC) corridors, intelligent transport systems and digital command centres for India’s infrastructure.',
     summary:
-      'Technology and automation solutions that give infrastructure operators and authorities reliable data, controls and visibility across their assets.',
+      'Planning, costing and structuring of OFC corridors, intelligent transport systems and command centres, integrated with transport infrastructure.',
     answer:
-      'Information Technology and Automation at Spine Advisory delivers enterprise applications, ERP, industrial automation, mobile solutions and management information systems for infrastructure and industrial organisations. The practice combines domain knowledge of projects, toll operations and finance with software delivery, so that systems reflect how the business actually works and produce information management can act on.',
-    tags: ['Enterprise Applications', 'MIS & Analytics', 'Automation'],
+      'Digital Infrastructure at Spine Advisory covers the planning, costing and structuring of optical fibre cable (OFC) corridors, intelligent transport systems (ITS) and digital command centres. The practice prepares DPRs and concession models and integrates digital assets with broader infrastructure projects, including HAM-based structuring of OFC projects aligned with highway development.',
+    tags: ['OFC Corridors', 'Intelligent Transport Systems', 'Command Centres'],
     items: [
       {
-        id: 'enterprise-application-development',
-        title: 'Enterprise Application Development',
+        id: 'ofc-corridors',
+        title: 'Optical Fibre Cable (OFC) Corridors',
         description:
-          'Design and development of business applications for project monitoring, finance, procurement, contract management and asset management. Spine gathers requirements with business users, designs the data model and workflows, develops and tests the application, and supports deployment and user training. Where an ERP is in place or planned, applications are integrated with it rather than duplicating its functions.',
-        deliverables: [
-          'Business requirements specification',
-          'Solution architecture and design',
-          'Tested application release',
-          'User training and documentation',
-        ],
+          'Planning, costing and structuring of OFC corridors along highways, expressways and other transport corridors. Spine prepares DPRs and concession models for OFC projects, including Hybrid Annuity Model structuring aligned with highway development, so that the digital corridor is planned and procured together with the road it follows.',
+        deliverables: ['OFC corridor DPR', 'Capital cost estimate', 'Concession and revenue model', 'Bid documents'],
       },
       {
-        id: 'industrial-automation',
-        title: 'Industrial Automation',
+        id: 'intelligent-transport-systems',
+        title: 'Intelligent Transport Systems (ITS)',
         description:
-          'Automation of operational processes in infrastructure and industrial facilities, including toll plazas, plant operations and field data capture. Spine assesses existing systems, defines automation requirements, and integrates field devices, control systems and enterprise software so that operational data flows reliably to the people who need it. The aim is reduced manual intervention, fewer errors and better audit trails.',
-        deliverables: [
-          'Automation requirements study',
-          'System integration design',
-          'Implementation and commissioning support',
-          'Operations handover documentation',
-        ],
+          'Advisory on ITS for highways and urban transport: surveillance, signage, traffic and incident management and asset monitoring. Spine plans and costs the ICT components, defines how they integrate with the civil works and operations of the corridor, and structures their procurement within the wider project.',
+        deliverables: ['ITS concept and component plan', 'Cost estimate', 'Integration requirements', 'Procurement structure'],
       },
       {
-        id: 'mobility',
-        title: 'Mobility',
+        id: 'command-centres',
+        title: 'Command & Control Centres',
         description:
-          'Mobile applications that extend enterprise systems to field staff, site engineers and managers. Typical uses include site inspection and progress reporting with geo-tagged photographs, attendance and resource tracking, approvals on the move and access to dashboards. Applications are designed to work under intermittent connectivity common on project sites, synchronising data with central systems once a connection is available.',
-        deliverables: [
-          'Mobile application design',
-          'Android and iOS applications',
-          'Offline data synchronisation',
-          'Integration with enterprise systems',
-        ],
-      },
-      {
-        id: 'analytics-mis',
-        title: 'Analytics & MIS',
-        description:
-          'Management information systems and analytics that consolidate data from projects, operations and finance into consistent reports and dashboards. For organisations managing multi-state highway packages, toll operations or large project portfolios, Spine defines key performance indicators, builds data pipelines from source systems and designs dashboards that present physical progress, revenue, cost and compliance in a single view.',
-        deliverables: [
-          'KPI framework',
-          'Data integration pipelines',
-          'Management dashboards',
-          'Periodic MIS reports',
-        ],
+          'Planning, costing and structuring of digital command centres for smart city and highway digitisation programmes. The work covers the functions the centre must perform, the field systems that feed it, phasing and capital cost, and the delivery and operations model, so that real-time monitoring supports smart operations and connected mobility.',
+        deliverables: ['Functional requirements', 'Capital and operating cost estimate', 'Delivery and operations model', 'DPR'],
       },
     ],
     faqs: [
       {
-        q: 'What kind of MIS does Spine Advisory build for infrastructure organisations?',
-        a: 'Spine builds management information systems that consolidate physical progress, financial, revenue and compliance data across projects into a single reporting layer. For highway portfolios spread across several states, this means standardised KPIs, automated data collection from sites and toll systems, and dashboards that let senior management compare packages and identify issues without relying on manually compiled spreadsheets.',
+        q: 'What does Spine Advisory do in digital infrastructure?',
+        a: 'Spine Advisory advises on the planning, costing and structuring of optical fibre cable corridors, intelligent transport systems and digital command centres. Its scope includes DPR preparation, concession modelling and integration with broader infrastructure projects. The firm has supported OFC rollout along national expressways with an investment scope of more than ₹1,000 crore.',
       },
       {
-        q: 'Does Spine Advisory implement ERP systems?',
-        a: 'Spine supports ERP programmes by defining business requirements, redesigning processes and integrating ERP with other enterprise and field applications. Drawing on its accounting and operations practice, the team ensures that controls, approval hierarchies and reporting needs are reflected in the configuration, and that project and toll data flow correctly into the financial records.',
+        q: 'How can an OFC project be structured under the Hybrid Annuity Model?',
+        a: 'An OFC project can be structured under the Hybrid Annuity Model by pairing it with highway development: the authority funds part of the capital cost during construction and pays the balance as annuities over the operations period, while the corridor’s right of way is shared with the highway. This aligns the fibre rollout with the road programme and spreads the public outlay over time.',
       },
       {
-        q: 'How do mobile applications help on infrastructure project sites?',
-        a: 'Mobile applications help by capturing progress, inspections and resource data at the point of work, with photographs and location stamps that improve reliability. This reduces delays and errors in manual reporting. Applications designed for offline use store data on the device where connectivity is poor and synchronise it with central systems once a network is available.',
-      },
-      {
-        q: 'Why combine domain advisory with technology delivery?',
-        a: 'Combining domain advisory with technology delivery produces systems that reflect real business processes, contractual obligations and control requirements. A software team without infrastructure finance or project experience often builds what is specified rather than what is needed. Spine\'s consultants and developers work together, so requirements are tested against practice before they are built.',
+        q: 'Why integrate digital infrastructure with transport projects?',
+        a: 'Integrating digital infrastructure with transport projects lowers cost and disruption, because ducts, fibre, ITS equipment and power can be built with the civil works instead of being retrofitted. It also lets operators run the corridor with real-time monitoring, incident management and asset data from the first day of operations.',
       },
     ],
   },

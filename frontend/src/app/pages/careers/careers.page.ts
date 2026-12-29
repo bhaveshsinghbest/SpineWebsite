@@ -33,9 +33,9 @@ export class CareersPage extends PageBase<JobOpening[]> {
     return n ? `${n} open position${n > 1 ? 's' : ''}` : 'No open positions right now';
   });
   readonly culture = [
-    { icon: 'school', title: 'Learn across disciplines', text: 'Work beside Chartered Accountants, MBAs and engineers, and build judgement across finance, engineering and risk.' },
+    { icon: 'school', title: 'Learn across disciplines', text: 'Work beside engineers, economists and finance professionals, and build judgement across finance, engineering and project delivery.' },
     { icon: 'groups', title: 'Direct access to leadership', text: 'Partner-led mandates mean you work closely with the firm’s leaders from the first briefing to delivery.' },
-    { icon: 'domain', title: 'Work that matters', text: 'Contribute to highways, ports, transit, industrial and urban projects that shape India’s growth.' },
+    { icon: 'domain', title: 'Work that matters', text: 'Contribute to highways, ropeways, logistics parks, ports and metro projects that shape India’s growth.' },
     { icon: 'favorite', title: 'A caring environment', text: 'We demonstrate care and concern for every individual, and every employee participates in the success of the firm.' },
   ];
   readonly steps = [

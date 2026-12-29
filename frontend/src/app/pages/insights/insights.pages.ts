@@ -57,7 +57,7 @@ export class InsightsPage extends PageBase<Paged<Article>> {
   protected meta(_s: Site, d: Paged<Article>) {
     return {
       title: 'Insights & Policy Briefs',
-      description: "Spine Advisory policy briefs on PPP concessions, highway HAM risk, port modernisation and India's semiconductor incentives — for officials, developers and investors.",
+      description: 'Spine Advisory policy briefs on PPP concessions, highway HAM risk allocation and port modernisation — for government officials, developers and investors.',
       schema: [
         breadcrumbs(this.crumbs),
         { '@type': 'CollectionPage', name: 'Insights & Policy Briefs', hasPart: d.data.map((a) => ({ '@type': 'Article', headline: a.title, url: abs(`/insights/${a.slug}/`), datePublished: a.published })) },

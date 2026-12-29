@@ -205,10 +205,12 @@ export const clients = pgTable('clients', {
   shortName: varchar('short_name', { length: 40 }).notNull(),
   name: varchar('name', { length: 200 }).notNull(),
   logoUrl: varchar('logo_url', { length: 300 }),
+  /** 'government' (public authorities, ministries, PSUs) or 'private'. Government clients are listed first. */
+  segment: varchar('segment', { length: 20 }).notNull().default('private'),
   sortOrder: integer('sort_order').notNull().default(0),
   status: publishStatus('status').notNull().default('published'),
   ...timestamps,
-});
+}, (t) => [check('clients_segment', sql`${t.segment} IN ('government', 'private')`)]);
 
 export const associates = pgTable('associates', {
   id: serial('id').primaryKey(),
@@ -345,6 +347,8 @@ export const projects = pgTable('projects', {
   client: varchar('client', { length: 200 }),
   location: varchar('location', { length: 160 }),
   projectValue: varchar('project_value', { length: 80 }),
+  /** Role of Spine Advisory on the project (e.g. transaction advisor, PMC). */
+  advisoryRole: varchar('advisory_role', { length: 300 }),
   startedOn: date('started_on', { mode: 'string' }),
   completedOn: date('completed_on', { mode: 'string' }),
   summary: text('summary').notNull(),

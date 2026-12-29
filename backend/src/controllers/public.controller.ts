@@ -2,17 +2,21 @@ import type { Request, Response } from 'express';
 import { z } from 'zod';
 import * as pub from '../services/public.service.ts';
 import { recordPageView } from '../services/tracking.service.ts';
+import { notFound } from '../utils/http-error.ts';
 
-const kinds = { sectors: 'sector', industries: 'industry', 'strategic-pillars': 'pillar' } as const;
-const kindParam = z.enum(['sectors', 'industries', 'strategic-pillars']).transform((k) => kinds[k]);
+/** Sectors are the only collection: the former Industries and Strategic Pillars were merged into them. */
+const kindParam = (kind: unknown): 'sector' => {
+  if (kind !== 'sectors') throw notFound('Page');
+  return 'sector';
+};
 const slugParam = z.string().regex(/^[a-z0-9-]{1,120}$/);
 
 export const site = async (_req: Request, res: Response) => { res.json(await pub.getSite()); };
 export const practices = async (_req: Request, res: Response) => { res.json(await pub.getPractices()); };
 export const practice = async (req: Request, res: Response) => { res.json(await pub.getPractice(slugParam.parse(req.params.slug))); };
-export const sectors = async (req: Request, res: Response) => { res.json(await pub.getSectors(kindParam.parse(req.params.kind))); };
+export const sectors = async (req: Request, res: Response) => { res.json(await pub.getSectors(kindParam(req.params.kind))); };
 export const sector = async (req: Request, res: Response) => {
-  res.json(await pub.getSector(kindParam.parse(req.params.kind), slugParam.parse(req.params.slug)));
+  res.json(await pub.getSector(kindParam(req.params.kind), slugParam.parse(req.params.slug)));
 };
 export const teamMember = async (req: Request, res: Response) => { res.json(await pub.getTeamMember(slugParam.parse(req.params.slug))); };
 export const articles = async (req: Request, res: Response) => {
@@ -25,15 +29,11 @@ export const articles = async (req: Request, res: Response) => {
 };
 export const article = async (req: Request, res: Response) => { res.json(await pub.getArticle(slugParam.parse(req.params.slug))); };
 export const faqHub = async (_req: Request, res: Response) => {
-  const [practices, industries, sectors, pillars, articles] = await Promise.all([
-    pub.getPractices(), pub.getSectors('industry'), pub.getSectors('sector'), pub.getSectors('pillar'), pub.getAllArticleFaqs(),
-  ]);
+  const [practices, sectors, articles] = await Promise.all([pub.getPractices(), pub.getSectors('sector'), pub.getAllArticleFaqs()]);
   res.json([
     ...practices.map((p) => ({ title: p.title, href: `/services/${p.slug}/`, faqs: p.faqs })),
-    ...industries.map((x) => ({ title: x.title, href: `/industries/${x.slug}/`, faqs: x.faqs })),
     ...sectors.map((x) => ({ title: x.title, href: `/sectors/${x.slug}/`, faqs: x.faqs })),
-    ...pillars.map((x) => ({ title: x.title, href: `/strategic-pillars/${x.slug}/`, faqs: x.faqs })),
-    ...articles.map((a) => ({ title: a.category, href: `/insights/${a.slug}/`, faqs: a.faqs })),
+    ...articles.map((a) => ({ title: a.title, href: `/insights/${a.slug}/`, faqs: a.faqs })),
   ].filter((g) => g.faqs.length));
 };
 export const jobs = async (_req: Request, res: Response) => { res.json(await pub.getOpenJobs()); };

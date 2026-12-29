@@ -1,58 +1,70 @@
 import type { Sector } from './types';
 
-// Core infrastructure sectors. Content describes what Spine Advisory offers;
-// it deliberately makes no claims about specific past mandates or outcomes.
+// Sectors (main menu → Sectors). One consolidated list: the former Industries and the Green Energy pillar
+// are now sectors, Manufacturing is part of Real Estate & Industrial Townships and Urban Infrastructure is
+// part of Urban Transport & Metro. Figures and project claims come from the company profile only; the
+// descriptive sections explain the sector and the advisory offered and make no further claims.
 
 export const sectors: Sector[] = [
   {
     slug: 'roads-highways',
     title: 'Roads & Highways',
-    shortTitle: 'Roads',
+    shortTitle: 'Roads & Highways',
     icon: 'add_road',
-    tag: 'NH & State Highways',
+    tag: 'NHAI & MoRTH',
     banner: 'roads',
     metaDescription:
-      'Transaction advisory, traffic studies, DPRs and HAM, BOT and EPC structuring for national and state highway projects in India.',
+      'Consultants for 150+ highway projects under NHAI and MoRTH: HAM, EPC and BOT structuring, feasibility studies, DPRs and bid process management.',
     summary:
-      'Structuring, bidding, engineering and lifecycle support for highway projects under HAM, BOT and EPC models.',
+      'Project structuring, feasibility studies, DPRs and bid process management for national and state highways and expressways under HAM, EPC and BOT.',
     answer:
-      'Spine Advisory supports highway developers, contractors and authorities across the project lifecycle, from traffic studies and feasibility to bid management, financial closure and operations. The firm structures and evaluates projects under the Hybrid Annuity Model, BOT (Toll and Annuity) and EPC, and provides toll revenue audits, annuity reconciliation and dispute support once projects are in operation.',
+      'Spine Advisory is a consultant for over 150 projects across national and state highways and expressways, and has supported more than ₹20,000 crore of project value through technical and financial advisory. The firm supports project structuring, feasibility studies, DPR preparation and bid process management, with advisory that spans pre-construction planning to post-award contract oversight and implementation.',
     highlights: [
-      'Bid process management and financial modelling for HAM, BOT-Toll, BOT-Annuity and EPC projects',
-      'Traffic surveys, demand forecasting and toll revenue assessment',
-      'Feasibility studies, DPRs, detailed design and proof checking',
-      'Toll revenue audits and HAM annuity reconciliation',
-      'Claims, change-of-scope and dispute support under concession agreements',
+      'Consultants for 150+ projects across national and state highways and expressways',
+      '₹20,000+ crore of project value supported through technical and financial advisory',
+      'Empanelled consultants for HAM, EPC, BOT and other projects under NHAI and MoRTH',
+      'Traffic analysis, risk allocation and commercial structuring',
+      'Pre-construction planning through post-award contract oversight',
     ],
     sections: [
+      {
+        heading: 'Sector context',
+        body: [
+          'India’s highway network is expanding rapidly under Bharatmala and PM Gati Shakti to boost connectivity and logistics efficiency. EPC, Hybrid Annuity (HAM) and BOT projects form the backbone of national and state-level highway development.',
+        ],
+      },
+      {
+        heading: 'Spine Advisory’s role',
+        body: [
+          'We support project structuring, feasibility studies, DPR preparation and bid process management. Our advisory spans pre-construction planning to post-award contract oversight and implementation, and we are empanelled as consultants for HAM, EPC, BOT and other projects under NHAI and the Ministry of Road Transport and Highways.',
+        ],
+        bullets: [
+          'Deep familiarity with HAM, EPC, DBFOT and hybrid PPP frameworks',
+          'Traffic analysis, risk allocation and commercial structuring',
+          'Feasibility studies and detailed project reports',
+          'Bid process management and post-award contract management',
+        ],
+      },
       {
         heading: 'Choosing and structuring the procurement model',
         body: [
           'The choice between EPC, Hybrid Annuity and BOT determines who carries construction, traffic and financing risk, and therefore what a bidder must price. Under HAM, the authority pays 40 per cent of the bid project cost during construction and the balance is recovered through semi-annual annuities with interest, which shifts traffic risk away from the concessionaire but makes cost of debt and construction efficiency decisive.',
-          'Spine Advisory builds bid-stage financial models that test equity returns, debt sizing and annuity cash flows against realistic construction schedules, so that developers bid on numbers they can finance and deliver. For authorities, the firm assesses which model suits a given corridor, prepares bid documents and supports evaluation, so that the procurement route reflects traffic certainty, fiscal capacity and market appetite.',
+          'For authorities, Spine assesses which model suits a given corridor, prepares bid documents and supports evaluation, so that the procurement route reflects traffic certainty, fiscal capacity and market appetite. For developers, bid-stage financial models test equity returns, debt sizing and annuity cash flows against realistic construction schedules.',
         ],
       },
       {
-        heading: 'Traffic studies and engineering inputs',
+        heading: 'Impact',
         body: [
-          'Toll-based projects stand or fall on traffic. The firm undertakes classified traffic volume counts, origin-destination surveys, axle-load surveys and willingness-to-pay assessments, and converts them into growth-adjusted demand forecasts that lenders and independent engineers can review. On the engineering side, Spine prepares feasibility reports and DPRs, carries out detailed design and proof checking of highway and structure designs, and undertakes road safety audits at design and operation stages.',
-        ],
-        bullets: [
-          'Classified traffic volume and origin-destination surveys',
-          'Toll plaza location and diversion analysis',
-          'Pavement and structure design review',
-          'Road safety audits',
-        ],
-      },
-      {
-        heading: 'Construction, operations and concession management',
-        body: [
-          'After financial close, value is protected or lost through concession management. Spine provides project management consultancy and construction supervision, and supports concessionaires in tracking milestones, change-of-scope claims and completion certification. For operating assets, the firm conducts toll revenue audits that reconcile transaction data with collections, and reconciles HAM annuity, interest and O&M payments against concession terms. Where differences arise, Spine prepares the financial analysis and documentation that underpin claims, conciliation and arbitration.',
+          'Spine Advisory is a consultant for over 150 projects across national and state highways and expressways, and has supported more than ₹20,000 crore of project value through technical and financial advisory.',
         ],
       },
     ],
-    relatedPractices: ['consulting', 'engineering', 'operations-risk', 'investment-banking'],
+    relatedPractices: ['consulting', 'engineering', 'investment-banking', 'operations-risk'],
     faqs: [
+      {
+        q: 'What highway work does Spine Advisory do?',
+        a: 'Spine Advisory is a consultant for over 150 projects across national and state highways and expressways, including HAM, EPC and BOT projects under NHAI and MoRTH. It supports project structuring, feasibility studies, DPRs and bid process management, and has supported more than ₹20,000 crore of project value through technical and financial advisory.',
+      },
       {
         q: 'What is the Hybrid Annuity Model in Indian highway projects?',
         a: 'The Hybrid Annuity Model is a PPP structure in which the authority funds 40 per cent of the bid project cost during construction and the concessionaire funds the remaining 60 per cent. The concessionaire recovers its share through semi-annual annuities with interest, plus O&M payments, over the operations period. Toll collection remains with the authority, so the concessionaire does not carry traffic risk.',
@@ -61,204 +73,69 @@ export const sectors: Sector[] = [
         q: 'How is HAM different from BOT-Toll?',
         a: 'The main difference is who bears traffic risk. Under BOT-Toll, the concessionaire finances the project and recovers its investment from toll collections, so revenue depends on actual traffic. Under HAM, the authority collects tolls and pays the concessionaire fixed annuities, which reduces revenue uncertainty but makes construction cost, schedule and financing terms the main drivers of returns.',
       },
-      {
-        q: 'What does a toll revenue audit involve?',
-        a: 'A toll revenue audit checks whether recorded collections match the traffic that actually used the plaza. It typically reconciles electronic toll collection data, lane-wise transaction logs, exempt-vehicle records and cash deposits, and reviews system controls for leakage. The findings help concessionaires, authorities and lenders confirm revenue integrity and identify process gaps.',
-      },
-      {
-        q: 'Can Spine Advisory support disputes under a concession agreement?',
-        a: 'Yes, Spine Advisory provides the financial and technical analysis that supports claims and disputes under highway concession agreements. This includes quantifying change-of-scope and delay claims, reconciling annuity and interest payments, and preparing documentation for conciliation or arbitration. The firm works alongside the client’s legal counsel rather than in place of it.',
-      },
-    ],
-  },
-  {
-    slug: 'ports-waterways',
-    title: 'Ports & Waterways',
-    shortTitle: 'Ports',
-    icon: 'directions_boat',
-    tag: 'Sagarmala Initiative',
-    banner: 'ports',
-    metaDescription:
-      'Advisory for port modernisation, berth concessions, coastal economic zones and inland waterway terminals under Sagarmala in India.',
-    summary:
-      'Feasibility, PPP structuring and transaction support for berths, terminals, coastal economic zones and inland waterway hubs.',
-    answer:
-      'Spine Advisory advises port authorities, terminal operators and investors on port modernisation, berth and terminal concessions, and inland waterway projects. The firm prepares feasibility studies and financial models, manages PPP bid processes, and assesses projects in the context of Sagarmala, Coastal Economic Zones and the Major Port Authorities Act, 2021.',
-    highlights: [
-      'Feasibility and traffic studies for berths, terminals and port-led industrial clusters',
-      'PPP structuring and bid process management for berth concessions',
-      'Advisory on Coastal Economic Zones and port-linked logistics',
-      'Inland waterway terminal and multimodal hub assessment',
-    ],
-    sections: [
-      {
-        heading: 'Port modernisation and berth concessions',
-        body: [
-          'Capacity additions at major ports are largely delivered through PPP concessions for berths and terminals, governed by model concession agreements and the tariff framework that applies to the port. Bidders must form a view on cargo mix, hinterland competition, revenue share and capital phasing well before the bid date. Spine prepares cargo traffic assessments, techno-economic feasibility reports and bid-stage financial models, and supports authorities and bidders through RFQ, RFP and evaluation stages.',
-        ],
-      },
-      {
-        heading: 'Sagarmala and Coastal Economic Zones',
-        body: [
-          'The Sagarmala programme aims to promote port-led development by modernising ports, improving port connectivity, supporting port-linked industrialisation and developing coastal communities. Coastal Economic Zones are a central element, linking ports with industrial clusters in their hinterland. The firm helps state agencies and developers assess the economic case for port-linked industrial parks, last-mile road and rail connectivity, and the phasing and financing of shared infrastructure within these zones.',
-        ],
-      },
-      {
-        heading: 'Governance under the Major Port Authorities Act',
-        body: [
-          'The Major Port Authorities Act, 2021 replaced the Major Port Trusts Act, 1963 and gave boards of major port authorities greater autonomy, including over tariff setting for their services and the framework for PPP projects. This changes how concessionaires negotiate commercial terms and how authorities plan capital programmes. Spine supports authorities and operators in reviewing commercial structures, tariff assumptions and contract terms under the new framework.',
-        ],
-      },
-      {
-        heading: 'Inland waterways and multimodal terminals',
-        body: [
-          'The National Waterways Act, 2016 declared 111 national waterways, and the Inland Waterways Authority of India is developing terminals and fairways on priority routes. Viable inland water transport depends on assured draught, terminal efficiency and road or rail links at both ends. Spine assesses cargo potential, terminal configuration and operator models for inland waterway hubs, and evaluates how they integrate with rail, road and coastal shipping.',
-        ],
-      },
-    ],
-    relatedPractices: ['consulting', 'engineering', 'investment-banking'],
-    faqs: [
-      {
-        q: 'What is the Sagarmala programme?',
-        a: 'Sagarmala is the Government of India’s flagship programme for port-led development, administered by the Ministry of Ports, Shipping and Waterways. It covers port modernisation and new port development, port connectivity by road, rail and waterways, port-linked industrialisation including Coastal Economic Zones, and coastal community development. Projects are delivered through central agencies, states, port authorities and private partners.',
-      },
-      {
-        q: 'What changed under the Major Port Authorities Act, 2021?',
-        a: 'The Major Port Authorities Act, 2021 replaced the Major Port Trusts Act, 1963 and converted major port trusts into port authorities with more autonomous boards. Boards can set tariffs for their own services and assets, and PPP operators can set tariffs based on market conditions within the concession framework. The Act also provides for an adjudicatory board to address disputes.',
-      },
-      {
-        q: 'How does Spine Advisory help with a berth concession bid?',
-        a: 'Spine Advisory helps bidders and authorities by preparing cargo traffic studies, techno-economic feasibility and bid-stage financial models for berth concessions. For bidders, the firm tests revenue share, capital phasing and financing assumptions against realistic throughput. For authorities, it supports bid documentation, evaluation and transaction management through to award.',
-      },
-      {
-        q: 'Are inland waterway terminals commercially viable?',
-        a: 'Inland waterway terminals can be viable where there is assured navigable draught, steady bulk or container cargo and efficient road or rail connections at both ends. Viability is weaker on routes with seasonal draught or fragmented cargo. A feasibility study should test cargo commitments, operating costs and modal competition before an operator model is chosen.',
-      },
-    ],
-  },
-  {
-    slug: 'railways',
-    title: 'Railways',
-    shortTitle: 'Railways',
-    icon: 'train',
-    tag: 'Freight Corridors',
-    banner: 'railways',
-    metaDescription:
-      'Advisory for DFC feeder routes, Gati Shakti Cargo Terminals, private sidings and station redevelopment projects in India.',
-    summary:
-      'Feasibility, structuring and engineering support for freight terminals, DFC-linked infrastructure and station redevelopment.',
-    answer:
-      'Spine Advisory helps logistics operators, industrial users and public agencies plan and structure rail-linked infrastructure. The firm assesses freight terminals and sidings under the Gati Shakti Cargo Terminal policy, evaluates feeder connectivity to the Dedicated Freight Corridors, and supports station redevelopment projects with commercial, financial and engineering analysis.',
-    highlights: [
-      'Feasibility and financial models for Gati Shakti Cargo Terminals and private sidings',
-      'Demand assessment for DFC feeder and connectivity projects',
-      'Commercial and real estate analysis for station redevelopment',
-      'Detailed engineering, proof checking and PMC for rail-linked works',
-    ],
-    sections: [
-      {
-        heading: 'Dedicated Freight Corridors and feeder connectivity',
-        body: [
-          'The Eastern and Western Dedicated Freight Corridors, built by DFCCIL, create high-capacity freight paths that free capacity on the existing network. The benefit to shippers depends on how well terminals, sidings and feeder routes connect industrial clusters to the corridors. Spine assesses cargo catchments, modal shift potential and the economics of feeder connectivity, helping developers and agencies decide where rail-linked logistics capacity makes commercial sense.',
-        ],
-      },
-      {
-        heading: 'Gati Shakti Cargo Terminals and private sidings',
-        body: [
-          'Indian Railways’ Gati Shakti Multi-Modal Cargo Terminal policy simplified the process for building cargo terminals on railway or private land, replacing earlier private freight terminal and siding policies. Investors must still evaluate land, connectivity charges, traffic guarantees and operating costs carefully. The firm prepares techno-economic feasibility reports, financial models and approval documentation, and supports detailed design and construction supervision of terminal and siding works.',
-        ],
-        bullets: [
-          'Cargo demand and catchment analysis',
-          'Terminal layout and capacity assessment',
-          'Capital cost, tariff and return analysis',
-          'Approval documentation and engineering review',
-        ],
-      },
-      {
-        heading: 'Station redevelopment',
-        body: [
-          'Station redevelopment programmes aim to upgrade passenger facilities and, in many cases, use surplus railway land for commercial development. The commercial case depends on the local real estate market, phasing of construction around live operations, and the structure under which development rights are granted. Spine provides market assessment, development-mix analysis, financial modelling and transaction support for station redevelopment and associated commercial projects.',
-        ],
-      },
-    ],
-    relatedPractices: ['consulting', 'engineering', 'investment-banking'],
-    faqs: [
-      {
-        q: 'What is a Gati Shakti Cargo Terminal?',
-        a: 'A Gati Shakti Cargo Terminal is a rail-linked freight terminal developed under Indian Railways’ Gati Shakti Multi-Modal Cargo Terminal policy. The policy allows terminals to be built on railway or non-railway land by private or public parties, with a simplified approval process. It replaced earlier private freight terminal and private siding policies to encourage investment in rail-linked cargo handling.',
-      },
-      {
-        q: 'How do Dedicated Freight Corridors benefit industrial users?',
-        a: 'Dedicated Freight Corridors benefit industrial users by offering freight-only rail paths with higher axle loads, longer trains and more predictable transit times. The benefit reaches a plant or warehouse only if it is connected through a siding, terminal or feeder route, so location and last-mile connectivity decisions determine how much value a user can capture.',
-      },
-      {
-        q: 'What does a feasibility study for a rail cargo terminal cover?',
-        a: 'A rail cargo terminal feasibility study covers cargo demand, terminal location, layout and capacity, capital and operating costs, and expected tariffs and returns. It also reviews rail connectivity, land, statutory approvals and competing road or terminal options. The output is a bankable assessment that supports the investment decision and the application to the railway authorities.',
-      },
-      {
-        q: 'Does Spine Advisory provide engineering services for railway projects?',
-        a: 'Yes, Spine Advisory provides engineering services for rail-linked projects, including feasibility studies, detailed design, proof checking, project management consultancy and construction supervision. These services are typically combined with financial and commercial analysis so that the engineering solution and the business case are developed together.',
-      },
     ],
   },
   {
     slug: 'metro-transit',
-    title: 'Metro & Urban Transit',
-    shortTitle: 'Metro',
+    title: 'Urban Transport & Metro',
+    shortTitle: 'Urban Transport & Metro',
     icon: 'subway',
     tag: 'Urban Mobility',
     banner: 'metro',
     metaDescription:
-      'Advisory for metro rail, RRTS and LRT projects in India: feasibility, TOD, fare and non-fare revenue, PPP structuring and PMC.',
+      'Metro corridor planning, station area development, DPRs, financial models and concession structuring: 50+ km of metro advisory and ₹5,000+ crore of projects.',
     summary:
-      'Planning, financial structuring and revenue strategy for metro, RRTS and light rail systems.',
+      'Metro corridor planning, station area development, cost estimation, DPRs, financial models and concession structuring for urban transport.',
     answer:
-      'Spine Advisory supports urban transit agencies and private partners on metro rail, regional rapid transit and light rail projects. The firm prepares feasibility and financial analyses, develops fare and non-fare revenue strategies including transit-oriented development, and structures PPP components consistent with the Metro Rail Policy, 2017.',
+      'Spine Advisory advises on metro corridor planning, station area development and cost estimation, with support that includes DPRs, financial models, concession structuring and bid design. The firm has supported the design and planning of over 50 km of metro advisory projects and advised on more than ₹5,000 crore of metro and urban mobility projects, including Pune Metro Lines 4 and 5 and the Mumbai–Navi Mumbai airport metro (Line 8).',
     highlights: [
-      'Feasibility, ridership and alternatives analysis for Metro, RRTS and LRT',
-      'Transit-oriented development and value capture assessment',
-      'Fare and non-fare revenue strategy',
-      'PPP structuring and bid process management for transit components',
-      'PMC and construction supervision support',
+      'Design and planning support for over 50 km of metro advisory projects',
+      '₹5,000+ crore of metro and urban mobility projects advised',
+      'Elevated and underground metro systems, including interchange stations',
+      'Station area development and transit-oriented development',
+      'Smart City mobility planning and transit infrastructure packaging',
     ],
     sections: [
       {
-        heading: 'Choosing the right mode',
+        heading: 'Sector context',
         body: [
-          'Not every corridor needs a full metro. Metro rail, RRTS, light rail, Metrolite, Metro Neo and bus rapid transit serve different demand levels, trip lengths and budgets. The Metro Rail Policy, 2017 requires an alternatives analysis and a demonstrated economic case before central assistance is considered. Spine undertakes ridership assessments and alternatives analyses that compare capital cost, operating cost and economic return across modes, so that agencies select a system the city can sustain.',
+          'Metro systems, urban transit hubs and station redevelopment are reshaping urban mobility. Transit-oriented development, multi-modal integration and metro rail expansion are central to Smart City initiatives.',
         ],
       },
       {
-        heading: 'Fare and non-fare revenue',
+        heading: 'Spine Advisory’s role',
         body: [
-          'Most urban transit systems do not recover full costs from fares, which makes non-fare revenue and value capture central to financial sustainability. Advertising, retail, property development, parking and station naming rights can contribute meaningfully if planned at the design stage rather than added later. The firm builds revenue models that combine fare policy, ridership ramp-up and non-fare streams, and tests them against operating and debt service obligations.',
-        ],
-      },
-      {
-        heading: 'Transit-oriented development and value capture',
-        body: [
-          'The National Transit Oriented Development Policy, 2017 and the Value Capture Finance Policy Framework encourage cities to concentrate development around transit corridors and to capture part of the resulting increase in land value. Tools include higher floor area ratios, betterment levies and land monetisation. Spine assesses real estate potential along corridors, quantifies value capture options and helps agencies structure development partnerships around stations and depots.',
+          'We advise on metro corridor planning, station area development and cost estimation. Support includes DPRs, financial models, concession structuring and bid design.',
         ],
         bullets: [
-          'Station-area market assessment',
-          'Additional FAR and betterment levy analysis',
-          'Land monetisation and development partnership structuring',
+          'Experience in elevated and underground metro systems, including interchange stations',
+          'Exposure to Smart City mobility planning and transit infrastructure packaging',
+          'Cost estimation and financial modelling',
+          'Concession structuring and bid design',
+        ],
+      },
+      {
+        heading: 'Transit-oriented development and station areas',
+        body: [
+          'The National Transit Oriented Development Policy, 2017 and the Value Capture Finance Policy Framework encourage cities to concentrate development around transit corridors and to capture part of the resulting increase in land value, through higher floor area ratios, betterment levies and land monetisation. Spine assesses development potential around stations and urban transit hubs and structures station area development alongside the transit project.',
+        ],
+      },
+      {
+        heading: 'Impact',
+        body: [
+          'Spine Advisory has supported the design and planning of over 50 km of metro advisory projects and advised on more than ₹5,000 crore of metro and urban mobility projects.',
         ],
       },
     ],
     relatedPractices: ['consulting', 'engineering', 'investment-banking'],
     faqs: [
       {
+        q: 'What metro work does Spine Advisory do?',
+        a: 'Spine Advisory advises on metro corridor planning, station area development, cost estimation, DPRs, financial models, concession structuring and bid design. It has supported the design and planning of over 50 km of metro advisory projects and advised on more than ₹5,000 crore of metro and urban mobility projects, including Pune Metro Lines 4 and 5 and the Mumbai–Navi Mumbai airport metro (Line 8).',
+      },
+      {
         q: 'What does the Metro Rail Policy, 2017 require for new projects?',
         a: 'The Metro Rail Policy, 2017 requires new metro proposals seeking central assistance to include an alternatives analysis, a comprehensive mobility plan, and an assessment of economic returns. It makes a PPP component mandatory for central assistance, encourages transit-oriented development and value capture, and emphasises last-mile connectivity and multimodal integration with other public transport.',
-      },
-      {
-        q: 'What is non-fare revenue in a metro system?',
-        a: 'Non-fare revenue is income a metro system earns from sources other than passenger tickets. Common streams include advertising, retail and kiosk leasing, property development on station and depot land, parking, telecom and utility right-of-way, and station naming rights. Planning these streams at the design stage usually yields more than retrofitting them after the system opens.',
-      },
-      {
-        q: 'How is RRTS different from a metro?',
-        a: 'RRTS is designed for longer regional trips at higher speeds, while a metro serves shorter trips within a city. Regional rapid transit systems, such as the Delhi–Meerut corridor, have wider station spacing and higher design speeds to connect a metropolitan core with satellite towns. The planning, ridership and financing analysis therefore differs from an intra-city metro.',
       },
       {
         q: 'How can transit-oriented development help fund a metro?',
@@ -267,61 +144,511 @@ export const sectors: Sector[] = [
     ],
   },
   {
-    slug: 'urban-infrastructure',
-    title: 'Urban Infrastructure',
-    shortTitle: 'Urban',
-    icon: 'location_city',
-    tag: 'Smart Cities',
-    banner: 'urban',
+    slug: 'railways',
+    title: 'Railways & Intermodal Stations',
+    shortTitle: 'Railways',
+    icon: 'train',
+    tag: 'RLDA & Intermodal Stations',
+    banner: 'railways',
     metaDescription:
-      'Advisory for water supply, municipal solid waste, wastewater recycling and municipal bonds for Indian cities and urban local bodies.',
+      'Railway land and intermodal station advisory: RLDA financial and marketing consultants and transaction advisor for intermodal stations at Ajni (Nagpur) and Katra.',
     summary:
-      'Project structuring, PPP advisory and financing support for water, waste and municipal infrastructure.',
+      'Transaction, financial and marketing advisory for railway land, station sites and intermodal stations.',
     answer:
-      'Spine Advisory helps urban local bodies, state agencies and private operators plan and finance municipal infrastructure. The firm structures water supply, municipal solid waste and wastewater recycling projects, prepares feasibility and financial analyses, and supports cities in accessing market finance, including municipal bonds.',
+      'Spine Advisory is empanelled with the Rail Land Development Authority (RLDA) as financial and marketing consultants for various sites of Indian Railways, and is an exclusive transaction advisor for intermodal stations, including the Ajni (Nagpur) and Katra intermodal stations. The firm combines planning, financial structuring and bid process management for rail-linked and station-area developments.',
     highlights: [
-      'Feasibility and PPP structuring for water supply and sewerage projects',
-      'Municipal solid waste management project advisory',
-      'Wastewater recycling and reuse business models',
-      'Credit readiness and municipal bond advisory',
+      'Financial and marketing consultants for various Indian Railways sites (RLDA)',
+      'Transaction advisor for intermodal stations at Ajni (Nagpur) and Katra',
+      'Feasibility, financial modelling and bid process management',
+      'Commercial development of railway land and station areas',
     ],
     sections: [
       {
-        heading: 'Water supply and wastewater',
+        heading: 'Spine Advisory’s role',
         body: [
-          'AMRUT 2.0 focuses on universal water supply coverage and sewerage in mission cities, while Namami Gange has used the Hybrid Annuity Model to procure sewage treatment plants with long-term operations obligations. These programmes have made performance-linked contracts more common in the urban water sector. Spine prepares feasibility studies and DPRs, evaluates procurement options such as EPC with O&M, HAM and performance-based contracts, and models tariffs and operating costs for water and wastewater projects.',
+          'Spine Advisory is empanelled with the Rail Land Development Authority as financial and marketing consultants for various sites of Indian Railways, and acts as an exclusive transaction advisor for intermodal stations — hubs that bring rail, road and city transport together at one location.',
+        ],
+        bullets: [
+          'Intermodal Station, Ajni (Nagpur)',
+          'Intermodal Station, Katra',
+          'Financial and marketing advisory for railway sites',
         ],
       },
       {
-        heading: 'Municipal solid waste and recycled water',
+        heading: 'Railway land and station redevelopment',
         body: [
-          'Swachh Bharat Mission (Urban) 2.0 has shifted attention from collection to processing, legacy waste remediation and resource recovery. Waste projects succeed when tipping fees, offtake for compost, refuse-derived fuel or power, and land availability are secured before award. Treated wastewater is increasingly sold to industry and power plants. Spine assesses demand, pricing and offtake contracts for recycled water and structures projects so that revenue risk sits with the party best able to manage it.',
+          'Station redevelopment programmes aim to upgrade passenger facilities and, in many cases, use surplus railway land for commercial development. The commercial case depends on the local real estate market, phasing of construction around live operations, and the structure under which development rights are granted. Spine provides market assessment, development-mix analysis, financial modelling and bid process management for such sites.',
         ],
       },
       {
-        heading: 'Municipal finance and bonds',
+        heading: 'Rail-linked logistics',
         body: [
-          'Municipal bonds, regulated by SEBI’s framework for issue and listing of municipal debt securities, give cities access to capital markets for revenue-generating projects. Issuers need a credit rating, credible project pipelines and sound accounts, and in some cases may qualify for central incentives linked to issuance. Spine helps urban local bodies assess borrowing capacity, improve financial reporting and revenue collection, and prepare the project and financial documentation required for a bond issue.',
+          'Indian Railways’ Gati Shakti Multi-Modal Cargo Terminal policy simplified the process for building cargo terminals on railway or private land. Investors must still evaluate land, connectivity charges, traffic and operating costs carefully. The firm prepares techno-economic feasibility reports and financial models for rail-linked terminals as part of its logistics and multi-modal advisory.',
         ],
       },
     ],
-    relatedPractices: ['consulting', 'engineering', 'investment-banking', 'technology'],
+    relatedPractices: ['consulting', 'investment-banking', 'engineering'],
     faqs: [
       {
-        q: 'What are municipal bonds in India?',
-        a: 'Municipal bonds are debt securities issued by urban local bodies or their entities to raise funds for infrastructure projects. In India they are governed by SEBI regulations on the issue and listing of municipal debt securities. Issuers typically need a credit rating, audited accounts and identified projects, and repayment is often supported by escrowed revenue streams.',
+        q: 'What is an intermodal station?',
+        a: 'An intermodal station is a transport hub where several modes — typically rail, bus, metro, taxis and private vehicles — meet at one location with integrated circulation, parking and passenger facilities. It shortens transfers between modes and often includes commercial development that helps fund the facility.',
       },
       {
-        q: 'How is the Hybrid Annuity Model used in sewage treatment projects?',
-        a: 'The Hybrid Annuity Model has been used under Namami Gange to procure sewage treatment plants with long-term operations. The authority pays part of the capital cost during construction and the balance through annuities linked to performance over the operations period. This ties the operator’s payments to plant performance rather than to construction completion alone.',
+        q: 'What does Spine Advisory do for the Rail Land Development Authority?',
+        a: 'Spine Advisory is empanelled with the Rail Land Development Authority (RLDA) as financial and marketing consultants for various sites of Indian Railways. The work covers market assessment, financial analysis and the marketing of railway land and station sites for commercial development.',
       },
       {
-        q: 'What makes a municipal solid waste project bankable?',
-        a: 'A municipal solid waste project is bankable when its revenue streams and inputs are reliable and contractually secured. Key factors include assured waste quantity and quality, a committed tipping fee with payment security, offtake agreements for compost, refuse-derived fuel or power, allotted land and clear environmental approvals. Weakness in any of these usually shows up as delay or default.',
+        q: 'What is a Gati Shakti Cargo Terminal?',
+        a: 'A Gati Shakti Cargo Terminal is a rail-linked freight terminal developed under Indian Railways’ Gati Shakti Multi-Modal Cargo Terminal policy. The policy allows terminals to be built on railway or non-railway land by private or public parties, with a simplified approval process, to encourage investment in rail-linked logistics.',
+      },
+    ],
+  },
+  {
+    slug: 'ports-airports',
+    title: 'Ports, Airports & Connectivity',
+    shortTitle: 'Ports & Airports',
+    icon: 'directions_boat',
+    tag: 'Port & Airport Connectivity',
+    banner: 'ports',
+    metaDescription:
+      'Planning and structuring of port access roads, airport link corridors and coastal infrastructure: consultants for Vadhvan Port and ₹4,000+ crore of port access.',
+    summary:
+      'Planning and structuring of port access roads, airport link corridors and coastal infrastructure under PPP and EPC.',
+    answer:
+      'Spine Advisory supports the planning and structuring of port access roads, airport link corridors and coastal infrastructure under PPP and EPC modes, with services that include pre-feasibility studies, model concession agreement drafting, financial modelling and stakeholder coordination. The firm is a consultant for more than ₹4,000 crore of port access and coastal corridor infrastructure, and for Vadhvan Port and its integrated connectivity projects.',
+    highlights: [
+      'Consultants for Vadhvan Port and integrated connectivity projects',
+      '₹4,000+ crore of port access and coastal corridor infrastructure',
+      'Pre-feasibility studies, MCA drafting and financial modelling',
+      'Access infrastructure planning, concession design and risk assessment',
+      'Alignment of port and airport projects with MMLP, highway and rail networks',
+    ],
+    sections: [
+      {
+        heading: 'Sector context',
+        body: [
+          'Efficient port and airport access is vital for seamless cargo movement, export growth and multimodal integration. India is focusing on last-mile linkages and intermodal facilities to strengthen logistics efficiency.',
+        ],
       },
       {
-        q: 'Can treated wastewater be a source of revenue for cities?',
-        a: 'Yes, treated wastewater can generate revenue when it is sold to industries, power plants or other bulk users under long-term offtake agreements. Viability depends on the distance to buyers, treatment quality required, pipeline costs and the price of competing freshwater sources. A demand and pricing study should precede investment in tertiary treatment and conveyance.',
+        heading: 'Spine Advisory’s role',
+        body: [
+          'We support the planning and structuring of port access roads, airport link corridors and coastal infrastructure under PPP and EPC modes. Our services include pre-feasibility studies, model concession agreement (MCA) drafting, financial modelling and stakeholder coordination.',
+        ],
+        bullets: [
+          'In-house expertise in access infrastructure planning, concession design and risk assessment',
+          'Capability to align port and airport projects with MMLP, highway and rail networks',
+        ],
+      },
+      {
+        heading: 'Key projects',
+        body: [
+          'Projects in the company profile include Vadhvan Port (project cost of more than ₹20,000 crore), the greenfield port at Bhavnapadu and Kakinada Anchorage Port.',
+        ],
+      },
+      {
+        heading: 'Impact',
+        body: [
+          'Spine Advisory is a consultant for more than ₹4,000 crore of port access and coastal corridor infrastructure, and for Vadhvan Port and its integrated connectivity projects.',
+        ],
+      },
+    ],
+    relatedPractices: ['consulting', 'engineering', 'investment-banking'],
+    faqs: [
+      {
+        q: 'What port and airport work does Spine Advisory do?',
+        a: 'Spine Advisory plans and structures port access roads, airport link corridors and coastal infrastructure under PPP and EPC, through pre-feasibility studies, model concession agreement drafting, financial modelling and stakeholder coordination. It is a consultant for Vadhvan Port and its integrated connectivity projects and for more than ₹4,000 crore of port access and coastal corridor infrastructure.',
+      },
+      {
+        q: 'What is the Sagarmala programme?',
+        a: 'Sagarmala is the Government of India’s flagship programme for port-led development, administered by the Ministry of Ports, Shipping and Waterways. It covers port modernisation and new port development, port connectivity by road, rail and waterways, port-linked industrialisation and coastal community development.',
+      },
+      {
+        q: 'Why does last-mile connectivity matter for ports and airports?',
+        a: 'Last-mile connectivity matters because a port or airport is only as efficient as the roads, rail links and logistics facilities that serve it. Congested or missing access links add time and cost to every shipment; planning them with the terminal, and integrating them with highways, rail and logistics parks, protects the value of the main investment.',
+      },
+    ],
+  },
+  {
+    slug: 'logistics-transportation',
+    title: 'Logistics & Multi-Modal Infrastructure',
+    shortTitle: 'Logistics',
+    icon: 'warehouse',
+    tag: 'MMLPs & PM Gati Shakti',
+    banner: 'logistics',
+    metaDescription:
+      'Multi-modal logistics parks, dry ports, truck terminals and warehousing: MMLPs structured across India with ₹3,500+ crore of combined investment.',
+    summary:
+      'Planning, structuring and transaction support for multi-modal logistics parks, dry ports, truck terminals and warehousing zones.',
+    answer:
+      'Spine Advisory provides planning, structuring and transaction support for logistics parks, dry ports, truck terminals and warehousing zones, covering site assessment, DPRs, financial modelling and bid process management. The firm has structured multi-modal logistics parks (MMLPs) across India — including Chennai, Bengaluru, Indore, Nashik and Patna — with a combined investment of more than ₹3,500 crore, and drafted model concession agreements and bid documents adopted by central logistics programmes.',
+    highlights: [
+      'MMLPs structured across India with ₹3,500+ crore of combined investment',
+      'Logistics parks at Chennai, Bengaluru, Indore, Nashik and Patna',
+      'Model concession agreements and bid documents adopted by central logistics programmes',
+      'HAM and lease model structuring for logistics and terminal assets',
+      'Connectivity planning with expressways and industrial corridors',
+    ],
+    sections: [
+      {
+        heading: 'Sector context',
+        body: [
+          'India’s logistics transformation is driven by multi-modal logistics parks, freight corridors and PM Gati Shakti. Integrating road, rail, port and air networks is crucial for reducing logistics cost and improving efficiency. The National Logistics Policy, 2022 works alongside the PM Gati Shakti National Master Plan to bring infrastructure planning across ministries onto a common platform.',
+        ],
+      },
+      {
+        heading: 'Spine Advisory’s role',
+        body: [
+          'We provide planning, structuring and transaction support for logistics parks, dry ports, truck terminals and warehousing zones. Our scope includes site assessment, DPRs, financial modelling and bid process management. As Programme Management Consultant for NHLML across its nationwide logistics programme, Spine also supports programme-level delivery.',
+        ],
+        bullets: [
+          'Proficiency in HAM and lease model structuring for logistics and terminal assets',
+          'Expertise in connectivity planning and integration with expressways and industrial corridors',
+        ],
+      },
+      {
+        heading: 'Multi-modal logistics parks',
+        body: [
+          'Multi-modal logistics parks combine rail, road and warehousing at a single location so that cargo can be consolidated, stored and transferred between modes efficiently. Spine has structured MMLPs at Chennai, Bengaluru, Indore, Nashik and Patna.',
+        ],
+        bullets: [
+          'Cargo catchment and demand analysis',
+          'Rail siding and road access assessment',
+          'Phasing, capital cost and tariff modelling',
+          'Bid process support for PPP logistics parks',
+        ],
+      },
+      {
+        heading: 'Impact',
+        body: [
+          'Spine has structured MMLPs across India, including in Tamil Nadu, Maharashtra and Andhra Pradesh, with a combined investment of more than ₹3,500 crore, and drafted model concession agreements and bid documents adopted by central logistics programmes.',
+        ],
+      },
+    ],
+    relatedPractices: ['consulting', 'investment-banking', 'engineering'],
+    faqs: [
+      {
+        q: 'Which logistics parks has Spine Advisory worked on?',
+        a: 'Spine Advisory has structured multi-modal logistics parks across India, including at Chennai, Bengaluru, Indore, Nashik and Patna, with a combined investment of more than ₹3,500 crore. It has also drafted model concession agreements and bid documents adopted by central logistics programmes.',
+      },
+      {
+        q: 'What is a multimodal logistics park?',
+        a: 'A multimodal logistics park is a freight facility that combines rail and road connectivity with warehousing, container handling and value-added services at one location. It allows cargo to be consolidated and moved by the most efficient mode, reducing transport cost and time. Many MMLPs in India are being developed on PPP terms.',
+      },
+      {
+        q: 'What is the National Logistics Policy, 2022?',
+        a: 'The National Logistics Policy, 2022 is the Government of India’s framework to reduce logistics costs, improve logistics performance and build a data-driven decision support system. It works alongside the PM Gati Shakti National Master Plan, which brings infrastructure planning by multiple ministries onto a common digital platform.',
+      },
+    ],
+  },
+  {
+    slug: 'ropeways-tourism',
+    title: 'Ropeways & Tourism Infrastructure',
+    shortTitle: 'Ropeways & Tourism',
+    icon: 'landscape',
+    tag: 'Parvatmala',
+    banner: 'ropeway',
+    metaDescription:
+      'Ropeway advisory under HAM and PPP: route alignment, pre-feasibility, DPRs and bid structuring for 10+ ropeways, including Sonprayag–Kedarnath and Varanasi.',
+    summary:
+      'Route alignment, pre-feasibility, DPRs and bid process structuring for passenger ropeways and tourism infrastructure.',
+    answer:
+      'Spine Advisory offers advisory on route alignment, pre-feasibility, DPRs and bid process structuring for ropeways under HAM and PPP formats, from alignment planning to commercial structuring and project packaging. The firm has provided advisory support for over 10 ropeway projects across India, such as Sonprayag–Kedarnath and Varanasi, and is Programme Management Consultant for NHLML across its nationwide ropeway programme.',
+    highlights: [
+      'Advisory support for 10+ ropeway projects across India',
+      'Programme Management Consultant for NHLML’s nationwide ropeway programme',
+      'HAM-based concession models for passenger ropeways',
+      'Route alignment, pre-feasibility studies and DPRs',
+      'Financial modelling, environmental considerations and alignment optimisation',
+    ],
+    sections: [
+      {
+        heading: 'Sector context',
+        body: [
+          'Ropeways are emerging as eco-friendly transport and tourism infrastructure in hilly, remote and heritage areas. The Parvatmala initiative and state tourism policies are accelerating cable car development.',
+        ],
+      },
+      {
+        heading: 'Spine Advisory’s role',
+        body: [
+          'We offer advisory on route alignment, pre-feasibility, DPRs and bid process structuring under HAM and PPP formats. Our role spans from alignment planning to commercial structuring and project packaging.',
+        ],
+        bullets: [
+          'Proven capability in drafting HAM-based concession models for passenger ropeways',
+          'Expertise in financial modelling, environmental considerations and alignment optimisation',
+        ],
+      },
+      {
+        heading: 'Key ropeway projects',
+        body: ['Ropeway projects listed in the company profile:'],
+        bullets: [
+          'Sonprayag – Kedarnath (9.7 km)',
+          'Hemkund Sahib (12.4 km)',
+          'Varanasi Cantt. (3.75 km)',
+          'Brahmagiri – Anjneri, Nashik (5.76 km)',
+          'Bijli Mahadev (2.4 km)',
+        ],
+      },
+      {
+        heading: 'Impact',
+        body: [
+          'Spine Advisory has provided advisory support for over 10 ropeway projects across India, such as the Varanasi and Sonprayag–Kedarnath ropeways, and has helped unlock investment opportunities under the Parvatmala framework.',
+        ],
+      },
+    ],
+    relatedPractices: ['consulting', 'engineering', 'investment-banking'],
+    faqs: [
+      {
+        q: 'What ropeway projects has Spine Advisory advised on?',
+        a: 'Spine Advisory has provided advisory support for over 10 ropeway projects across India. They include Sonprayag–Kedarnath (9.7 km), Hemkund Sahib (12.4 km), Varanasi Cantt. (3.75 km), Brahmagiri–Anjneri in Nashik (5.76 km) and Bijli Mahadev (2.4 km). The firm is also Programme Management Consultant for NHLML across its nationwide ropeway programme.',
+      },
+      {
+        q: 'What is the Parvatmala programme?',
+        a: 'Parvatmala, the National Ropeways Development Programme, is the Government of India’s initiative to develop ropeways as a safe, economical and eco-friendly alternative to roads in hilly, congested and heritage areas. It is implemented through National Highways Logistics Management Limited (NHLML) under the Ministry of Road Transport and Highways.',
+      },
+      {
+        q: 'How is a passenger ropeway structured under HAM?',
+        a: 'Under the Hybrid Annuity Model, the authority funds part of the ropeway’s capital cost during construction and pays the balance to the concessionaire as annuities over the operations period, along with operation and maintenance payments. The structure suits ropeways where fare revenue alone may not support full private financing, while keeping the operator responsible for performance.',
+      },
+    ],
+  },
+  {
+    slug: 'wayside-amenities',
+    title: 'Wayside Amenities',
+    shortTitle: 'Wayside Amenities',
+    icon: 'storefront',
+    tag: 'Highway Facilities',
+    banner: 'highway-mountains',
+    metaDescription:
+      'Transaction advisory for wayside amenities along India’s highways: 300+ sites covering more than 2,000 acres, with lease and development rights structuring.',
+    summary:
+      'Transaction advisory, lease structuring and bid process management for wayside amenity sites along highways and expressways.',
+    answer:
+      'Spine Advisory is an exclusive transaction advisor for wayside amenities, together with public facilities, intermodal stations and warehouse assets. Its wayside amenity mandates cover more than 300 sites and over 2,000 acres across India, for which the firm structures revenue models and lease and development rights and manages the bid process.',
+    highlights: [
+      'Exclusive transaction advisor for wayside amenities',
+      '300+ wayside amenity sites across India',
+      'More than 2,000 acres of highway land',
+      'Revenue models, lease terms and development rights structuring',
+      'Bid process management',
+    ],
+    sections: [
+      {
+        heading: 'What wayside amenities are',
+        body: [
+          'Wayside amenities are facilities located along highways and expressways for the convenience and safety of travellers and commercial drivers — typically fuel stations, food courts and restaurants, rest areas, toilets, parking and truck lay-bys. Developing them on highway land through private partners improves road safety and creates a source of non-toll revenue.',
+        ],
+      },
+      {
+        heading: 'Spine Advisory’s role',
+        body: [
+          'Spine Advisory is an exclusive transaction advisor for wayside amenities, public facilities, intermodal stations and warehouse assets. For wayside amenity sites the firm structures revenue models, designs lease terms and development rights, and manages bid processes.',
+        ],
+        bullets: [
+          'Site and market assessment',
+          'Revenue model and lease structuring',
+          'Bid documents and bid process management',
+        ],
+      },
+      {
+        heading: 'Scale',
+        body: [
+          'Spine’s wayside amenity mandates cover more than 300 sites across India, with a combined area of over 2,000 acres.',
+        ],
+      },
+    ],
+    relatedPractices: ['consulting', 'investment-banking'],
+    faqs: [
+      {
+        q: 'What is a wayside amenity?',
+        a: 'A wayside amenity is a facility on a highway or expressway that serves travellers and commercial drivers, such as a fuel station, food court, rest area, toilets, parking or truck lay-by. Well-planned wayside amenities improve road safety by giving drivers places to rest, and generate revenue from highway land.',
+      },
+      {
+        q: 'What does Spine Advisory do for wayside amenities?',
+        a: 'Spine Advisory is an exclusive transaction advisor for wayside amenities, with mandates covering more than 300 sites and over 2,000 acres across India. It structures revenue models, lease terms and development rights for each site and manages the bid process through to award.',
+      },
+    ],
+  },
+  {
+    slug: 'real-estate',
+    title: 'Real Estate & Industrial Townships',
+    shortTitle: 'Real Estate & Townships',
+    icon: 'apartment',
+    tag: 'Land Monetisation',
+    banner: 'urban',
+    metaDescription:
+      'Land monetisation, industrial townships and real estate advisory: ₹2,000+ crore of land-based projects structured, including Navi Mumbai Aerocity (667 acres).',
+    summary:
+      'Master planning support, feasibility analysis and transaction advisory for land-based developments, townships and land monetisation.',
+    answer:
+      'Spine Advisory provides master planning support, feasibility analysis and transaction advisory for land-based developments, including structuring revenue models, designing lease terms and managing bid processes. The firm has structured more than ₹2,000 crore of land-based projects, including industrial townships and product display centres, and its projects include Navi Mumbai Aerocity (667 acres).',
+    highlights: [
+      '₹2,000+ crore of land-based projects structured',
+      'Navi Mumbai Aerocity (667 acres)',
+      'Industrial townships and product display centres',
+      'Lease and development rights structuring across real estate formats',
+      'Market-facing financial models and investor positioning',
+    ],
+    sections: [
+      {
+        heading: 'Sector context',
+        body: [
+          'Industrial townships, commercial hubs and real estate clusters are central to regional economic development. Government agencies are increasingly leveraging land monetisation and PPPs to unlock value.',
+        ],
+      },
+      {
+        heading: 'Spine Advisory’s role',
+        body: [
+          'We provide master planning support, feasibility analysis and transaction advisory for land-based developments. Our scope includes structuring revenue models, designing lease terms and managing bid processes.',
+        ],
+        bullets: [
+          'Strong understanding of land-use planning, zoning and phased development strategies',
+          'Experience in creating market-facing financial models and investor positioning frameworks',
+        ],
+      },
+      {
+        heading: 'Industrial townships',
+        body: [
+          'An industrial township succeeds when location, land cost, utilities, logistics links and incentives work together for the industries it is meant to attract. Spine supports the planning, phasing and financial structuring of industrial townships and related facilities such as product display centres, so that public land is developed in a way that investors can commit to.',
+        ],
+      },
+      {
+        heading: 'Key projects',
+        body: ['Land-based projects in the company profile include:'],
+        bullets: [
+          'Navi Mumbai Aerocity (667 acres)',
+          'Wayside amenity sites across India (300+ sites, 2,000+ acres)',
+          'NIT Agartala, under WAPCOS',
+          'Monetisation of surplus land parcels for BSNL',
+        ],
+      },
+      {
+        heading: 'Impact',
+        body: [
+          'Spine Advisory has structured more than ₹2,000 crore of land-based projects, including industrial townships and product display centres, and advised on lease and development rights structuring across multiple real estate formats.',
+        ],
+      },
+    ],
+    relatedPractices: ['consulting', 'investment-banking', 'engineering'],
+    faqs: [
+      {
+        q: 'Which land-based projects has Spine Advisory structured?',
+        a: 'Spine Advisory has structured more than ₹2,000 crore of land-based projects, including industrial townships and product display centres. Its projects include Navi Mumbai Aerocity (667 acres), wayside amenity sites across India covering more than 2,000 acres, and NIT Agartala under WAPCOS.',
+      },
+      {
+        q: 'What is public land monetisation?',
+        a: 'Public land monetisation is the process by which government agencies unlock value from land they own, through long-term leases, joint development or PPP arrangements rather than outright sale. Proceeds can fund infrastructure, while transparent valuation and competitive bidding protect public interest.',
+      },
+      {
+        q: 'What is a highest-and-best-use study?',
+        a: 'A highest-and-best-use study identifies the legally permissible, physically possible and financially feasible use of a site that produces the greatest value. It compares development options against zoning rules, market demand and costs, and gives landowners and developers a defensible basis for planning, valuation and bidding decisions.',
+      },
+    ],
+  },
+  {
+    slug: 'digital-infrastructure',
+    title: 'Digital & Smart Infrastructure',
+    shortTitle: 'Digital Infrastructure',
+    icon: 'lan',
+    tag: 'OFC, ITS & Command Centres',
+    banner: 'digital',
+    metaDescription:
+      'OFC corridors, intelligent transport systems and digital command centres: OFC rollout along national expressways and digital integration in 200+ km of corridors.',
+    summary:
+      'Planning, costing and structuring of OFC networks, intelligent transport systems and command centres for transport corridors and smart cities.',
+    answer:
+      'Spine Advisory advises on the planning, costing and structuring of optical fibre cable (OFC) corridors, intelligent transport systems (ITS) and digital command centres, with a scope that includes DPR preparation, concession modelling and integration with broader infrastructure projects. The firm has supported OFC rollout along national expressways with an investment scope of more than ₹1,000 crore and advised on digital infrastructure integration in over 200 km of transport corridors.',
+    highlights: [
+      'OFC rollout along national expressways with ₹1,000+ crore investment scope',
+      'Digital infrastructure integration in 200+ km of transport corridors',
+      'HAM-based structuring of OFC projects aligned with highway development',
+      'ICT components in Smart Cities: surveillance, signage and asset monitoring',
+    ],
+    sections: [
+      {
+        heading: 'Sector context',
+        body: [
+          'Digital infrastructure is foundational to modern transport systems, enabling smart operations, real-time monitoring and connected mobility. India is rapidly deploying OFC networks, ITS systems and command centres under Smart City and highway digitisation programmes.',
+        ],
+      },
+      {
+        heading: 'Spine Advisory’s role',
+        body: [
+          'We advise on the planning, costing and structuring of optical fibre cable (OFC) corridors, ITS and digital command centres. Our scope includes DPR preparation, concession modelling and integration with broader infrastructure projects.',
+        ],
+        bullets: [
+          'Expertise in HAM-based structuring of OFC projects aligned with highway development',
+          'Familiarity with ICT components in Smart Cities, including surveillance, signage and asset monitoring',
+        ],
+      },
+      {
+        heading: 'Impact',
+        body: [
+          'Spine Advisory has supported OFC rollout along national expressways with an investment scope of more than ₹1,000 crore, and advised on digital infrastructure integration in over 200 km of transport corridors.',
+        ],
+      },
+    ],
+    relatedPractices: ['digital-infrastructure', 'consulting', 'engineering'],
+    faqs: [
+      {
+        q: 'What digital infrastructure does Spine Advisory advise on?',
+        a: 'Spine Advisory advises on optical fibre cable corridors, intelligent transport systems and digital command centres, from planning and costing to DPRs and concession modelling. It has supported OFC rollout along national expressways with an investment scope of more than ₹1,000 crore and advised on digital infrastructure integration in over 200 km of transport corridors.',
+      },
+      {
+        q: 'What are intelligent transport systems?',
+        a: 'Intelligent transport systems use sensors, cameras, communication networks and software to monitor and manage traffic and assets. On highways and city roads they support incident detection, variable message signs, enforcement, tolling and asset monitoring, and they feed command centres that coordinate operations in real time.',
+      },
+    ],
+  },
+  {
+    slug: 'energy-utilities',
+    title: 'Energy & Utilities',
+    shortTitle: 'Energy & Utilities',
+    icon: 'bolt',
+    tag: 'Renewables, Grid & Storage',
+    banner: 'energy',
+    metaDescription:
+      'Advisory for renewable energy in solar, wind and hydropower, grid modernisation and energy storage: feasibility, structuring, financial modelling and ESG transition.',
+    summary:
+      'Feasibility, structuring and financial advisory for solar, wind and hydropower, grid modernisation and energy storage systems.',
+    answer:
+      'Spine Advisory applies the project structuring, financial modelling and bid process skills it uses across infrastructure to energy and utilities: renewable energy projects in solar, wind and hydropower, grid modernisation and energy storage systems. The firm is also empanelled with MAHAPREIT as consultants for environmental, social and governance (ESG) transition.',
+    highlights: [
+      'Renewable energy projects in solar, wind and hydropower',
+      'Grid modernisation and energy storage systems',
+      'Feasibility studies, financial modelling and project structuring',
+      'Environmental, social and governance (ESG) transition advisory',
+    ],
+    sections: [
+      {
+        heading: 'Renewable energy',
+        body: [
+          'Solar, wind and hydropower projects depend on resource quality, land and transmission access, offtake terms and the cost of finance. Spine prepares feasibility studies and financial models that test these variables, and supports the structuring and procurement of projects for public agencies, developers and investors.',
+        ],
+        bullets: ['Solar', 'Wind', 'Hydropower'],
+      },
+      {
+        heading: 'Grid modernisation and energy storage',
+        body: [
+          'As the share of variable renewable power grows, grids need modernised transmission and distribution, better monitoring and control, and energy storage that can shift supply to match demand. Storage projects in particular require careful structuring of capacity, duration, revenue streams and payment security. Spine helps agencies and developers assess the economics and procurement models for grid and storage investments.',
+        ],
+      },
+      {
+        heading: 'ESG transition',
+        body: [
+          'Infrastructure owners are increasingly expected to plan and report on environmental, social and governance outcomes. Spine Advisory is empanelled with MAHAPREIT as consultants for ESG transition, helping organisations set out practical, costed transition measures.',
+        ],
+      },
+    ],
+    relatedPractices: ['consulting', 'investment-banking', 'engineering'],
+    faqs: [
+      {
+        q: 'What energy and utilities work does Spine Advisory do?',
+        a: 'Spine Advisory provides feasibility studies, financial modelling and project structuring for renewable energy in solar, wind and hydropower, for grid modernisation and for energy storage systems. It is also empanelled with MAHAPREIT as consultants for environmental, social and governance (ESG) transition.',
+      },
+      {
+        q: 'Why does energy storage matter for renewable power?',
+        a: 'Energy storage matters because solar and wind generation varies through the day and across seasons. Batteries and other storage systems absorb surplus power and release it when demand is high, which helps keep the grid stable, reduces curtailment of renewable generation and allows a larger share of clean power to be used reliably.',
       },
     ],
   },

@@ -4,7 +4,7 @@ import { forkJoin, map } from 'rxjs';
 import type { Announcement, Article, Faq, JobOpening, Practice, Project, Sector, Site, Testimonial } from '../../core/models';
 import { HOME_DEFAULTS, HOME_SECTION_DEFAULTS, fillTokens, pick } from '../../core/content-defaults';
 import { pageResolver } from '../../core/page-data';
-import { pad2 } from '../../core/format';
+import { joinAnd, pad2 } from '../../core/format';
 import { faqPage } from '../../core/schema';
 import { BannerImageComponent } from '../../shared/banner-image.component';
 import { BriefingFormComponent } from '../../shared/briefing-form.component';
@@ -17,7 +17,7 @@ import { ClientBarComponent, FaqSectionComponent, LeaderPortraitComponent, Offic
 import { AnnouncementCardComponent, ProjectCardComponent } from '../../shared/content-cards';
 
 export interface HomeData {
-  practices: Practice[]; sectors: Sector[]; industries: Sector[]; articles: Article[]; testimonials: Testimonial[]; jobs: JobOpening[];
+  practices: Practice[]; sectors: Sector[]; articles: Article[]; testimonials: Testimonial[]; jobs: JobOpening[];
   /** Featured, published projects (Admin Panel → Project Management). */
   projects: Project[];
   /** Published announcements marked for the homepage (Admin Panel → Announcements & News). */
@@ -43,7 +43,8 @@ export class HomePage extends PageBase<HomeData> {
     const h = site?.home ?? {};
     const vars = { founded: site?.company.founded, offices: site?.offices.length };
     return {
-      eyebrow: fillTokens(pick(h.heroEyebrow, HOME_DEFAULTS.heroEyebrow), vars),
+      // Defaults to the company tagline ("The Spine of Modern Infrastructure").
+      eyebrow: fillTokens(pick(h.heroEyebrow, site?.company.tagline || HOME_DEFAULTS.heroEyebrow), vars),
       title: pick(h.heroTitle, HOME_DEFAULTS.heroTitle),
       lead: pick(h.heroLead, HOME_DEFAULTS.heroLead),
       primary: pick(h.heroPrimaryLabel, HOME_DEFAULTS.heroPrimaryLabel),
@@ -67,13 +68,21 @@ export class HomePage extends PageBase<HomeData> {
   isExternal = (href: string) => /^https:\/\//.test(href);
   readonly totalServices = computed(() => this.ok()?.data.practices.reduce((n, p) => n + p.items.length, 0) ?? 0);
   readonly testimonials = computed(() => this.ok()?.data.testimonials.slice(0, 3) ?? []);
+  readonly showTestimonials = computed(() => !!this.ok()?.site.visibility?.testimonials && this.testimonials().length > 0);
+  readonly showAssociation = computed(() => !!this.ok()?.site.visibility?.association && (this.ok()?.site.associates.length ?? 0) > 0);
+  /** Up to 12 clients with logos, government clients first (the API orders them). */
+  readonly homeClients = computed(() => {
+    const clients = this.ok()?.site.clients ?? [];
+    const withLogo = clients.filter((c) => c.logoUrl);
+    return (withLogo.length >= 8 ? withLogo : clients).slice(0, 12);
+  });
   readonly quickLinks = computed(() => {
     const p = this.ok();
     if (!p) return [];
     return [
       { icon: 'domain', label: 'About Us', text: 'Who we are', href: '/about' },
       { icon: 'handshake', label: 'Services', text: `${this.totalServices()} services`, href: '/services' },
-      { icon: 'factory', label: 'Industries', text: `${p.data.industries.length} industries`, href: '/industries' },
+      { icon: 'hub', label: 'Sectors', text: `${p.data.sectors.length} sectors`, href: '/sectors' },
       { icon: 'call', label: 'Contact Us', text: 'Get in touch', href: '/contact' },
     ];
   });
@@ -85,7 +94,7 @@ export class HomePage extends PageBase<HomeData> {
   protected meta(site: Site, data: HomeData) {
     return {
       title: 'Home',
-      description: "Spine Advisory: transaction advisory, investment banking, engineering and risk advisory for India's infrastructure, manufacturing, real estate and logistics. Since 2010.",
+      description: 'Spine Advisory, the spine of modern infrastructure: consultants for 150+ highway projects, 10+ ropeways, 50+ km of metro and 300+ wayside amenity sites across India.',
       schema: [faqPage(homeFaqs(site, data.practices.length))],
     };
   }
@@ -93,15 +102,19 @@ export class HomePage extends PageBase<HomeData> {
 
 function homeFaqs(site: Site, practiceCount: number): Faq[] {
   const c = site.company;
-  const cities = site.offices.map((o) => o.city).join(', ');
+  const cities = joinAnd(site.offices.map((o) => o.city));
+  const sectors = joinAnd(site.navigation.sectors.map((x) => x.shortTitle.toLowerCase()));
+  const government = site.clients.filter((x) => x.segment === 'government').map((x) => x.short);
   return [
     {
       q: 'What does Spine Advisory do?',
-      a: `Spine Advisory is an Indian advisory firm, with offices in ${cities}, that structures, finances and helps deliver infrastructure and industry projects. Its ${practiceCount} practices — consulting, operation and risk advisory, investment banking, engineering services and information technology — serve government authorities, developers and enterprises across highways, ports, railways, metro, urban infrastructure, manufacturing, real estate and logistics.`,
+      a: `Spine Advisory is a multi-disciplinary consulting firm, with offices in ${cities}, that delivers strategic, financial and technical advisory for infrastructure development. Its ${practiceCount} practices — consulting, operation and risk advisory, investment banking, engineering services and digital infrastructure — serve government authorities, developers and enterprises across ${sectors}.`,
     },
     {
       q: 'Who are Spine Advisory’s clients?',
-      a: `Spine Advisory serves central and state government authorities, public sector undertakings, infrastructure developers, EPC contractors and investors. Its clients include ${site.clients.map((x) => x.name.replace(/ (Ltd\.|Pvt\. Ltd\.|\(P\) Ltd\.)$/, '').replace(/ Ltd\.$/, '')).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
+      a: government.length
+        ? `Spine Advisory serves central and state government authorities, public sector undertakings, infrastructure developers, contractors and investors. Its government clients include ${joinAnd(government)}.`
+        : 'Spine Advisory serves central and state government authorities, public sector undertakings, infrastructure developers, contractors and investors.',
     },
     {
       q: 'What is infrastructure transaction advisory?',

@@ -14,8 +14,17 @@ export function officeAddress(o: { lines: string[]; postalCode: string | null; c
   return [...o.lines, o.postalCode ? `${o.city} – ${o.postalCode}` : o.city, 'India'].join(sep);
 }
 
+const mapsQuery = (o: { lines: string[]; postalCode: string | null; city: string }) =>
+  encodeURIComponent([...o.lines, o.city, o.postalCode, 'India'].filter(Boolean).join(', '));
+
+/** The office on Google Maps. */
 export function officeMapsUrl(o: { lines: string[]; postalCode: string | null; city: string }): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([...o.lines, o.city, o.postalCode].filter(Boolean).join(' '))}`;
+  return `https://www.google.com/maps/search/?api=1&query=${mapsQuery(o)}`;
+}
+
+/** Google Maps directions to the office, from the visitor's location. */
+export function officeDirectionsUrl(o: { lines: string[]; postalCode: string | null; city: string }): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery(o)}`;
 }
 
 /** "a, b and c" */

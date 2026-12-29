@@ -4,6 +4,9 @@ import type { Article } from './types';
 // programme features; anything uncertain is described qualitatively.
 export const articles: Article[] = [
   {
+    // Hidden (draft): semiconductors are not one of the firm's sectors in the company profile. It can be
+    // republished from the Admin Panel (Insights) if the firm wants it back.
+    draft: true,
     slug: 'india-semiconductor-mission-incentives',
     title:
       "Navigating India's Semiconductor Incentives: What Fab, OSAT and Display Investors Need to Know",

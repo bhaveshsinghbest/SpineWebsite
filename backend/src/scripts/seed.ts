@@ -1,7 +1,8 @@
 // Content migration: loads the original website's content (TypeScript data files and YAML collections,
-// copied unchanged into database/seeds/) into PostgreSQL. Safe to re-run: it refuses to overwrite
-// existing content unless --force is given, and never touches enquiries, applications or projects. It also adds
-// the Admin Panel defaults (career options, project categories, the admin username) when they are missing.
+// copied into database/seeds/) into PostgreSQL. Safe to re-run: it refuses to overwrite existing content
+// unless --force is given, and never touches enquiries or applications. On a database that already has content
+// it applies any pending one-time content revision (scripts/content-revisions.ts) and adds the Admin Panel
+// defaults (career options, project categories, the admin username) when they are missing.
 //   npm run db:seed            first-time content load
 //   npm run db:seed -- --force replace all website content with the seed content
 import { randomBytes } from 'node:crypto';
@@ -14,6 +15,7 @@ import { connect, db, disconnect, migrateDb } from '../config/db.ts';
 import { env } from '../config/env.ts';
 import * as s from '../models/schema.ts';
 import { hashPassword } from '../utils/password.ts';
+import { applyContentRevisions, markContentRevisionsApplied } from './content-revisions.ts';
 
 const SEEDS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../database/seeds');
 const load = async (file: string): Promise<any> => import(pathToFileURL(path.join(SEEDS, 'content', file)).href);
@@ -36,7 +38,7 @@ async function ensureAdminPanelDefaults() {
     await db().insert(s.siteContent).values({
       key: 'careerOptions',
       data: {
-        departments: ['Consulting', 'Operation and Risk Advisory', 'Investment Banking', 'Engineering Services', 'Information Technology', 'Corporate'],
+        departments: ['Consulting', 'Operation and Risk Advisory', 'Investment Banking', 'Engineering Services', 'Digital Infrastructure', 'Corporate'],
         locations,
         employmentTypes: ['Full-time', 'Part-time', 'Contract', 'Internship'],
         experienceLevels: ['0–1 years', '1–3 years', '2–4 years', '3–5 years', '5–8 years', '8+ years'],
@@ -46,7 +48,7 @@ async function ensureAdminPanelDefaults() {
   }
   const [{ cats }] = await db().select({ cats: count() }).from(s.projectCategories);
   if (cats === 0) {
-    const names = ['Transaction Advisory', 'Project Management Consultancy', 'Independent Engineering', 'Investment Banking', 'Risk & Assurance', 'Information Technology'];
+    const names = ['Transaction Advisory', 'Project Management Consultancy', 'Independent Engineering', 'Investment Banking', 'Risk & Assurance', 'Digital Infrastructure'];
     await db().insert(s.projectCategories).values(names.map((name, i) => ({ name, slug: name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''), sortOrder: i })))
       .onConflictDoNothing();
     added.push('project categories');
@@ -59,6 +61,8 @@ async function ensureAdminPanelDefaults() {
 
 const [{ n }] = await db().select({ n: count() }).from(s.siteContent);
 if (n > 0 && !force) {
+  const revised = await applyContentRevisions();
+  if (revised.length) console.log(`Applied content revisions: ${revised.join(', ')}.`);
   const added = await ensureAdminPanelDefaults();
   console.log(added.length ? `Added Admin Panel defaults: ${added.join(', ')}.` : 'Admin Panel defaults already present.');
   console.log('Website content already present — nothing else to do. Use `npm run db:seed -- --force` to replace it with the seed content.');
@@ -69,10 +73,9 @@ if (n > 0 && !force) {
 const site = await load('site.ts');
 const { practices } = await load('practices.ts');
 const { sectors } = await load('sectors.ts');
-const { industries } = await load('industries.ts');
-const { pillars } = await load('pillars.ts');
 const { articles } = await load('articles.ts');
 const { legacyRedirects } = await load('redirects.ts');
+const { projects } = await load('projects.ts');
 
 await db().transaction(async (tx) => {
   if (force) {
@@ -84,7 +87,6 @@ await db().transaction(async (tx) => {
 
   // ---- Site content blocks ----
   const { formEndpoint: _f, careersEndpoint: _c, ...company } = site.company;
-  const statTokens: Record<string, string> = { Established: '{{founded}}', 'Practice Areas': '{{practiceCount}}', 'Advisory Services': '{{serviceCount}}', 'Sectors & Industries': '{{sectorCount}}' };
   const blocks: Record<string, unknown> = {
     company,
     overview: site.overview,
@@ -93,7 +95,10 @@ await db().transaction(async (tx) => {
     values: site.values,
     approach: site.approach,
     whyChoose: site.whyChoose,
-    stats: site.stats.map((x: any) => ({ label: x.label, value: statTokens[x.label] ?? x.value, unit: x.unit ?? '', note: x.note })),
+    stats: site.stats,
+    empanelments: site.empanelments,
+    footprint: site.footprint,
+    visibility: site.visibility,
   };
   await tx.insert(s.siteContent).values(Object.entries(blocks).map(([key, data]) => ({ key, data })));
 
@@ -115,12 +120,12 @@ await db().transaction(async (tx) => {
     if (p.faqs.length) await tx.insert(s.faqs).values(p.faqs.map((f: any, j: number) => ({ practiceId: row.id, question: f.q, answer: f.a, sortOrder: j })));
   }
 
-  // ---- Sectors, industries, strategic pillars ----
-  const groups: ['sector' | 'industry' | 'pillar', any[]][] = [['sector', sectors], ['industry', industries], ['pillar', pillars]];
-  for (const [kind, list] of groups) {
-    for (const [i, x] of list.entries()) {
+  // ---- Sectors (one list: the former Industries and Strategic Pillars were merged into it) ----
+  const sectorIds = new Map<string, number>();
+  {
+    for (const [i, x] of sectors.entries()) {
       const [row] = await tx.insert(s.sectors).values({
-        kind, slug: x.slug, title: x.title, shortTitle: x.shortTitle, icon: x.icon, tag: x.tag, banner: x.banner ?? null,
+        kind: 'sector', slug: x.slug, title: x.title, shortTitle: x.shortTitle, icon: x.icon, tag: x.tag, banner: x.banner ?? null,
         metaDescription: x.metaDescription, summary: x.summary, answer: x.answer, highlights: x.highlights, sortOrder: i, status: 'published',
       }).returning({ id: s.sectors.id });
       if (x.sections.length) {
@@ -131,13 +136,21 @@ await db().transaction(async (tx) => {
       if (x.faqs.length) await tx.insert(s.faqs).values(x.faqs.map((f: any, j: number) => ({ sectorId: row.id, question: f.q, answer: f.a, sortOrder: j })));
       const related = (x.relatedPractices as string[]).filter((slug) => practiceIds.has(slug));
       if (related.length) await tx.insert(s.sectorPractices).values(related.map((slug, j) => ({ sectorId: row.id, practiceId: practiceIds.get(slug)!, sortOrder: j })));
+      sectorIds.set(x.slug, row.id);
     }
   }
 
-  // ---- Team (photos move into managed uploads) ----
+  // ---- Key projects: added when missing; projects created in the Admin Panel are never removed (VERIFY: the company profile gives no status, so all start as "ongoing") ----
+  await tx.insert(s.projects).values(projects.map((p: any, i: number) => ({
+    slug: p.slug, title: p.title, sectorId: sectorIds.get(p.sector) ?? null, client: p.client ?? null, location: p.location ?? null,
+    projectValue: p.size ?? null, advisoryRole: p.role, summary: p.summary, description: [], highlights: p.highlights ?? [],
+    status: 'ongoing' as const, publishStatus: 'published' as const, featured: Boolean(p.featured), sortOrder: i,
+  }))).onConflictDoNothing();
+
+  // ---- Team (photos from the old site move into managed uploads; new ones are static assets) ----
   await fs.mkdir(env.publicUploadDir, { recursive: true });
   for (const [i, l] of site.leaders.entries()) {
-    let photoUrl: string | null = null;
+    let photoUrl: string | null = l.photoUrl ?? null;
     if (l.photo) {
       const src = path.join(SEEDS, 'media', 'team', path.basename(l.photo));
       const storedName = `team-${l.slug}.jpg`;
@@ -148,18 +161,22 @@ await db().transaction(async (tx) => {
       photoUrl = `/uploads/${storedName}`;
     }
     await tx.insert(s.teamMembers).values({
-      slug: l.slug, name: l.name, role: l.role, photoUrl, credentials: l.credentials ?? null, focus: l.focus, bio: l.bio, sortOrder: i, status: 'published',
+      slug: l.slug, name: l.name, role: l.role, photoUrl, credentials: l.credentials ?? null, focus: l.focus, bio: l.bio, sortOrder: i, status: l.draft ? 'draft' : 'published',
     });
   }
 
-  await tx.insert(s.clients).values(site.clients.map((c: any, i: number) => ({ shortName: c.short, name: c.name, sortOrder: i, status: 'published' as const })));
-  await tx.insert(s.associates).values(site.associates.map((name: string, i: number) => ({ name, sortOrder: i, status: 'published' as const })));
+  await tx.insert(s.clients).values(site.clients.map((c: any, i: number) => ({
+    shortName: c.short, name: c.name, segment: c.segment ?? 'private', logoUrl: c.logo ?? null, sortOrder: i, status: 'published' as const,
+  })));
+  // Associate firms stay hidden until they are verified against the firm's official documentation.
+  const associateStatus = site.associatesVerified ? 'published' as const : 'draft' as const;
+  await tx.insert(s.associates).values(site.associates.map((name: string, i: number) => ({ name, sortOrder: i, status: associateStatus })));
 
   // ---- Insights ----
   for (const a of articles) {
     const [row] = await tx.insert(s.articles).values({
       slug: a.slug, title: a.title, category: a.category, banner: a.banner ?? null, publishedOn: a.published, readingMinutes: a.readingMinutes,
-      metaDescription: a.metaDescription, summary: a.summary, takeaways: a.takeaways, status: 'published',
+      metaDescription: a.metaDescription, summary: a.summary, takeaways: a.takeaways, status: a.draft ? 'draft' : 'published',
     }).returning({ id: s.articles.id });
     if (a.sections.length) {
       await tx.insert(s.articleSections).values(a.sections.map((sec: any, j: number) => ({ articleId: row.id, heading: sec.heading, body: sec.body, bullets: sec.bullets ?? [], sortOrder: j })));
@@ -198,12 +215,14 @@ await db().transaction(async (tx) => {
 });
 
 const counts = await Promise.all(
-  ([['practices', s.practices], ['service items', s.practiceItems], ['sectors/industries/pillars', s.sectors], ['sections', s.sectorSections], ['FAQs', s.faqs],
+  ([['practices', s.practices], ['service items', s.practiceItems], ['sectors', s.sectors], ['projects', s.projects], ['sections', s.sectorSections], ['FAQs', s.faqs],
     ['team members', s.teamMembers], ['clients', s.clients], ['associates', s.associates], ['offices', s.offices], ['articles', s.articles],
     ['job openings', s.jobOpenings], ['testimonials', s.testimonials], ['redirects', s.redirects], ['content blocks', s.siteContent]] as const)
     .map(async ([label, t]) => `${label}: ${(await db().select({ n: count() }).from(t as any))[0].n}`),
 );
 console.log('Seeded website content →', counts.join(', '));
+// The seed content is already current, so no content revision needs to run on this database.
+await markContentRevisionsApplied();
 
 // The single administrator account, only when none exists.
 const [{ admins }] = await db().select({ admins: count() }).from(s.adminUsers);

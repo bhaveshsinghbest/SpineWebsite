@@ -14,9 +14,11 @@
   -webkit-backdrop-filter: blur(12px);
 }
 .mainbar-inner { height: 5rem; }
-.logo { height: 2.25rem; width: auto; }
-.brand-name { font-size: 19px; font-weight: 600; line-height: 1; letter-spacing: -0.025em; color: var(--c-navy); }
-.brand-sub { font-size: 9px; }
+/* The official logo (mark + "Spine Advisory" wordmark), sized up for brand recognition. */
+.logo { height: 2.75rem; width: auto; }
+@media (min-width: 640px) { .logo { height: 3rem; } }
+.brand-name { font-size: 20px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--c-navy); }
+.brand-sub { font-size: 9.5px; }
 
 .nav-link-spine {
   position: relative;
@@ -37,22 +39,40 @@
   }
   &.is-active::after { transform: scaleX(1); }
 }
+.nav-link-spine { padding-left: 0.5rem; padding-right: 0.5rem; }
+/* Items with a dropdown: the label links to the section page, the chevron next to it is a button that opens the menu. */
+.has-menu .nav-link-spine { padding-right: 0.125rem; &::after { right: 0.125rem; } }
+.nav-toggle {
+  height: 2.25rem;
+  width: 1.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-muted);
+  cursor: pointer;
+  &:hover, &:focus-visible { color: var(--c-navy); }
+}
 .chevron { transition: transform 200ms ease; }
 
+/* Open state is set by the component (hover with a short close delay, click, tap or keyboard), so only one
+   dropdown is open at a time and it never stays open after a link is chosen or the pointer has left. */
 .dropdown-panel {
   position: absolute;
   left: 0;
   top: 100%;
-  padding-top: 0.5rem;
+  padding-top: 0.5rem; /* bridge between the item and the menu, so moving down to it keeps it open */
   visibility: hidden;
   opacity: 0;
+  pointer-events: none;
   transform: translateY(0.25rem);
-  transition: all 200ms ease;
+  transition: opacity 150ms ease, transform 150ms ease, visibility 0s linear 150ms;
 }
-.nav-item:hover, .nav-item:focus-within {
-  .dropdown-panel { visibility: visible; opacity: 1; transform: none; }
+.nav-item:hover .nav-link-spine::after { transform: scaleX(1); }
+.nav-item.is-open {
+  .dropdown-panel { visibility: visible; opacity: 1; pointer-events: auto; transform: none; transition: opacity 150ms ease, transform 150ms ease, visibility 0s; }
+  .nav-link-spine { color: var(--c-navy); }
   .nav-link-spine::after { transform: scaleX(1); }
-  .chevron { transform: rotate(180deg); }
+  .chevron { transform: rotate(180deg); color: var(--c-navy); }
 }
 .dropdown-list { min-width: 20rem; }
 .dropdown-link {
@@ -63,22 +83,16 @@
 
 .menu-btn { height: 2.5rem; width: 2.5rem; }
 
-/* Small Admin Login button (top-right on every screen size). */
+/* Small Admin Login icon (top-right on every screen size). */
 .admin-btn {
+  flex-shrink: 0;
   height: 2.25rem;
-  padding: 0 0.7rem;
-  font-size: 0.8125rem;
+  width: 2.25rem;
   color: var(--c-ink-2);
   background: #fff;
   border-color: var(--c-line-strong) !important;
-  white-space: nowrap;
   transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
   &:hover, &:focus-visible { color: var(--c-navy); border-color: var(--c-navy) !important; background: var(--c-mist); }
-}
-/* Desktop: the full menu needs the room, so the button shows only its icon (the label stays for screen readers). */
-@media (min-width: 1280px) {
-  .admin-btn { width: 2.25rem; padding: 0; justify-content: center; }
-  .admin-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 .drawer-backdrop { position: fixed; inset: 0; z-index: 50; background: rgb(10 25 47 / 0.4); }

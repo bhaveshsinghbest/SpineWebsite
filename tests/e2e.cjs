@@ -96,15 +96,15 @@ fs.mkdirSync(shots, { recursive: true });
 
   // ---- Admin: edit content → public website updates immediately ----
   await page.goto(BASE + '/admin/content/r/practices/', { waitUntil: 'networkidle' });
-  await page.click('a.fw-semibold:has-text("Information Technology")');
+  await page.click('a.fw-semibold:has-text("Digital Infrastructure")');
   await page.waitForSelector('#f-title');
   const original = await page.inputValue('#f-title');
-  await page.fill('#f-title', 'Information Technology (E2E)');
+  await page.fill('#f-title', 'Digital Infrastructure (E2E)');
   await page.click('button:has-text("Save changes")');
   await page.waitForSelector('.toast-item:has-text("saved")', { timeout: 10000 });
   await page.screenshot({ path: path.join(shots, 'admin-edit.png'), fullPage: false });
   const pub = await ctx.newPage();
-  await pub.goto(BASE + '/services/technology/', { waitUntil: 'networkidle' });
+  await pub.goto(BASE + '/services/digital-infrastructure/', { waitUntil: 'networkidle' });
   check('content edit appears on the public site', (await pub.locator('h1').textContent()).includes('(E2E)'));
   await page.fill('#f-title', original);
   await page.click('button:has-text("Save changes")');

@@ -12,7 +12,10 @@ export type BannerKey =
   | 'logistics'
   | 'semiconductor'
   | 'highway-mountains'
-  | 'port-dusk';
+  | 'port-dusk'
+  | 'ropeway'
+  | 'digital'
+  | 'energy';
 
 export interface Faq {
   q: string;
@@ -86,6 +89,8 @@ export interface Article {
   takeaways: string[];
   sections: Section[];
   faqs: Faq[];
+  /** Loaded as a draft (hidden from the website). */
+  draft?: boolean;
 }
 
 export interface Leader {

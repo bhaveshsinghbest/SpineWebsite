@@ -2,7 +2,7 @@
 // lazy-loaded (each page ships as its own JavaScript chunk).
 import { forkJoin, map } from 'rxjs';
 import { catchError, of } from 'rxjs';
-import type { Announcement, Article, FaqGroup, JobOpening, Leader, Paged, Practice, ProjectList, Sector, SectorKind, Testimonial } from '../core/models';
+import type { Announcement, Article, FaqGroup, JobOpening, Leader, Paged, Practice, ProjectList, Sector, Testimonial } from '../core/models';
 import { pageResolver } from '../core/page-data';
 import type { DetailData } from './collections/collections.pages';
 import type { HomeData } from './home/home.page';
@@ -16,8 +16,7 @@ export { siteResolver } from '../core/page-data';
 export const homeResolver = pageResolver<HomeData>((api) =>
   forkJoin({
     practices: api.practices(),
-    sectors: api.sectors('sector'),
-    industries: api.sectors('industry'),
+    sectors: api.sectors(),
     articles: api.articles(1, 3).pipe(map((r) => r.data)),
     testimonials: api.testimonials(),
     jobs: api.jobs(),
@@ -34,20 +33,20 @@ export const serviceResolver = pageResolver<ServiceData>((api, route) =>
   forkJoin({
     practice: api.practice(route.paramMap.get('slug')!),
     practices: api.practices(),
-    industries: api.sectors('industry'),
-    sectors: api.sectors('sector'),
+    sectors: api.sectors(),
   }),
 );
 
-export const sectorsIndexResolver = pageResolver<Sector[]>((api) => api.sectors('sector'));
-export const pillarsIndexResolver = pageResolver<Sector[]>((api) => api.sectors('pillar'));
-export const industriesIndexResolver = pageResolver<{ industries: Sector[]; sectors: Sector[] }>((api) =>
-  forkJoin({ industries: api.sectors('industry'), sectors: api.sectors('sector') }),
-);
+export const sectorsIndexResolver = pageResolver<Sector[]>((api) => api.sectors());
 export const sectorDetailResolver = pageResolver<DetailData>((api, route) => {
-  const kind = route.data['kind'] as SectorKind;
   const slug = route.paramMap.get('slug')!;
-  return forkJoin({ item: api.sector(kind, slug), siblings: api.sectors(kind), practices: api.practices() });
+  return forkJoin({
+    item: api.sector(slug),
+    siblings: api.sectors(),
+    practices: api.practices(),
+    // Optional: the page still renders if projects cannot be loaded.
+    projects: api.projects().pipe(map((r) => r.data.filter((x) => x.sector?.slug === slug)), catchError(() => of([]))),
+  });
 });
 
 export const insightsResolver = pageResolver<Paged<Article>>((api, route) => {

@@ -43,7 +43,7 @@ function servicesFaqs(practices: Practice[]): Faq[] {
       <section class="py-20">
         <div class="wrap stack-12">
           <app-section-header [eyebrow]="p.data.length === 5 ? 'Five practices' : p.data.length + ' practices'" title="One bench, the full project lifecycle"
-            lead="Chartered Accountants, MBAs and engineers working side by side, from first feasibility to steady-state operations." />
+            lead="Engineers, economists and finance professionals working side by side, from first feasibility to steady-state operations." />
           <div class="grid gap-6" revealGroup>
             @for (pr of p.data; track pr.slug) { <app-practice-card [practice]="pr" class="g-col-12 g-col-md-6 g-col-lg-4" /> }
           </div>
@@ -78,14 +78,14 @@ export class ServicesPage extends PageBase<Practice[]> {
   protected meta(_site: Site, data: Practice[]) {
     const total = data.reduce((n, p) => n + p.items.length, 0);
     return {
-      title: 'Our Services — Consulting, Risk, Investment Banking, Engineering & IT',
-      description: `${total} advisory services across consulting, operation and risk advisory, investment banking, engineering services and information technology for clients across India.`,
+      title: 'Our Services — Consulting, Risk, Investment Banking, Engineering & Digital Infrastructure',
+      description: `${total} advisory services across consulting, operation and risk advisory, investment banking, engineering services and digital infrastructure for clients across India.`,
       schema: [breadcrumbs(this.crumbs), faqPage(servicesFaqs(data))],
     };
   }
 }
 
-export interface ServiceData { practice: Practice; practices: Practice[]; industries: Sector[]; sectors: Sector[] }
+export interface ServiceData { practice: Practice; practices: Practice[]; sectors: Sector[] }
 
 @Component({
   selector: 'app-service-page',
@@ -135,7 +135,7 @@ export interface ServiceData { practice: Practice; practices: Practice[]; indust
 
             @if (applied().length) {
               <div class="mt-12">
-                <p class="eyebrow text-muted">Applied across industries &amp; sectors</p>
+                <p class="eyebrow text-muted">Applied across sectors</p>
                 <div class="mt-3 d-flex flex-wrap gap-2">
                   @for (s of applied(); track s.href) { <a [routerLink]="s.href" class="chip"><span [icon]="s.icon" [size]="16"></span>{{ s.shortTitle }}</a> }
                 </div>
@@ -178,10 +178,7 @@ export class ServicePage extends PageBase<ServiceData> {
     const d = this.ok()?.data;
     if (!d) return [];
     const slug = d.practice.slug;
-    return [
-      ...d.industries.filter((s) => s.relatedPractices.includes(slug)).map((s) => ({ ...s, href: `/industries/${s.slug}` })),
-      ...d.sectors.filter((s) => s.relatedPractices.includes(slug)).map((s) => ({ ...s, href: `/sectors/${s.slug}` })),
-    ];
+    return d.sectors.filter((s) => s.relatedPractices.includes(slug)).map((s) => ({ ...s, href: `/sectors/${s.slug}` }));
   });
   protected meta(_site: Site, d: ServiceData) {
     const pr = d.practice;

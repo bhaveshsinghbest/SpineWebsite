@@ -5,7 +5,7 @@ import request from 'supertest';
 import type { Express } from 'express';
 import { eq, sql } from 'drizzle-orm';
 import { connect, db, disconnect, migrateDb } from '../src/config/db.ts';
-import { activityLog, adminSessions, adminUsers, enquiries, passwordResets } from '../src/models/schema.ts';
+import { activityLog, adminSessions, adminUsers, enquiries, passwordResets, sectors } from '../src/models/schema.ts';
 import { createResetToken } from '../src/services/auth.service.ts';
 import { hashPassword } from '../src/utils/password.ts';
 import { createApp } from '../src/app.ts';
@@ -36,6 +36,8 @@ beforeAll(async () => {
   await migrateDb();
   const [row] = await db().insert(adminUsers).values({ username: 'admin', email: 'admin@test.local', name: 'Admin', role: 'admin', passwordHash: await hashPassword(ADMIN.password) }).returning();
   adminId = row.id;
+  // The enquiry form only accepts a published sector (or "Other").
+  await db().insert(sectors).values([{ kind: 'sector' as const, slug: 'roads-highways', title: 'Roads & Highways', shortTitle: 'Roads & Highways', icon: 'add_road', tag: 'Tag', metaDescription: 'Meta', summary: 'Summary', answer: 'Answer' }, { kind: 'sector' as const, slug: 'ports', title: 'Ports', shortTitle: 'Ports', icon: 'add_road', tag: 'Tag', metaDescription: 'Meta', summary: 'Summary', answer: 'Answer' }]);
   app = createApp();
 });
 afterAll(disconnect);

@@ -23,7 +23,7 @@ const contentTabs: ModuleTab[] = [
   { label: 'Homepage', path: '/admin/content/home', icon: 'home' },
   { label: 'Page headings', path: '/admin/content/pages', icon: 'title' },
   { label: 'Services', path: '/admin/content/r/practices', icon: 'handshake' },
-  { label: 'Industries & sectors', path: '/admin/content/r/sectors', icon: 'factory' },
+  { label: 'Sectors', path: '/admin/content/r/sectors', icon: 'factory' },
   { label: 'About Us', path: '/admin/content/blocks/overview', icon: 'domain' },
   { label: 'Media library', path: '/admin/content/media', icon: 'photo_library' },
 ];
@@ -31,6 +31,7 @@ const settingsTabs: ModuleTab[] = [
   { label: 'Company & social', path: '/admin/settings', icon: 'business', exact: true },
   { label: 'Footer', path: '/admin/settings/footer', icon: 'call_to_action' },
   { label: 'Offices & addresses', path: '/admin/settings/offices', icon: 'location_on' },
+  { label: 'Page visibility', path: '/admin/settings/visibility', icon: 'visibility' },
 ];
 
 // The admin panel is a separate lazy-loaded area, rendered in the browser only (see app.routes.server.ts).
@@ -102,6 +103,7 @@ export const ADMIN_ROUTES: Routes = [
         children: [
           { path: '', loadComponent: content, data: { permission: 'settings', key: 'company', embedded: true } },
           { path: 'footer', loadComponent: content, data: { permission: 'settings', key: 'footer', embedded: true } },
+          { path: 'visibility', loadComponent: content, data: { permission: 'settings', key: 'visibility', embedded: true } },
           { path: 'offices', loadComponent: list, data: { permission: 'settings', resource: 'offices', base: '/admin/settings/offices', embedded: true } },
           { path: 'offices/:id', loadComponent: edit, data: { permission: 'settings', resource: 'offices', base: '/admin/settings/offices', backLabel: 'Offices & addresses' } },
         ],

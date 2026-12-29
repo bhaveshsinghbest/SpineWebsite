@@ -69,9 +69,9 @@ export const teamResource: ResourceDef = {
 
 export const clientsResource: ResourceDef = {
   name: 'clients', permission: 'content', table: s.clients, input: v.clientInput,
-  searchColumns: [s.clients.name, s.clients.shortName], filters: { status: s.clients.status },
-  orderBy: [asc(s.clients.sortOrder), asc(s.clients.id)], label: (r) => r.name, publication: { field: 'status', actions: { published: 'publish', draft: 'unpublish' } },
-  sortable: { name: s.clients.name, shortName: s.clients.shortName, sortOrder: s.clients.sortOrder, status: s.clients.status },
+  searchColumns: [s.clients.name, s.clients.shortName], filters: { status: s.clients.status, segment: s.clients.segment },
+  orderBy: [asc(s.clients.segment), asc(s.clients.sortOrder), asc(s.clients.id)], label: (r) => r.name, publication: { field: 'status', actions: { published: 'publish', draft: 'unpublish' } },
+  sortable: { name: s.clients.name, shortName: s.clients.shortName, segment: s.clients.segment, sortOrder: s.clients.sortOrder, status: s.clients.status },
 };
 
 export const associatesResource: ResourceDef = {
@@ -136,7 +136,7 @@ export const projectCategoriesResource: ResourceDef = {
 
 export const projectsResource: ResourceDef = {
   name: 'projects', permission: 'projects', table: s.projects, input: v.projectInput,
-  searchColumns: [s.projects.title, s.projects.client, s.projects.location, s.projects.slug],
+  searchColumns: [s.projects.title, s.projects.client, s.projects.location, s.projects.advisoryRole, s.projects.slug],
   filters: { status: s.projects.status, publishStatus: s.projects.publishStatus, categoryId: s.projects.categoryId, sectorId: s.projects.sectorId },
   orderBy: [asc(s.projects.sortOrder), desc(s.projects.updatedAt), desc(s.projects.id)], label: (r) => r.title,
   publication: { field: 'publishStatus', actions: { published: 'publish', draft: 'unpublish' } },

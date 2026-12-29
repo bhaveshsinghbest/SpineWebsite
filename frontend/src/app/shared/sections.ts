@@ -2,7 +2,7 @@
 // leader portrait and the in-section tab bar.
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { initials, officeAddress, officeMapsUrl } from '../core/format';
+import { initials, officeAddress, officeDirectionsUrl, officeMapsUrl } from '../core/format';
 import type { Faq, Leader, Office, Site } from '../core/models';
 import { IconComponent } from './icon.component';
 
@@ -77,14 +77,20 @@ export class CtaBandComponent {
     <ul class="tile-grid offices" [class.on-dark]="dark()" [class.cols-lg-4]="cols4()">
       @for (o of offices(); track o.city) {
         <li class="d-flex flex-column p-5" [class.bg-navy]="dark()" [class.bg-white]="!dark()">
-          <p class="eyebrow" [class.text-amber-soft]="dark()" [class.text-cobalt]="!dark()">{{ o.headOffice ? 'Head office' : 'Regional office' }}</p>
+          <p class="eyebrow" [class.text-amber-soft]="dark()" [class.text-cobalt]="!dark()">{{ o.headOffice ? 'Corporate office' : 'Branch office' }}</p>
           <p class="mt-1 font-serif fs-h3 fw-semibold" [class.text-white]="dark()" [class.text-ink]="!dark()">{{ o.city }}</p>
           <p class="mt-1 flex-1 fs-small" [class.text-periwinkle-90]="dark()" [class.text-muted]="!dark()">{{ o.lines.length ? address(o) : o.region + ', India' }}</p>
           @if (o.lines.length) {
-            <a [href]="maps(o)" target="_blank" rel="noopener" class="mt-3 d-inline-flex align-items-center gap-1 fs-small fw-semibold"
-               [class.text-white]="dark()" [class.dir-dark]="dark()" [class.text-cobalt]="!dark()" [class.hover-underline]="!dark()">
-              Directions <span icon="arrow_outward" [size]="14"></span>
-            </a>
+            <p class="mt-3 d-flex flex-wrap gap-4 fs-small fw-semibold">
+              <a [href]="maps(o)" target="_blank" rel="noopener" class="d-inline-flex align-items-center gap-1"
+                 [class.text-white]="dark()" [class.dir-dark]="dark()" [class.text-cobalt]="!dark()" [class.hover-underline]="!dark()">
+                View on map<span class="visually-hidden">: {{ o.city }} office, Google Maps (opens in a new tab)</span> <span icon="arrow_outward" [size]="14"></span>
+              </a>
+              <a [href]="directions(o)" target="_blank" rel="noopener" class="d-inline-flex align-items-center gap-1"
+                 [class.text-white]="dark()" [class.dir-dark]="dark()" [class.text-cobalt]="!dark()" [class.hover-underline]="!dark()">
+                Directions<span class="visually-hidden"> to the {{ o.city }} office, Google Maps (opens in a new tab)</span> <span icon="arrow_outward" [size]="14"></span>
+              </a>
+            </p>
           }
         </li>
       }
@@ -105,9 +111,10 @@ export class OfficeGridComponent {
   readonly dark = computed(() => this.tone() === 'dark');
   address = (o: Office) => officeAddress(o);
   maps = (o: Office) => officeMapsUrl(o);
+  directions = (o: Office) => officeDirectionsUrl(o);
 }
 
-/** Client wordmarks (logos are not used without permission). */
+/** Client logos (from the company profile), or the client's wordmark when no logo has been uploaded. */
 @Component({
   selector: 'app-client-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -115,11 +122,12 @@ export class OfficeGridComponent {
     <ul class="tile-grid clients">
       @for (c of clients(); track c.name) {
         <li class="client d-flex flex-column align-items-center justify-content-center bg-white px-4 py-7 text-center" [attr.title]="c.name">
-          @if (c.logoUrl) { <img [src]="c.logoUrl" [alt]="c.name" class="client-logo" loading="lazy" /> }
+          @if (c.logoUrl) { <img [src]="c.logoUrl" [alt]="c.name + ' logo'" class="client-logo" loading="lazy" decoding="async" /> }
           @else { <span class="wordmark">{{ c.short }}</span> }
           <span class="mt-1 client-name">{{ c.name }}</span>
         </li>
       }
+      @for (mobile of fillers(); track $index) { <li class="filler bg-white" [class.mobile]="mobile" aria-hidden="true"></li> }
     </ul>
   `,
   styles: `
@@ -128,12 +136,20 @@ export class OfficeGridComponent {
     @media (min-width: 640px) { .clients { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .wordmark { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.12em; color: var(--c-muted); transition: color 150ms ease; }
     .client:hover .wordmark { color: var(--c-navy); }
-    .client-name { font-size: 11px; color: rgb(100 116 139 / 0.8); }
-    .client-logo { max-height: 2.5rem; width: auto; filter: grayscale(1); }
+    .client-name { font-size: 11px; color: rgb(100 116 139); }
+    .client-logo { max-height: 3rem; max-width: 100%; width: auto; object-fit: contain; }
+    .filler { display: none; }
+    .filler.mobile { display: block; }
+    @media (min-width: 640px) { .filler { display: block; } }
   `,
 })
 export class ClientBarComponent {
   readonly clients = input.required<Site['clients']>();
+  /** Blank cells that complete the last row (4 columns; 2 on phones), so it does not end in a grey gap. */
+  readonly fillers = computed(() => {
+    const n = this.clients().length;
+    return Array.from({ length: (4 - (n % 4)) % 4 }, (_, i) => i < n % 2);
+  });
 }
 
 /** Headshot, or a monogram plate until a photo is uploaded. */

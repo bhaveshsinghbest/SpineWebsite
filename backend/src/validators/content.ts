@@ -26,7 +26,8 @@ export const practiceInput = z.object({
 });
 
 export const sectorInput = z.object({
-  kind: z.enum(['sector', 'industry', 'pillar']),
+  /** Industries and Strategic Pillars were merged into Sectors; every page is now a sector. */
+  kind: z.literal('sector').default('sector'),
   slug, title: text(160), shortTitle: text(80), icon, tag: text(80), banner, metaDescription: text(200),
   summary: text(600), answer: text(2000), highlights: textList(300), sortOrder, status: publish,
   sections: z.array(sectionInput).default([]),
@@ -39,7 +40,9 @@ export const teamInput = z.object({
   focus: textList(200), bio: textList(3000), sortOrder, status: publish,
 });
 
-export const clientInput = z.object({ shortName: text(40), name: text(200), logoUrl: optImageUrl, sortOrder, status: publish });
+export const clientInput = z.object({
+  shortName: text(40), name: text(200), logoUrl: optImageUrl, segment: z.enum(['government', 'private']).default('private'), sortOrder, status: publish,
+});
 export const associateInput = z.object({ name: text(200), sortOrder, status: publish });
 export const officeInput = z.object({
   city: text(80), region: text(80), lines: textList(160), postalCode: optText(12), headOffice: z.boolean().default(false), sortOrder,
@@ -80,7 +83,7 @@ export const projectCategoryInput = z.object({ name: text(100), slug, sortOrder 
 
 export const projectInput = z.object({
   slug, title: text(200), categoryId: optId, sectorId: optId,
-  client: optText(200), location: optText(160), projectValue: optText(80),
+  client: optText(200), location: optText(160), projectValue: optText(80), advisoryRole: optText(300),
   startedOn: optDate, completedOn: optDate,
   summary: text(600), description: textList(4000), highlights: textList(300),
   coverImageUrl: optImageUrl,
@@ -105,14 +108,17 @@ const optImage = z.union([z.literal(''), imageUrl]).default('');
 const socialUrl = z.union([z.url().max(300).regex(/^https:\/\//, 'Must start with https://'), z.literal('')]).default('');
 const heading = z.object({ eyebrow: optStr(160), title: optStr(200), lead: optStr(600) });
 export const HOME_SECTIONS = ['about', 'services', 'industries', 'sectors', 'why', 'approach', 'clients', 'projects', 'news', 'testimonials', 'team', 'insights', 'careers', 'consultation'] as const;
-export const PAGE_KEYS = ['about', 'mission', 'vision', 'team', 'services', 'industries', 'sectors', 'pillars', 'projects', 'news', 'insights', 'clientele', 'association', 'testimonials', 'careers', 'contact', 'faq'] as const;
+// 'industries' and 'pillars' are kept so headings saved before Sectors absorbed them still validate.
+export const PAGE_KEYS = ['about', 'mission', 'vision', 'team', 'empanelments', 'footprint', 'services', 'industries', 'sectors', 'pillars', 'projects', 'news', 'insights', 'clientele', 'association', 'testimonials', 'careers', 'contact', 'faq'] as const;
+const phoneHref = (example: string) => z.string().trim().regex(/^\+[0-9]{8,15}$/, `International format, e.g. ${example}`);
 export const contentBlocks = {
   company: z.object({
     name: text(80), legalName: text(120), tagline: text(120), description: text(600), founded: z.coerce.number().int().min(1900).max(2100),
     url: z.url().max(120),
     email: z.email().max(160), careersEmail: z.email().max(160),
-    phoneMobile: text(30), phoneMobileHref: z.string().trim().regex(/^\+[0-9]{8,15}$/, 'International format, e.g. +919015435450'),
-    phoneLandline: text(30), phoneLandlineHref: z.string().trim().regex(/^\+[0-9]{8,15}$/, 'International format, e.g. +911145053697'),
+    /** Optional second number; empty hides it. */
+    phoneMobile: optStr(30), phoneMobileHref: z.union([z.literal(''), phoneHref('+919876543210')]).default(''),
+    phoneLandline: text(30), phoneLandlineHref: phoneHref('+911140570777'),
     social: z.object({
       linkedin: socialUrl, x: socialUrl, facebook: socialUrl, instagram: socialUrl, youtube: socialUrl,
     }),
@@ -145,6 +151,15 @@ export const contentBlocks = {
   approach: z.array(z.object({ title: text(120), text: text(400) })),
   whyChoose: z.array(z.object({ icon, title: text(80), text: text(400) })),
   stats: z.array(z.object({ label: text(60), value: text(40), unit: z.string().max(10).default(''), note: text(200) })),
+  /** Government empanelments (About Us → Empanelments). */
+  empanelments: z.array(z.object({ short: text(40), name: optStr(160), role: text(300), logoUrl: optImage })).max(40),
+  /** National Footprint map locations; x and y place the marker on the map image (per cent of its width and height). */
+  footprint: z.array(z.object({
+    name: text(80), clients: optStr(300), headquarters: z.boolean().default(false),
+    x: z.coerce.number().min(0).max(100), y: z.coerce.number().min(0).max(100),
+  })).max(60),
+  /** Pages shown in the public navigation, footer and sitemap. Hidden pages stay reachable by their address. */
+  visibility: z.object({ testimonials: z.boolean().default(false), news: z.boolean().default(false), association: z.boolean().default(false) }),
 } as const;
 export type ContentKey = keyof typeof contentBlocks;
 export const isContentKey = (k: string): k is ContentKey => k in contentBlocks;
@@ -160,6 +175,7 @@ export const listQuery = z.object({
   publishStatus: filterValue,
   categoryId: filterValue,
   sectorId: filterValue,
+  segment: filterValue,
   area: z.string().trim().max(160).optional(),
   job: z.coerce.number().int().positive().optional(),
   action: filterValue,

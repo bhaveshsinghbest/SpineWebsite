@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { bannerOg } from '../../core/banners';
 import { formatDate } from '../../core/format';
 import type { Project, ProjectList, ProjectStatus, Site } from '../../core/models';
 import { abs, breadcrumbs } from '../../core/schema';
@@ -13,7 +14,8 @@ import { CtaBandComponent } from '../../shared/sections';
 const SHARED = [RouterLink, IconComponent, PageHeroComponent, ProjectCardComponent, ProjectStatusComponent, CtaBandComponent, PageFallbackComponent, ...MOTION];
 const STATUSES: ProjectStatus[] = ['ongoing', 'completed', 'upcoming', 'on_hold'];
 
-/** /projects: published projects, filterable by status and category. Managed in Admin Panel → Project Management. */
+/** /projects: published projects, filterable by sector (?sector=<slug>), status and category, with a text search.
+ *  Managed in Admin Panel → Project Management. */
 @Component({
   selector: 'app-projects-page',
   imports: SHARED,
@@ -21,33 +23,52 @@ const STATUSES: ProjectStatus[] = ['ongoing', 'completed', 'upcoming', 'on_hold'
   template: `
     @if (ok(); as p) {
       <app-page-hero eyebrow="Our work" title="Projects" [content]="p.site.pages?.['projects']"
-        lead="Infrastructure and industry mandates Spine Advisory has structured, financed and helped deliver — from feasibility to commercial operation."
+        lead="Key mandates across highways, ropeways, logistics parks, intermodal stations, ports, metro and real estate — structured, financed and delivered with Spine Advisory."
         banner="highway-mountains" [crumbs]="crumbs" />
       <section class="py-16 py-lg-20">
         <div class="wrap stack-10">
           @if (p.data.data.length) {
-            <div class="d-flex flex-column gap-4 flex-lg-row align-items-lg-center justify-content-between">
-              <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter by status">
-                <button type="button" class="btn btn-compact" [class.btn-primary]="!status()" [class.btn-outline]="!!status()" [attr.aria-pressed]="!status()" (click)="status.set('')">All ({{ p.data.data.length }})</button>
-                @for (s of statuses(); track s.value) {
-                  <button type="button" class="btn btn-compact" [class.btn-primary]="status() === s.value" [class.btn-outline]="status() !== s.value" [attr.aria-pressed]="status() === s.value" (click)="status.set(s.value)">{{ s.label }} ({{ s.count }})</button>
-                }
-              </div>
+            <div class="filters d-flex flex-column gap-3 flex-md-row align-items-md-end" role="search" aria-label="Find a project">
+              <label class="filter-field filter-search">
+                <span class="fs-small fw-semibold text-ink-2">Search</span>
+                <span class="search-box">
+                  <span icon="search" [size]="18" class="search-icon text-muted" aria-hidden="true"></span>
+                  <input type="search" class="form-control" placeholder="Project, client or location" [value]="query()" (input)="query.set($any($event.target).value)" />
+                </span>
+              </label>
+              @if (p.data.sectors?.length) {
+                <label class="filter-field">
+                  <span class="fs-small fw-semibold text-ink-2">Sector</span>
+                  <select class="form-select" [value]="sector()" (change)="sector.set($any($event.target).value)">
+                    <option value="">All sectors</option>
+                    @for (s of p.data.sectors; track s.slug) { <option [value]="s.slug" [selected]="s.slug === sector()">{{ s.title }}</option> }
+                  </select>
+                </label>
+              }
               @if (p.data.categories.length > 1) {
-                <label class="d-flex align-items-center gap-2 fs-small text-muted">
-                  Category
-                  <select class="form-select select-compact" [value]="category()" (change)="category.set($any($event.target).value)">
+                <label class="filter-field">
+                  <span class="fs-small fw-semibold text-ink-2">Category</span>
+                  <select class="form-select" [value]="category()" (change)="category.set($any($event.target).value)">
                     <option value="">All categories</option>
                     @for (c of p.data.categories; track c.slug) { <option [value]="c.slug">{{ c.name }}</option> }
                   </select>
                 </label>
               }
             </div>
+            <div class="d-flex flex-column gap-3 flex-md-row align-items-md-center justify-content-between">
+              <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter by status">
+                <button type="button" class="btn btn-compact" [class.btn-primary]="!status()" [class.btn-outline]="!!status()" [attr.aria-pressed]="!status()" (click)="status.set('')">All ({{ matching().length }})</button>
+                @for (s of statuses(); track s.value) {
+                  <button type="button" class="btn btn-compact" [class.btn-primary]="status() === s.value" [class.btn-outline]="status() !== s.value" [attr.aria-pressed]="status() === s.value" (click)="status.set(s.value)">{{ s.label }} ({{ s.count }})</button>
+                }
+              </div>
+              <p class="m-0 fs-small text-muted" aria-live="polite">{{ shown().length }} of {{ p.data.data.length }} projects</p>
+            </div>
             <div class="grid gap-8" revealGroup>
               @for (pr of shown(); track pr.slug) { <app-project-card [project]="pr" class="g-col-12 g-col-md-6 g-col-lg-4" /> }
             </div>
             @if (!shown().length) {
-              <p class="text-center text-muted">No projects match these filters. <button type="button" class="btn-link-reset text-cobalt fw-semibold" (click)="status.set(''); category.set('')">Show all projects</button></p>
+              <p class="text-center text-muted">No projects match these filters. <button type="button" class="btn-link-reset text-cobalt fw-semibold" (click)="clear()">Show all projects</button></p>
             }
           } @else {
             <div class="card mx-auto mw-2xl p-8 text-center">
@@ -64,7 +85,11 @@ const STATUSES: ProjectStatus[] = ['ongoing', 'completed', 'upcoming', 'on_hold'
   `,
   styles: `
     :host { display: block; }
-    .select-compact { width: auto; min-width: 14rem; padding-block: 0.45rem; }
+    .filter-field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 14rem; }
+    .filter-search { flex: 1 1 auto; }
+    .search-box { position: relative; display: block; }
+    .search-icon { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .search-box .form-control { padding-left: 2.4rem; }
     .btn-link-reset { background: none; border: 0; padding: 0; text-decoration: underline; }
   `,
 })
@@ -72,17 +97,33 @@ export class ProjectsPage extends PageBase<ProjectList> {
   readonly crumbs = [{ name: 'Home', href: '/' }, { name: 'Projects', href: '/projects/' }];
   readonly status = signal<ProjectStatus | ''>('');
   readonly category = signal('');
+  readonly sector = signal(inject(ActivatedRoute).snapshot.queryParamMap.get('sector') ?? '');
+  readonly query = signal('');
+  /** Projects matching the sector, category and search (the status buttons count within these). */
+  protected readonly matching = computed(() => {
+    const words = this.query().toLowerCase().split(/\s+/).filter(Boolean);
+    return (this.ok()?.data.data ?? []).filter((x) => {
+      if (this.sector() && x.sector?.slug !== this.sector()) return false;
+      if (this.category() && x.category?.slug !== this.category()) return false;
+      const text = [x.title, x.client, x.location, x.value, x.role, x.summary, x.sector?.title].filter(Boolean).join(' ').toLowerCase();
+      return words.every((w) => text.includes(w));
+    });
+  });
   readonly statuses = computed(() => {
-    const all = this.ok()?.data.data ?? [];
+    const all = this.matching();
     return STATUSES.map((value) => ({ value, label: PROJECT_STATUS_LABEL[value], count: all.filter((x) => x.status === value).length })).filter((x) => x.count > 0);
   });
-  readonly shown = computed(() =>
-    (this.ok()?.data.data ?? []).filter((x) => (!this.status() || x.status === this.status()) && (!this.category() || x.category?.slug === this.category())),
-  );
+  readonly shown = computed(() => this.matching().filter((x) => !this.status() || x.status === this.status()));
+  clear() {
+    this.status.set('');
+    this.category.set('');
+    this.sector.set('');
+    this.query.set('');
+  }
   protected meta(site: Site, d: ProjectList) {
     return {
       title: site.pages?.['projects']?.title || 'Projects',
-      description: 'Infrastructure and industry projects advised by Spine Advisory: transaction advisory, project finance, independent engineering and risk across India.',
+      description: 'Key projects advised by Spine Advisory: highways for NHAI and MoRTH, ropeways, multi-modal logistics parks, intermodal stations, ports, metro and real estate.',
       schema: [
         breadcrumbs(this.crumbs),
         { '@type': 'CollectionPage', name: 'Projects', hasPart: d.data.map((x) => ({ '@type': 'CreativeWork', name: x.title, url: abs(`/projects/${x.slug}/`) })) },
@@ -101,7 +142,7 @@ export interface ProjectData { project: Project; related: Project[] }
   template: `
     @if (ok(); as p) {
       @let pr = p.data.project;
-      <app-page-hero [eyebrow]="pr.category?.name ?? 'Project'" [title]="pr.title" [lead]="pr.summary" [crumbs]="crumbs()">
+      <app-page-hero [eyebrow]="pr.sector?.title ?? pr.category?.name ?? 'Project'" [title]="pr.title" [lead]="pr.summary" [crumbs]="crumbs()">
         <div class="d-flex flex-wrap align-items-center gap-3 pt-2"><app-project-status [status]="pr.status" /></div>
       </app-page-hero>
 
@@ -137,11 +178,11 @@ export interface ProjectData { project: Project; related: Project[] }
           <aside class="g-col-12 g-col-lg-4">
             <div class="sticky-panel stack-6">
               <dl class="card p-6 stack-4 m-0">
-                @for (f of facts(); track f.label) {
-                  <div><dt class="eyebrow text-muted">{{ f.label }}</dt><dd class="mt-1 mb-0 text-ink">{{ f.value }}</dd></div>
-                }
                 @if (pr.sector; as s) {
                   <div><dt class="eyebrow text-muted">Sector</dt><dd class="mt-1 mb-0"><a [routerLink]="s.href" class="text-cobalt fw-semibold">{{ s.title }}</a></dd></div>
+                }
+                @for (f of facts(); track f.label) {
+                  <div><dt class="eyebrow text-muted">{{ f.label }}</dt><dd class="mt-1 mb-0 text-ink">{{ f.value }}</dd></div>
                 }
               </dl>
               <div class="navy-field rounded p-6 text-white">
@@ -182,8 +223,9 @@ export class ProjectPage extends PageBase<ProjectData> {
     if (!pr) return [];
     const period = [pr.startedOn && formatDate(pr.startedOn), pr.completedOn && formatDate(pr.completedOn)].filter(Boolean).join(' – ');
     return [
-      { label: 'Client', value: pr.client }, { label: 'Location', value: pr.location }, { label: 'Project value', value: pr.value },
-      { label: pr.completedOn ? 'Period' : 'Started', value: period }, { label: 'Status', value: PROJECT_STATUS_LABEL[pr.status] },
+      { label: 'Client', value: pr.client }, { label: 'Location', value: pr.location }, { label: 'Project size', value: pr.value },
+      { label: 'Role of Spine Advisory', value: pr.role },
+      { label: pr.completedOn ? 'Period' : 'Started', value: period }, { label: 'Project status', value: PROJECT_STATUS_LABEL[pr.status] },
       { label: 'Category', value: pr.category?.name },
     ].filter((f) => !!f.value) as { label: string; value: string }[];
   });
@@ -192,7 +234,7 @@ export class ProjectPage extends PageBase<ProjectData> {
     return {
       title: pr.title,
       description: pr.summary.slice(0, 160),
-      image: pr.coverImageUrl,
+      image: pr.coverImageUrl ?? bannerOg(pr.sector?.banner),
       schema: [breadcrumbs(this.crumbs()), { '@type': 'CreativeWork', name: pr.title, description: pr.summary, url: abs(`/projects/${pr.slug}/`) }],
     };
   }

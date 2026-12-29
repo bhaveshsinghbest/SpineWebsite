@@ -47,6 +47,7 @@ export interface ResourceConfig {
 }
 
 const published: Option[] = [{ value: 'published', label: 'Published' }, { value: 'draft', label: 'Draft' }];
+const CLIENT_SEGMENTS: Option[] = [{ value: 'government', label: 'Government' }, { value: 'private', label: 'Private sector' }];
 const banners: Option[] = BANNER_KEYS.map((k) => ({ value: k, label: k }));
 const status: Field = { key: 'status', label: 'Status', type: 'select', options: published, required: true, hint: 'Drafts are hidden from the website.' };
 const sortOrder: Field = { key: 'sortOrder', label: 'Display order', type: 'number', min: 0, hint: 'Lower numbers appear first.' };
@@ -105,15 +106,13 @@ export const RESOURCES: ResourceConfig[] = [
     ],
   },
   {
-    name: 'sectors', label: 'Industries & Sectors', singular: 'page', permission: 'content', icon: 'factory',
-    description: 'Industries, infrastructure sectors and strategic pillars.',
-    columns: [{ key: 'title', label: 'Title', sort: 'title' }, { key: 'kind', label: 'Type' }, { key: 'slug', label: 'URL slug', sort: 'slug' }, { key: 'sortOrder', label: 'Order', sort: 'sortOrder' }, { key: 'status', label: 'Status', kind: 'status', sort: 'status' }],
+    name: 'sectors', label: 'Sectors', singular: 'sector', permission: 'content', icon: 'factory',
+    description: 'Sector pages (main menu → Sectors), in menu order. Projects are linked to a sector in Project Management.',
+    columns: [{ key: 'title', label: 'Title', sort: 'title' }, { key: 'slug', label: 'URL slug', sort: 'slug' }, { key: 'sortOrder', label: 'Order', sort: 'sortOrder' }, { key: 'status', label: 'Status', kind: 'status', sort: 'status' }],
     statuses: published, slugFrom: 'title', quickActions: publishActions(), invalidates: ['sectors'],
-    tabs: { key: 'kind', options: [{ value: 'industry', label: 'Industries' }, { value: 'sector', label: 'Infrastructure sectors' }, { value: 'pillar', label: 'Strategic pillars' }] },
-    defaults: { status: 'published', sortOrder: 0, kind: 'industry' },
-    publicUrl: (r) => (r['status'] === 'published' ? `/${({ sector: 'sectors', industry: 'industries', pillar: 'strategic-pillars' } as Record<string, string>)[r['kind']]}/${r['slug']}/` : null),
+    defaults: { status: 'published', sortOrder: 0, kind: 'sector' },
+    publicUrl: (r) => (r['status'] === 'published' ? `/sectors/${r['slug']}/` : null),
     fields: [
-      { key: 'kind', label: 'Type', type: 'select', required: true, options: [{ value: 'industry', label: 'Industry' }, { value: 'sector', label: 'Infrastructure sector' }, { value: 'pillar', label: 'Strategic pillar' }] },
       { key: 'title', label: 'Title', type: 'text', required: true, max: 160 },
       { key: 'shortTitle', label: 'Short title (menus, cards)', type: 'text', required: true, max: 80 },
       { key: 'slug', label: 'URL slug', type: 'slug', required: true, max: 100 },
@@ -149,12 +148,18 @@ export const RESOURCES: ResourceConfig[] = [
   },
   {
     name: 'clients', label: 'Clients', singular: 'client', permission: 'content', icon: 'workspace_premium',
-    description: 'Organisations shown on Clientele and the homepage.',
-    columns: [{ key: 'name', label: 'Name', sort: 'name' }, { key: 'shortName', label: 'Wordmark', sort: 'shortName' }, { key: 'sortOrder', label: 'Order', sort: 'sortOrder' }, { key: 'status', label: 'Status', kind: 'status', sort: 'status' }],
-    statuses: published, defaults: { status: 'published', sortOrder: 0 }, quickActions: publishActions(),
+    description: 'Organisations shown on Clientele and the homepage. Government clients are listed before private sector clients.',
+    columns: [
+      { key: 'name', label: 'Name', sort: 'name' }, { key: 'shortName', label: 'Wordmark', sort: 'shortName' },
+      { key: 'segment', label: 'Type', sort: 'segment', value: (r) => CLIENT_SEGMENTS.find((s) => s.value === r['segment'])?.label ?? r['segment'] },
+      { key: 'sortOrder', label: 'Order', sort: 'sortOrder' }, { key: 'status', label: 'Status', kind: 'status', sort: 'status' },
+    ],
+    statuses: published, filters: [{ key: 'segment', label: 'Government & private', options: CLIENT_SEGMENTS }],
+    defaults: { status: 'published', sortOrder: 0, segment: 'government' }, quickActions: publishActions(),
     fields: [
       { key: 'name', label: 'Full name', type: 'text', required: true, max: 200 },
       { key: 'shortName', label: 'Wordmark (short name)', type: 'text', required: true, max: 40 },
+      { key: 'segment', label: 'Client type', type: 'select', required: true, options: CLIENT_SEGMENTS, hint: 'Government clients are shown first.' },
       { key: 'logoUrl', label: 'Logo (only with permission to use it)', type: 'image' },
       status, sortOrder,
     ],
@@ -264,7 +269,7 @@ export const RESOURCES: ResourceConfig[] = [
     name: 'projects', label: 'Projects', singular: 'project', permission: 'projects', icon: 'apartment',
     description: 'Projects and project details shown in the public Projects section once published.',
     columns: [
-      { key: 'title', label: 'Project', sort: 'title' }, { key: 'categoryName', label: 'Category' }, { key: 'client', label: 'Client', sort: 'client' },
+      { key: 'title', label: 'Project', sort: 'title' }, { key: 'sectorTitle', label: 'Sector' }, { key: 'client', label: 'Client', sort: 'client' },
       { key: 'status', label: 'Project status', kind: 'status', sort: 'status' }, { key: 'publishStatus', label: 'Website', kind: 'status', sort: 'publishStatus' },
       { key: 'updatedAt', label: 'Updated', kind: 'date', sort: 'updatedAt' },
     ],
@@ -282,9 +287,10 @@ export const RESOURCES: ResourceConfig[] = [
       { key: 'slug', label: 'URL slug', type: 'slug', required: true, max: 100, hint: '/projects/<slug>/' },
       { key: 'client', label: 'Client', type: 'text', max: 200 },
       { key: 'categoryId', label: 'Category', type: 'select', optionsFrom: 'projectCategories', hint: 'Manage categories under Project Management → Categories.' },
-      { key: 'sectorId', label: 'Sector / industry', type: 'select', optionsFrom: 'sectors' },
+      { key: 'sectorId', label: 'Sector', type: 'select', optionsFrom: 'sectors', hint: 'The project is listed on this sector’s page and in the Projects filter.' },
       { key: 'location', label: 'Location', type: 'text', max: 160 },
-      { key: 'projectValue', label: 'Project value / size', type: 'text', max: 80, hint: 'e.g. ₹1,250 crore · 120 km' },
+      { key: 'projectValue', label: 'Project size / value', type: 'text', max: 80, hint: 'e.g. ₹1,250 crore · 120 km · 667 acres' },
+      { key: 'advisoryRole', label: 'Role of Spine Advisory', type: 'textarea', rows: 2, max: 300, hint: 'e.g. Transaction advisor · Programme Management Consultant' },
       { key: 'startedOn', label: 'Start date', type: 'date' },
       { key: 'completedOn', label: 'Completion date', type: 'date' },
       { key: 'status', label: 'Project status', type: 'select', required: true, options: PROJECT_STATUSES },
@@ -372,8 +378,8 @@ export const CONTENT_BLOCKS: ContentBlockConfig[] = [
         { key: 'careersEmail', label: 'Careers email', type: 'email', required: true },
         { key: 'phoneLandline', label: 'Office phone (display)', type: 'text', required: true, max: 30 },
         { key: 'phoneLandlineHref', label: 'Office phone (dialling, +91…)', type: 'text', required: true, max: 20 },
-        { key: 'phoneMobile', label: 'Mobile (display)', type: 'text', required: true, max: 30 },
-        { key: 'phoneMobileHref', label: 'Mobile (dialling, +91…)', type: 'text', required: true, max: 20 },
+        { key: 'phoneMobile', label: 'Mobile (display, optional)', type: 'text', max: 30, hint: 'Leave empty to show only the office phone.' },
+        { key: 'phoneMobileHref', label: 'Mobile (dialling, +91…)', type: 'text', max: 20 },
         { key: 'logoUrl', label: 'Logo (header)', type: 'image', hint: 'Leave empty to use the standard logo. A wide PNG or WebP with a transparent background works best.' },
         { key: 'logoWhiteUrl', label: 'Logo for dark backgrounds (footer)', type: 'image', hint: 'Leave empty to use a white version of the standard logo.' },
         { key: 'social', label: 'Social media links', type: 'group', fields: [
@@ -460,12 +466,48 @@ export const CONTENT_BLOCKS: ContentBlockConfig[] = [
     key: 'stats', label: 'Headline figures', description: 'Figures in the homepage hero and Overview page.',
     field: {
       key: 'value', label: 'Figures', type: 'objects', itemLabel: 'figure', summaryKey: 'label',
-      hint: 'Values can use live counts: {{founded}}, {{practiceCount}}, {{serviceCount}}, {{sectorCount}}.',
+      hint: 'Use figures from the company profile. Values can also use live counts: {{founded}}, {{practiceCount}}, {{serviceCount}}, {{sectorCount}}.',
       fields: [
         { key: 'label', label: 'Label', type: 'text', required: true, max: 60 },
         { key: 'value', label: 'Value', type: 'text', required: true, max: 40 },
         { key: 'unit', label: 'Suffix (e.g. +)', type: 'text', max: 10 },
         { key: 'note', label: 'Note', type: 'textarea', rows: 2, required: true, max: 200 },
+      ],
+    },
+  },
+  {
+    key: 'empanelments', label: 'Government empanelments', description: 'Agencies the firm is empanelled with (About Us → Government Empanelments).',
+    field: {
+      key: 'value', label: 'Empanelments', type: 'objects', itemLabel: 'empanelment', summaryKey: 'short',
+      fields: [
+        { key: 'short', label: 'Agency (short name)', type: 'text', required: true, max: 40 },
+        { key: 'name', label: 'Full name', type: 'text', max: 160, wide: true },
+        { key: 'role', label: 'Role of Spine Advisory', type: 'textarea', rows: 2, required: true, max: 300 },
+        { key: 'logoUrl', label: 'Logo', type: 'image' },
+      ],
+    },
+  },
+  {
+    key: 'footprint', label: 'National footprint', description: 'Locations on the map of India (About Us → National Footprint).',
+    field: {
+      key: 'value', label: 'Locations', type: 'objects', itemLabel: 'location', summaryKey: 'name',
+      hint: 'The pins are part of the map image. Position (0–100) places the clickable area over a pin: left-to-right and top-to-bottom as a percentage of the map.',
+      fields: [
+        { key: 'name', label: 'Location', type: 'text', required: true, max: 80 },
+        { key: 'clients', label: 'Clients (comma-separated)', type: 'text', max: 300, wide: true },
+        { key: 'headquarters', label: 'Headquarters', type: 'boolean' },
+        { key: 'x', label: 'Position — across (%)', type: 'number', required: true, min: 0, maxValue: 100 },
+        { key: 'y', label: 'Position — down (%)', type: 'number', required: true, min: 0, maxValue: 100 },
+      ],
+    },
+  },
+  {
+    key: 'visibility', label: 'Page visibility', description: 'Show or hide optional pages in the menus, footer, homepage and sitemap. Hidden pages stay reachable by their address.',
+    field: {
+      key: 'value', label: 'Pages', type: 'group', fields: [
+        { key: 'testimonials', label: 'Show Testimonials', type: 'boolean' },
+        { key: 'news', label: 'Show Announcements & News', type: 'boolean' },
+        { key: 'association', label: 'Show Association (associate firms)', type: 'boolean' },
       ],
     },
   },

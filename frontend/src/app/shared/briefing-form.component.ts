@@ -37,12 +37,11 @@ import { IconComponent } from './icon.component';
         </div>
       </div>
       <div>
-        <label class="form-label" for="f-sector">Area of interest *</label>
-        <select id="f-sector" formControlName="area" class="form-select">
-          <option value="" disabled>Select a sector or practice</option>
-          @for (g of groups(); track g.label) {
-            <optgroup [label]="g.label">@for (o of g.options; track o) { <option [value]="o">{{ o }}</option> }</optgroup>
-          }
+        <label class="form-label" for="f-sector">Sector *</label>
+        <!-- The blank option is enabled and first, so the browser shows it (not the first sector) before the form is ready. -->
+        <select id="f-sector" formControlName="area" class="form-select" [attr.aria-invalid]="err('area') ? 'true' : null">
+          <option value="">Select Sector</option>
+          @for (o of sectors(); track o) { <option [value]="o">{{ o }}</option> }
           <option value="Other">Other</option>
         </select>
         @if (err('area'); as e) { <p class="field-error">{{ e }}</p> }
@@ -87,22 +86,15 @@ export class BriefingFormComponent {
   readonly status = signal<{ ok: boolean; text: string } | null>(null);
   private serverErrors = signal<Record<string, string[]>>({});
 
-  readonly groups = computed(() => {
-    const n = this.site().navigation;
-    return [
-      { label: 'Industries', options: n.industries.map((x) => x.title) },
-      { label: 'Infrastructure sectors', options: n.sectors.map((x) => x.title) },
-      { label: 'Strategic pillars', options: n.pillars.map((x) => x.title) },
-      { label: 'Services', options: n.practices.map((x) => x.title) },
-    ].filter((g) => g.options.length);
-  });
+  /** The published sectors (the server accepts only these, or "Other"). */
+  readonly sectors = computed(() => this.site().navigation.sectors.map((x) => x.title));
 
   err(name: keyof typeof this.form.controls): string | null {
     const c = this.form.controls[name];
     const server = this.serverErrors()[name]?.[0];
     if (server) return server;
     if (!c.touched || c.valid) return null;
-    if (c.hasError('required')) return 'This field is required.';
+    if (c.hasError('required')) return name === 'area' ? 'Select a sector.' : 'This field is required.';
     if (c.hasError('email')) return 'Enter a valid email address.';
     if (c.hasError('pattern')) return 'Enter a valid phone number.';
     return 'Please check this field.';

@@ -1,9 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, shareReplay } from 'rxjs';
-import type { Announcement, Article, FaqGroup, JobOpening, Leader, Paged, Practice, Project, ProjectList, Sector, SectorKind, Site, Testimonial } from './models';
-
-const COLLECTION: Record<SectorKind, string> = { sector: 'sectors', industry: 'industries', pillar: 'strategic-pillars' };
+import type { Announcement, Article, FaqGroup, JobOpening, Leader, Paged, Practice, Project, ProjectList, Sector, Site, Testimonial } from './models';
 
 /** Public website API. All requests are relative (/api/...): same-origin in the browser, proxied on the server. */
 @Injectable({ providedIn: 'root' })
@@ -19,8 +17,8 @@ export class ApiService {
 
   practices = () => this.http.get<Practice[]>('/api/practices');
   practice = (slug: string) => this.http.get<Practice>(`/api/practices/${encodeURIComponent(slug)}`);
-  sectors = (kind: SectorKind) => this.http.get<Sector[]>(`/api/collections/${COLLECTION[kind]}`);
-  sector = (kind: SectorKind, slug: string) => this.http.get<Sector>(`/api/collections/${COLLECTION[kind]}/${encodeURIComponent(slug)}`);
+  sectors = () => this.http.get<Sector[]>('/api/collections/sectors');
+  sector = (slug: string) => this.http.get<Sector>(`/api/collections/sectors/${encodeURIComponent(slug)}`);
   teamMember = (slug: string) => this.http.get<Leader>(`/api/team/${encodeURIComponent(slug)}`);
   articles = (page = 1, pageSize = 12, category?: string) => {
     let params = new HttpParams().set('page', page).set('pageSize', pageSize);

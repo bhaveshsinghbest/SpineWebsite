@@ -95,7 +95,7 @@ import { ConfirmService } from './ui';
             </div>
             @if (!lookup().length) { <div class="form-text">Nothing to choose from yet.</div> }
           }
-          @case ('number') { <input type="number" class="form-control" [id]="id()" [formControl]="ctrl()" [class.is-invalid]="err()" /> }
+          @case ('number') { <input type="number" step="any" class="form-control" [id]="id()" [formControl]="ctrl()" [class.is-invalid]="err()" /> }
           @case ('date') { <input type="date" class="form-control" [id]="id()" [formControl]="ctrl()" [class.is-invalid]="err()" /> }
           @case ('datetime') { <input type="datetime-local" class="form-control" [id]="id()" [formControl]="ctrl()" [class.is-invalid]="err()" /> }
           @case ('image') {

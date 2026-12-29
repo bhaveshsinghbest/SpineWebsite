@@ -23,13 +23,23 @@ const SHARED = [RouterLink, IconComponent, PageHeroComponent, SectionHeaderCompo
   template: `
     @if (ok(); as p) {
       <app-page-hero eyebrow="Trusted institutional relationships" title="Clientele" [content]="p.site.pages?.['clientele']"
-        lead="Infrastructure developers, EPC contractors and consulting firms who rely on Spine Advisory for transaction, financial and engineering advice." banner="logistics" [crumbs]="crumbs" />
-      <section class="py-20">
-        <div class="wrap stack-10">
-          <app-section-header eyebrow="Our clients" title="Concessionaires, developers & conglomerates" lead="A selection of organisations Spine Advisory has served." />
-          <app-client-bar [clients]="p.site.clients" />
-        </div>
-      </section>
+        lead="Government authorities, public sector undertakings, infrastructure developers and contractors who rely on Spine Advisory for transaction, financial and engineering advice." banner="logistics" [crumbs]="crumbs" />
+      @if (government().length) {
+        <section class="py-20" aria-labelledby="clients-government">
+          <div class="wrap stack-10">
+            <app-section-header eyebrow="Government clients" title="Ministries, authorities & public sector undertakings" lead="Central and state government organisations Spine Advisory has served." headingId="clients-government" />
+            <app-client-bar [clients]="government()" />
+          </div>
+        </section>
+      }
+      @if (privateSector().length) {
+        <section class="py-20" [class.border-top]="government().length" [class.bg-white]="government().length" aria-labelledby="clients-private">
+          <div class="wrap stack-10">
+            <app-section-header eyebrow="Private sector clients" title="Concessionaires, developers & contractors" lead="Infrastructure developers and contractors Spine Advisory has served." headingId="clients-private" />
+            <app-client-bar [clients]="privateSector()" />
+          </div>
+        </section>
+      }
       <section class="border-top border-bottom bg-white py-20">
         <div class="wrap stack-12">
           <app-section-header eyebrow="Who we work for" title="Public and private sector clients" />
@@ -43,8 +53,13 @@ const SHARED = [RouterLink, IconComponent, PageHeroComponent, SectionHeaderCompo
             }
           </div>
           <div class="d-flex flex-column align-items-start justify-content-between gap-4 rounded border bg-mist p-5 flex-sm-row align-items-sm-center">
-            <p class="d-flex align-items-center gap-3 fs-small text-ink-2"><span icon="workspace_premium" [size]="22" class="text-cobalt"></span>We also work alongside a network of associate firms in audit, consulting and advisory.</p>
-            <a routerLink="/association" class="link-arrow flex-shrink-0 fs-sm">Our associations <span icon="arrow_forward" [size]="16"></span></a>
+            @if (p.site.visibility?.association && p.site.associates.length) {
+              <p class="d-flex align-items-center gap-3 fs-small text-ink-2"><span icon="workspace_premium" [size]="22" class="text-cobalt"></span>We also work alongside a network of associate firms in audit, consulting and advisory.</p>
+              <a routerLink="/association" class="link-arrow flex-shrink-0 fs-sm">Our associations <span icon="arrow_forward" [size]="16"></span></a>
+            } @else {
+              <p class="d-flex align-items-center gap-3 fs-small text-ink-2"><span icon="account_balance" [size]="22" class="text-cobalt"></span>Spine Advisory is empanelled with central and state agencies as consultants and transaction advisors.</p>
+              <a routerLink="/about/empanelments" class="link-arrow flex-shrink-0 fs-sm">Our empanelments <span icon="arrow_forward" [size]="16"></span></a>
+            }
           </div>
         </div>
       </section>
@@ -54,16 +69,18 @@ const SHARED = [RouterLink, IconComponent, PageHeroComponent, SectionHeaderCompo
 })
 export class ClientelePage extends PageBase<null> {
   readonly crumbs = [{ name: 'Home', href: '/' }, { name: 'Clientele', href: '/clientele/' }];
+  readonly government = computed(() => (this.ok()?.site.clients ?? []).filter((c) => c.segment === 'government'));
+  readonly privateSector = computed(() => (this.ok()?.site.clients ?? []).filter((c) => c.segment !== 'government'));
   readonly segments = [
     { icon: 'account_balance', title: 'Government & public authorities', text: 'Central and state departments, authorities and public sector undertakings preparing and procuring projects.' },
     { icon: 'engineering', title: 'Developers & EPC contractors', text: 'Concessionaires and contractors bidding for, financing and executing infrastructure projects.' },
-    { icon: 'domain', title: 'Enterprises & promoters', text: 'Manufacturing, real estate and logistics businesses raising capital and strengthening operations.' },
+    { icon: 'domain', title: 'Enterprises & promoters', text: 'Real estate, logistics and infrastructure businesses raising capital and strengthening operations.' },
     { icon: 'insights', title: 'Investors & lenders', text: 'Funds, banks and financial institutions needing due diligence, valuation and independent review.' },
   ];
   protected meta(site: Site) {
     return {
       title: 'Clientele',
-      description: `Spine Advisory clients include ${site.clients.slice(0, 4).map((c) => c.name).join(', ')} and other infrastructure developers and EPC leaders.`,
+      description: `Spine Advisory clients include ${site.clients.slice(0, 4).map((c) => c.name).join(', ')} and other government authorities and infrastructure developers.`,
       schema: [breadcrumbs(this.crumbs)],
     };
   }
@@ -204,8 +221,8 @@ export class TestimonialsPage extends PageBase<Testimonial[]> {
             <div class="card stack-5 p-7">
               <h2 class="eyebrow text-ink">General enquiries</h2>
               <p class="d-flex align-items-center gap-3"><span icon="mail" class="text-cobalt"></span><a class="hover-cobalt" [href]="'mailto:' + c.email">{{ c.email }}</a></p>
-              <p class="d-flex align-items-center gap-3"><span icon="call" class="text-cobalt"></span><span><a class="hover-cobalt" [href]="'tel:' + c.phoneLandlineHref">{{ c.phoneLandline }}</a> · <a class="hover-cobalt" [href]="'tel:' + c.phoneMobileHref">{{ c.phoneMobile }}</a></span></p>
-              <p class="d-flex align-items-start gap-3"><span icon="domain" class="mt-0h text-cobalt"></span><span class="text-muted">{{ c.legalName }} · Head office: {{ headAddress() }}</span></p>
+              <p class="d-flex align-items-center gap-3"><span icon="call" class="text-cobalt"></span><span><a class="hover-cobalt" [href]="'tel:' + c.phoneLandlineHref">{{ c.phoneLandline }}</a>@if (c.phoneMobile && c.phoneMobileHref) { · <a class="hover-cobalt" [href]="'tel:' + c.phoneMobileHref">{{ c.phoneMobile }}</a> }</span></p>
+              <p class="d-flex align-items-start gap-3"><span icon="domain" class="mt-0h text-cobalt"></span><span class="text-muted">{{ c.legalName }} · Corporate office: {{ headAddress() }}</span></p>
             </div>
             <div class="navy-field rounded p-7 text-white">
               <p class="eyebrow text-amber-soft">What happens next</p>
@@ -228,7 +245,8 @@ export class TestimonialsPage extends PageBase<Testimonial[]> {
           <div class="g-col-12 g-col-lg-4">
             <p class="eyebrow text-cobalt">Pan-India presence</p>
             <h2 class="mt-2 section-title">Our offices</h2>
-            <p class="mt-3 text-muted">Partner-led teams in four of India’s principal commercial and administrative centres, serving clients nationwide.</p>
+            <p class="mt-3 text-muted">Our corporate office in New Delhi and branch office in Mumbai serve central and state agencies across India.</p>
+            <a routerLink="/about/footprint" class="link-arrow mt-5">Our national footprint <span icon="arrow_forward" [size]="16"></span></a>
           </div>
           <app-office-grid [offices]="p.site.offices" class="g-col-12 g-col-lg-8" />
         </div>

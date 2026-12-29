@@ -20,7 +20,9 @@ export function getSite() {
     const [offices, team, clients, associates, practices, sectorRows] = await Promise.all([
       db().select().from(s.offices).orderBy(asc(s.offices.sortOrder), asc(s.offices.id)),
       db().select().from(s.teamMembers).where(eq(s.teamMembers.status, published)).orderBy(asc(s.teamMembers.sortOrder), asc(s.teamMembers.id)),
-      db().select().from(s.clients).where(eq(s.clients.status, published)).orderBy(asc(s.clients.sortOrder), asc(s.clients.id)),
+      // Government clients first, then private sector clients.
+      db().select().from(s.clients).where(eq(s.clients.status, published))
+        .orderBy(sql`case when ${s.clients.segment} = 'government' then 0 else 1 end`, asc(s.clients.sortOrder), asc(s.clients.id)),
       db().select().from(s.associates).where(eq(s.associates.status, published)).orderBy(asc(s.associates.sortOrder), asc(s.associates.id)),
       db()
         .select({ slug: s.practices.slug, title: s.practices.title, icon: s.practices.icon, itemCount: count(s.practiceItems.id) })
@@ -32,7 +34,7 @@ export function getSite() {
       db()
         .select({ kind: s.sectors.kind, slug: s.sectors.slug, title: s.sectors.title, shortTitle: s.sectors.shortTitle, icon: s.sectors.icon, tag: s.sectors.tag })
         .from(s.sectors)
-        .where(eq(s.sectors.status, published))
+        .where(and(eq(s.sectors.kind, 'sector'), eq(s.sectors.status, published)))
         .orderBy(asc(s.sectors.sortOrder), asc(s.sectors.id)),
     ]);
     const company = blocks.company ?? {};
@@ -41,11 +43,13 @@ export function getSite() {
       founded: String(company.founded ?? ''),
       practiceCount: String(practices.length),
       serviceCount: String(serviceCount),
-      sectorCount: String(sectorRows.filter((x) => x.kind !== 'pillar').length),
+      sectorCount: String(sectorRows.length),
     };
     const stats = (blocks.stats ?? []).map((st: any) => ({ ...st, value: String(st.value).replace(/\{\{(\w+)\}\}/g, (_: string, k: string) => counts[k] ?? '') }));
     const icons = new Set<string>();
     for (const x of [...practices, ...sectorRows, ...(blocks.values ?? []), ...(blocks.whyChoose ?? [])]) if (x.icon) icons.add(x.icon);
+    // Pages that can be hidden from the menus (Admin Panel → Website Settings → Page visibility). Missing means shown.
+    const visibility = { testimonials: true, news: true, association: true, ...(blocks.visibility ?? {}) };
 
     return {
       company,
@@ -61,13 +65,14 @@ export function getSite() {
       whyChoose: blocks.whyChoose ?? [],
       stats,
       leaders: team.map(toLeader),
-      clients: clients.map((c) => ({ short: c.shortName, name: c.name, logoUrl: c.logoUrl })),
+      clients: clients.map((c) => ({ short: c.shortName, name: c.name, logoUrl: c.logoUrl, segment: c.segment as 'government' | 'private' })),
       associates: associates.map((a) => a.name),
+      empanelments: blocks.empanelments ?? [],
+      footprint: blocks.footprint ?? [],
+      visibility,
       navigation: {
         practices: practices.map((p) => ({ slug: p.slug, title: p.title, icon: p.icon, itemCount: Number(p.itemCount) })),
-        industries: sectorRows.filter((x) => x.kind === 'industry'),
-        sectors: sectorRows.filter((x) => x.kind === 'sector'),
-        pillars: sectorRows.filter((x) => x.kind === 'pillar'),
+        sectors: sectorRows.map(({ kind: _k, ...x }) => x),
       },
       icons: [...icons].sort(),
     };
@@ -112,7 +117,7 @@ export async function getPractice(slug: string) {
   return p;
 }
 
-export function getSectors(kind: 'sector' | 'industry' | 'pillar') {
+export function getSectors(kind: 'sector') {
   return cached(`sectors:${kind}`, async () => {
     const rows = await db().select().from(s.sectors).where(and(eq(s.sectors.kind, kind), eq(s.sectors.status, published))).orderBy(asc(s.sectors.sortOrder), asc(s.sectors.id));
     const ids = rows.map((r) => r.id);
@@ -137,7 +142,7 @@ export function getSectors(kind: 'sector' | 'industry' | 'pillar') {
   });
 }
 
-export async function getSector(kind: 'sector' | 'industry' | 'pillar', slug: string) {
+export async function getSector(kind: 'sector', slug: string) {
   const x = (await getSectors(kind)).find((y) => y.slug === slug);
   if (!x) throw notFound('Page');
   return x;
@@ -229,10 +234,10 @@ type ProjectStatus = (typeof projectStatuses)[number];
 export function getProjects() {
   return cached('projects', async () => {
     const rows = await db()
-      .select({ p: s.projects, category: { name: s.projectCategories.name, slug: s.projectCategories.slug }, sector: { title: s.sectors.title, slug: s.sectors.slug, kind: s.sectors.kind } })
+      .select({ p: s.projects, category: { name: s.projectCategories.name, slug: s.projectCategories.slug }, sector: { title: s.sectors.title, slug: s.sectors.slug, icon: s.sectors.icon, banner: s.sectors.banner } })
       .from(s.projects)
       .leftJoin(s.projectCategories, eq(s.projects.categoryId, s.projectCategories.id))
-      .leftJoin(s.sectors, and(eq(s.projects.sectorId, s.sectors.id), eq(s.sectors.status, published)))
+      .leftJoin(s.sectors, and(eq(s.projects.sectorId, s.sectors.id), eq(s.sectors.kind, 'sector'), eq(s.sectors.status, published)))
       .where(eq(s.projects.publishStatus, published))
       .orderBy(desc(s.projects.featured), asc(s.projects.sortOrder), desc(s.projects.startedOn), desc(s.projects.id));
     const ids = rows.map((r) => r.p.id);
@@ -242,16 +247,22 @@ export function getProjects() {
     const categories = await db().select({ name: s.projectCategories.name, slug: s.projectCategories.slug }).from(s.projectCategories)
       .orderBy(asc(s.projectCategories.sortOrder), asc(s.projectCategories.name));
     const used = new Set(rows.map((r) => r.category?.slug).filter(Boolean));
+    const sectorsUsed = new Set(rows.filter((r) => r.sector?.slug).map((r) => r.sector!.slug));
+    const sectorOrder = await db().select({ slug: s.sectors.slug, title: s.sectors.title }).from(s.sectors)
+      .where(and(eq(s.sectors.kind, 'sector'), eq(s.sectors.status, published))).orderBy(asc(s.sectors.sortOrder), asc(s.sectors.id));
     return {
       data: rows.map(({ p, category, sector }) => ({
         slug: p.slug, title: p.title, client: p.client ?? undefined, location: p.location ?? undefined, value: p.projectValue ?? undefined,
+        role: p.advisoryRole ?? undefined,
         startedOn: p.startedOn ?? undefined, completedOn: p.completedOn ?? undefined, summary: p.summary, description: p.description,
         highlights: p.highlights, coverImageUrl: p.coverImageUrl ?? undefined, status: p.status as ProjectStatus, featured: p.featured,
         category: category?.slug ? category : undefined,
-        sector: sector?.slug ? { ...sector, href: `/${({ sector: 'sectors', industry: 'industries', pillar: 'strategic-pillars' } as const)[sector.kind]}/${sector.slug}/` } : undefined,
+        sector: sector?.slug ? { ...sector, href: `/sectors/${sector.slug}/` } : undefined,
         images: images.filter((i) => i.projectId === p.id).map((i) => ({ url: i.url, caption: i.caption ?? undefined })),
       })),
       categories: categories.filter((c) => used.has(c.slug)),
+      /** Sectors that have at least one published project, in menu order (the Projects page filter). */
+      sectors: sectorOrder.filter((x) => sectorsUsed.has(x.slug)),
     };
   });
 }
@@ -260,7 +271,11 @@ export async function getProject(slug: string) {
   const all = await getProjects();
   const p = all.data.find((x) => x.slug === slug);
   if (!p) throw notFound('Project');
-  return { project: p, related: all.data.filter((x) => x.slug !== slug && x.category?.slug && x.category.slug === p.category?.slug).slice(0, 3) };
+  // Related: same sector first, then same category.
+  const others = all.data.filter((x) => x.slug !== slug);
+  const sameSector = others.filter((x) => p.sector && x.sector?.slug === p.sector.slug);
+  const sameCategory = others.filter((x) => p.category && x.category?.slug === p.category.slug && !sameSector.includes(x));
+  return { project: p, related: [...sameSector, ...sameCategory].slice(0, 3) };
 }
 
 // ---------- Announcements & news ----------

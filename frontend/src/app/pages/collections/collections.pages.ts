@@ -1,13 +1,13 @@
-// Infrastructure sectors, industries and strategic pillars share one content shape and one detail template.
+// Sectors: one index page and one detail template. The former Industries and Strategic Pillars were merged into
+// Sectors (their old URLs redirect here).
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { forkJoin } from 'rxjs';
 import { bannerOg } from '../../core/banners';
 import { sectionId } from '../../core/format';
-import type { Faq, Practice, Sector, SectorKind, Site } from '../../core/models';
-import { pageResolver } from '../../core/page-data';
+import type { Faq, Practice, Project, Sector, Site } from '../../core/models';
 import { breadcrumbs, faqPage, itemList, service } from '../../core/schema';
 import { PracticeCardComponent, SectorCardComponent } from '../../shared/cards';
+import { ProjectCardComponent } from '../../shared/content-cards';
 import { IconComponent } from '../../shared/icon.component';
 import { MOTION } from '../../shared/motion.directives';
 import { PageBase, PageFallbackComponent } from '../../shared/page-base';
@@ -15,22 +15,20 @@ import { PageHeroComponent } from '../../shared/page-hero.component';
 import { SectionHeaderComponent } from '../../shared/section-header.component';
 import { CtaBandComponent, FaqSectionComponent } from '../../shared/sections';
 
-const SHARED = [RouterLink, IconComponent, PageHeroComponent, SectionHeaderComponent, SectorCardComponent, PracticeCardComponent, FaqSectionComponent, CtaBandComponent, PageFallbackComponent, ...MOTION];
-export const BASE: Record<SectorKind, { path: string; label: string }> = {
-  sector: { path: 'sectors', label: 'Sectors' },
-  industry: { path: 'industries', label: 'Industries' },
-  pillar: { path: 'strategic-pillars', label: 'Strategic Pillars' },
-};
+const SHARED = [
+  RouterLink, IconComponent, PageHeroComponent, SectionHeaderComponent, SectorCardComponent, PracticeCardComponent, ProjectCardComponent,
+  FaqSectionComponent, CtaBandComponent, PageFallbackComponent, ...MOTION,
+];
 
-// ---------- Index pages ----------
+// ---------- Index page ----------
 const sectorsFaqs = (items: Sector[]): Faq[] => [
   {
-    q: 'Which infrastructure sectors does Spine Advisory advise on?',
-    a: `Spine Advisory advises across ${items.length} sectors: ${items.map((s) => s.shortTitle).join(', ')}. In each, the firm combines transaction advisory, financial modelling, engineering and risk expertise so that projects move from concept to financial close and implementation with one accountable team.`,
+    q: 'Which sectors does Spine Advisory advise on?',
+    a: `Spine Advisory advises across ${items.length} sectors: ${items.map((s) => s.shortTitle).join(', ').replace(/, ([^,]*)$/, ' and $1')}. In each, the firm combines transaction advisory, financial modelling, engineering and project management so that projects move from concept to financial close and implementation with one accountable team.`,
   },
   {
     q: 'Does Spine Advisory work for government authorities or private developers?',
-    a: 'Spine Advisory works for both. Public authorities engage the firm to prepare and procure projects — feasibility, structuring, bid documents and bid process management — while developers, EPC contractors and investors engage it for bid support, project finance, due diligence, contract management and independent review.',
+    a: 'Spine Advisory works for both. Government authorities such as NHAI, MoRTH, NHLML and RLDA engage the firm to prepare and procure projects — feasibility, structuring, DPRs, bid documents and bid process management — while developers, contractors and investors engage it for bid support, project finance, due diligence and contract management.',
   },
 ];
 
@@ -40,17 +38,35 @@ const sectorsFaqs = (items: Sector[]): Faq[] => [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (ok(); as p) {
-      <app-page-hero eyebrow="Domain foundation since 2010" title="Core Infrastructure Sector Practices" [content]="p.site.pages?.['sectors']"
-        lead="From project conceptualisation to commercial operation date, Spine Advisory delivers integrated financial, commercial and engineering advisory across India’s foundational sectors."
+      <app-page-hero eyebrow="Domain foundation since 2010" title="Sectors We Advise" [content]="p.site.pages?.['sectors']"
+        lead="From project conceptualisation to commercial operation, Spine Advisory delivers integrated financial, commercial and engineering advisory across highways, metro, railways, ports, logistics, ropeways, real estate, digital infrastructure and energy."
         banner="roads" [crumbs]="crumbs" />
       <section class="py-20">
         <div class="wrap stack-12">
           <div class="d-flex flex-column justify-content-between gap-6 flex-md-row align-items-md-end">
             <app-section-header eyebrow="Sector coverage" title="Where we work" lead="Each sector practice brings together policy knowledge, concession structuring and on-the-ground engineering judgement." />
-            <a routerLink="/industries" class="link-arrow flex-shrink-0">Industries we serve <span icon="arrow_forward" [size]="16"></span></a>
+            <a routerLink="/projects" class="link-arrow flex-shrink-0">See our projects <span icon="arrow_forward" [size]="16"></span></a>
           </div>
           <div class="grid gap-6" revealGroup>
             @for (s of p.data; track s.slug) { <app-sector-card [item]="s" [href]="'/sectors/' + s.slug" class="g-col-12 g-col-md-6 g-col-lg-4" /> }
+            <!-- Same ending as the sector grid on the home page. -->
+            <a routerLink="/contact" class="group g-col-12 g-col-md-6 g-col-lg-4 d-flex flex-column justify-content-between rounded border bg-white p-7">
+              <span>
+                <span class="eyebrow text-cobalt">Have a project in mind?</span>
+                <span class="mt-3 d-block font-serif fs-h2 text-ink">Discuss your mandate with a partner</span>
+                <span class="mt-2 d-block fs-small text-muted">Feasibility, structuring, bid process, financing or independent review — tell us where your project stands.</span>
+              </span>
+              <span class="mt-8 d-inline-flex align-items-center gap-1 fw-semibold text-cobalt gh-gap-2">Start a conversation <span icon="arrow_forward" [size]="16"></span></span>
+            </a>
+            @if (p.data.length % 3 === 1) {
+              <a routerLink="/projects" class="group g-col-12 g-col-md-6 g-col-lg-4 d-flex flex-column justify-content-between rounded navy-field p-7 text-white">
+                <span>
+                  <span class="eyebrow text-amber-soft">Key projects</span>
+                  <span class="mt-3 d-block font-serif fs-h2">Ropeways, logistics parks, ports, metro and highways</span>
+                </span>
+                <span class="mt-8 d-inline-flex align-items-center gap-1 fw-semibold gh-gap-2">View our projects <span icon="arrow_forward" [size]="16"></span></span>
+              </a>
+            }
           </div>
         </div>
       </section>
@@ -62,120 +78,17 @@ const sectorsFaqs = (items: Sector[]): Faq[] => [
 export class SectorsPage extends PageBase<Sector[]> {
   readonly crumbs = [{ name: 'Home', href: '/' }, { name: 'Sectors', href: '/sectors/' }];
   readonly faqs = computed(() => sectorsFaqs(this.ok()?.data ?? []));
-  protected meta(_s: Site, d: Sector[]) {
+  protected meta(site: Site, d: Sector[]) {
     return {
-      title: 'Infrastructure Sectors We Advise',
-      description: "Transaction, financial and engineering advisory for India's highways, ports, railways, metro and urban infrastructure — from feasibility to financial close.",
+      title: site.pages?.['sectors']?.title || 'Sectors We Advise',
+      description: 'Advisory for highways, metro, railways and intermodal stations, ports, logistics parks, ropeways, wayside amenities, real estate, digital infrastructure and energy.',
       schema: [breadcrumbs(this.crumbs), itemList(d.map((s) => ({ name: s.title, path: `/sectors/${s.slug}/` }))), faqPage(sectorsFaqs(d))],
     };
   }
 }
 
-const industriesFaqs = (items: Sector[]): Faq[] => [
-  {
-    q: 'Which industries does Spine Advisory serve?',
-    a: `Spine Advisory serves ${items.map((i) => i.shortTitle).join(', ').replace(/, ([^,]*)$/, ' and $1')} businesses, alongside its core infrastructure sectors. For each industry the firm combines consulting, operation and risk advisory, investment banking, engineering and information technology so that one team can carry a project from feasibility to financing and steady-state operations.`,
-  },
-  {
-    q: 'How is an industry engagement different from an infrastructure sector engagement?',
-    a: 'Infrastructure sector work usually involves a public authority and a concession or PPP contract. Industry engagements are more often for private promoters and investors: market and feasibility studies, project finance and equity, internal controls, cost reduction, and the systems that keep a plant, a property or a logistics operation performing.',
-  },
-];
-
-@Component({
-  selector: 'app-industries-page',
-  imports: SHARED,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    @if (ok(); as p) {
-      <app-page-hero eyebrow="Industries we serve" title="Industry Expertise" [content]="p.site.pages?.['industries']"
-        lead="Integrated financial, operational and engineering advisory for promoters, investors and public agencies in three industries where capital and execution decide outcomes."
-        banner="logistics" [crumbs]="crumbs" />
-      <section class="py-20">
-        <div class="wrap stack-12">
-          <app-section-header eyebrow="Industries" title="Where our practices come together"
-            lead="Each industry team draws on all five practices — consulting, operation and risk advisory, investment banking, engineering services and information technology." />
-          <div class="grid gap-6" revealGroup>
-            @for (s of p.data.industries; track s.slug) { <app-sector-card [item]="s" [href]="'/industries/' + s.slug" class="g-col-12 g-col-md-6 g-col-lg-4" /> }
-          </div>
-        </div>
-      </section>
-      <section class="border-top border-bottom bg-white py-16">
-        <div class="wrap grid gap-8 align-items-center">
-          <div class="g-col-12 g-col-lg-7">
-            <p class="eyebrow text-cobalt">Also</p>
-            <h2 class="mt-2 serif-h2">Core infrastructure sectors</h2>
-            <p class="mt-2 text-muted">Transaction advisory and engineering for public infrastructure: {{ sectorNames() }}.</p>
-          </div>
-          <div class="g-col-12 g-col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end">
-            @for (s of p.data.sectors; track s.slug) { <a [routerLink]="'/sectors/' + s.slug" class="chip"><span [icon]="s.icon" [size]="16"></span>{{ s.shortTitle }}</a> }
-          </div>
-        </div>
-      </section>
-      <app-faq-section [faqs]="faqs()" />
-      <app-cta-band [phoneHref]="p.site.company.phoneLandlineHref" />
-    } @else { <app-page-fallback [page]="page()" /> }
-  `,
-})
-export class IndustriesPage extends PageBase<{ industries: Sector[]; sectors: Sector[] }> {
-  readonly crumbs = [{ name: 'Home', href: '/' }, { name: 'Industries', href: '/industries/' }];
-  readonly faqs = computed(() => industriesFaqs(this.ok()?.data.industries ?? []));
-  readonly sectorNames = computed(() => (this.ok()?.data.sectors ?? []).map((s) => s.shortTitle).join(', '));
-  protected meta(_s: Site, d: { industries: Sector[] }) {
-    return {
-      title: 'Industries — Manufacturing, Real Estate, Logistics & Transportation',
-      description: 'Advisory for manufacturing, real estate and logistics & transportation businesses in India: feasibility, project finance, valuation, controls and cost optimisation.',
-      schema: [breadcrumbs(this.crumbs), itemList(d.industries.map((s) => ({ name: s.title, path: `/industries/${s.slug}/` }))), faqPage(industriesFaqs(d.industries))],
-    };
-  }
-}
-
-const pillarsFaqs = (items: Sector[]): Faq[] => [
-  {
-    q: 'What are Spine Advisory’s strategic pillars?',
-    a: `Spine Advisory’s strategic pillars are four frontier areas where national policy and private capital are converging: ${items.map((p) => p.shortTitle).join(', ')}. The firm applies its infrastructure structuring, financial modelling and engineering skills to help governments design programmes and investors assess and execute projects.`,
-  },
-  {
-    q: 'How do the strategic pillars relate to the core infrastructure practice?',
-    a: 'The strategic pillars build on the same disciplines as the core infrastructure practice — feasibility, structuring, incentive and concession design, financing and project management — applied to newer asset classes such as semiconductor units, green hydrogen hubs, export logistics corridors and public AI platforms.',
-  },
-];
-
-@Component({
-  selector: 'app-pillars-page',
-  imports: SHARED,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    @if (ok(); as p) {
-      <app-page-hero eyebrow="Frontier advisory" title="Strategic Practice Pillars for Viksit Bharat" [content]="p.site.pages?.['pillars']"
-        lead="Aligning national industrial policy with private capital deployment across four transformative economic frontiers." banner="semiconductor" [crumbs]="crumbs" />
-      <section class="py-20">
-        <div class="wrap stack-12">
-          <app-section-header eyebrow="Four frontiers" title="Policy meets bankability" lead="Each pillar pairs programme-level policy insight with the project structuring discipline the firm has built in core infrastructure." />
-          <div class="grid gap-6" revealGroup>
-            @for (s of p.data; track s.slug) { <app-sector-card [item]="s" [href]="'/strategic-pillars/' + s.slug" variant="pillar" class="g-col-12 g-col-md-6 g-col-lg-3" /> }
-          </div>
-        </div>
-      </section>
-      <app-faq-section [faqs]="faqs()" />
-      <app-cta-band [phoneHref]="p.site.company.phoneLandlineHref" />
-    } @else { <app-page-fallback [page]="page()" /> }
-  `,
-})
-export class PillarsPage extends PageBase<Sector[]> {
-  readonly crumbs = [{ name: 'Home', href: '/' }, { name: 'Strategic Pillars', href: '/strategic-pillars/' }];
-  readonly faqs = computed(() => pillarsFaqs(this.ok()?.data ?? []));
-  protected meta(_s: Site, d: Sector[]) {
-    return {
-      title: 'Strategic Practice Pillars for Viksit Bharat',
-      description: 'Advisory on semiconductor ecosystems, enterprise AI adoption, export trade corridors and green energy — aligning national policy with private capital.',
-      schema: [breadcrumbs(this.crumbs), itemList(d.map((s) => ({ name: s.title, path: `/strategic-pillars/${s.slug}/` }))), faqPage(pillarsFaqs(d))],
-    };
-  }
-}
-
 // ---------- Detail page ----------
-export interface DetailData { item: Sector; siblings: Sector[]; practices: Practice[] }
+export interface DetailData { item: Sector; siblings: Sector[]; practices: Practice[]; projects: Project[] }
 
 @Component({
   selector: 'app-sector-detail-page',
@@ -223,11 +136,28 @@ export interface DetailData { item: Sector; siblings: Sector[]; practices: Pract
         </div>
       </section>
 
+      @if (p.data.projects.length) {
+        <section class="border-top bg-mist py-16" aria-labelledby="sector-projects">
+          <div class="wrap">
+            <div class="d-flex align-items-end justify-content-between gap-6">
+              <div>
+                <p class="eyebrow text-cobalt">Key projects</p>
+                <h2 id="sector-projects" class="mt-2 serif-h2">{{ item.shortTitle }} projects</h2>
+              </div>
+              <a routerLink="/projects" [queryParams]="{ sector: item.slug }" class="link-arrow fs-sm flex-shrink-0">All {{ item.shortTitle.toLowerCase() }} projects <span icon="arrow_forward" [size]="16"></span></a>
+            </div>
+            <div class="mt-8 grid gap-6" revealGroup>
+              @for (pr of p.data.projects.slice(0, 6); track pr.slug) { <app-project-card [project]="pr" class="g-col-12 g-col-md-6 g-col-lg-4" /> }
+            </div>
+          </div>
+        </section>
+      }
+
       @if (related().length) {
         <section class="border-top border-bottom bg-white py-16">
           <div class="wrap">
             <p class="eyebrow text-cobalt">Capabilities applied</p>
-            <h2 class="mt-2 serif-h2">Services we bring to {{ kind() === 'industry' ? 'this industry' : 'this sector' }}</h2>
+            <h2 class="mt-2 serif-h2">Services we bring to this sector</h2>
             <div class="mt-8 grid gap-6">
               @for (pr of related(); track pr.slug) { <app-practice-card [practice]="pr" class="g-col-12 g-col-md-6 g-col-lg-4" /> }
             </div>
@@ -241,13 +171,11 @@ export interface DetailData { item: Sector; siblings: Sector[]; practices: Pract
         <section class="bg-mist py-16">
           <div class="wrap">
             <div class="d-flex align-items-end justify-content-between gap-6">
-              <h2 class="serif-h2">More {{ base().label.toLowerCase() }}</h2>
-              <a [routerLink]="'/' + base().path" class="link-arrow fs-sm">View all <span icon="arrow_forward" [size]="16"></span></a>
+              <h2 class="serif-h2">More sectors</h2>
+              <a routerLink="/sectors" class="link-arrow fs-sm">View all <span icon="arrow_forward" [size]="16"></span></a>
             </div>
             <div class="mt-8 grid gap-6">
-              @for (s of others(); track s.slug) {
-                <app-sector-card [item]="s" [href]="'/' + base().path + '/' + s.slug" [variant]="kind() === 'pillar' ? 'pillar' : 'sector'" class="g-col-12 g-col-md-4" />
-              }
+              @for (s of others(); track s.slug) { <app-sector-card [item]="s" [href]="'/sectors/' + s.slug" class="g-col-12 g-col-md-4" /> }
             </div>
           </div>
         </section>
@@ -259,25 +187,26 @@ export interface DetailData { item: Sector; siblings: Sector[]; practices: Pract
 })
 export class SectorDetailPage extends PageBase<DetailData> {
   readonly sid = sectionId;
-  readonly kind = computed(() => this.ok()?.data.item.kind ?? 'sector');
-  readonly base = computed(() => BASE[this.kind()]);
   readonly crumbs = computed(() => {
     const it = this.ok()?.data.item;
-    const b = this.base();
-    return [{ name: 'Home', href: '/' }, { name: b.label, href: `/${b.path}/` }, ...(it ? [{ name: it.shortTitle, href: `/${b.path}/${it.slug}/` }] : [])];
+    return [{ name: 'Home', href: '/' }, { name: 'Sectors', href: '/sectors/' }, ...(it ? [{ name: it.shortTitle, href: `/sectors/${it.slug}/` }] : [])];
   });
   readonly related = computed(() => {
     const d = this.ok()?.data;
-    // In the services catalogue order, as on the original site.
+    // In the services catalogue order.
     return d ? d.practices.filter((p) => d.item.relatedPractices.includes(p.slug)) : [];
   });
   readonly others = computed(() => {
     const d = this.ok()?.data;
-    return d ? d.siblings.filter((s) => s.slug !== d.item.slug).slice(0, 3) : [];
+    if (!d) return [];
+    // The next sectors in menu order, wrapping around, so every sector links onwards.
+    const i = d.siblings.findIndex((s) => s.slug === d.item.slug);
+    const rest = [...d.siblings.slice(i + 1), ...d.siblings.slice(0, Math.max(i, 0))].filter((s) => s.slug !== d.item.slug);
+    return rest.slice(0, 3);
   });
   protected meta(_s: Site, d: DetailData) {
     const it = d.item;
-    const path = `/${BASE[it.kind].path}/${it.slug}/`;
+    const path = `/sectors/${it.slug}/`;
     return {
       title: `${it.title} Advisory`,
       description: it.metaDescription,

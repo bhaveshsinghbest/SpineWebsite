@@ -48,7 +48,7 @@ export const NOT_FOUND_SEO: PageSeo = { title: 'Page not found', description: 'T
         <div class="mt-8 d-flex flex-wrap justify-content-center gap-3">
           <a routerLink="/" class="btn btn-light">Home</a>
           <a routerLink="/services" class="btn btn-ghost-dark">Services</a>
-          <a routerLink="/industries" class="btn btn-ghost-dark">Industries</a>
+          <a routerLink="/sectors" class="btn btn-ghost-dark">Sectors</a>
           <a routerLink="/about" class="btn btn-ghost-dark">About Us</a>
           <a routerLink="/contact" class="btn btn-amber"><span icon="call" [size]="18"></span> Contact</a>
         </div>

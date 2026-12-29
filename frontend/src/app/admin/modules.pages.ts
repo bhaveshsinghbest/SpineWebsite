@@ -73,13 +73,15 @@ export class CmsOverviewPage {
         { label: 'Values', text: 'Value cards on the Mission page.', icon: 'diamond', href: '/admin/content/blocks/values' },
         { label: 'Our approach', text: 'The seven-step approach.', icon: 'route', href: '/admin/content/blocks/approach' },
         { label: 'Team', text: 'Leadership profiles and photographs.', icon: 'groups', href: '/admin/content/r/team' },
+        { label: 'Government empanelments', text: 'Agencies, roles and logos on the Empanelments page.', icon: 'account_balance', href: '/admin/content/blocks/empanelments' },
+        { label: 'National footprint', text: 'Locations and clients on the map of India.', icon: 'map', href: '/admin/content/blocks/footprint' },
       ],
     },
     {
       title: 'Services, sectors & credentials',
       cards: [
         { label: 'Services', text: 'Service practices and service descriptions (add and update).', icon: 'handshake', href: '/admin/content/r/practices' },
-        { label: 'Industries & sectors', text: 'Industry, sector and strategic-pillar pages.', icon: 'factory', href: '/admin/content/r/sectors' },
+        { label: 'Sectors', text: 'Sector pages: content, highlights, FAQs and services applied.', icon: 'factory', href: '/admin/content/r/sectors' },
         { label: 'Clients', text: 'Clientele list and logos.', icon: 'workspace_premium', href: '/admin/content/r/clients' },
         { label: 'Associates', text: 'Associate firms.', icon: 'hub', href: '/admin/content/r/associates' },
         { label: 'Testimonials', text: 'Client testimonials (with written consent).', icon: 'format_quote', href: '/admin/content/r/testimonials' },

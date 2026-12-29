@@ -2,10 +2,7 @@
 
 export interface Faq { q: string; a: string }
 export interface Section { heading: string; body: string[]; bullets?: string[] }
-export type SectorKind = 'sector' | 'industry' | 'pillar';
-
 export interface Sector {
-  kind: SectorKind;
   slug: string;
   title: string;
   shortTitle: string;
@@ -91,7 +88,15 @@ export interface HomeContent {
 export interface FooterContent { about?: string; copyright?: string; note?: string }
 
 export interface NavPractice { slug: string; title: string; icon: string; itemCount: number }
-export interface NavSector { kind: SectorKind; slug: string; title: string; shortTitle: string; icon: string; tag: string }
+export interface NavSector { slug: string; title: string; shortTitle: string; icon: string; tag: string }
+
+/** A government empanelment (About Us → Government Empanelments). */
+export interface Empanelment { short: string; name?: string; role: string; logoUrl?: string }
+/** A location on the National Footprint map; x and y are percentages of the map image. */
+export interface FootprintLocation { name: string; clients?: string; headquarters?: boolean; x: number; y: number }
+/** Pages that can be hidden from the menus (Admin Panel → Website Settings → Page visibility). */
+export interface PageVisibility { testimonials: boolean; news: boolean; association: boolean }
+export interface Client { short: string; name: string; logoUrl: string | null; segment: 'government' | 'private' }
 
 export interface Site {
   company: Company;
@@ -107,9 +112,12 @@ export interface Site {
   whyChoose: IconCard[];
   stats: Stat[];
   leaders: Leader[];
-  clients: { short: string; name: string; logoUrl: string | null }[];
+  clients: Client[];
   associates: string[];
-  navigation: { practices: NavPractice[]; industries: NavSector[]; sectors: NavSector[]; pillars: NavSector[] };
+  empanelments: Empanelment[];
+  footprint: FootprintLocation[];
+  visibility: PageVisibility;
+  navigation: { practices: NavPractice[]; sectors: NavSector[] };
   icons: string[];
 }
 
@@ -139,6 +147,8 @@ export interface Project {
   client?: string;
   location?: string;
   value?: string;
+  /** Role of Spine Advisory on the project. */
+  role?: string;
   startedOn?: string;
   completedOn?: string;
   summary: string;
@@ -148,10 +158,11 @@ export interface Project {
   status: ProjectStatus;
   featured: boolean;
   category?: { name: string; slug: string };
-  sector?: { title: string; slug: string; href: string };
+  /** banner: the sector photo, shown on project cards that have no cover image of their own. */
+  sector?: { title: string; slug: string; icon: string; banner?: string | null; href: string };
   images: { url: string; caption?: string }[];
 }
-export interface ProjectList { data: Project[]; categories: { name: string; slug: string }[] }
+export interface ProjectList { data: Project[]; categories: { name: string; slug: string }[]; sectors: { title: string; slug: string }[] }
 
 export interface Announcement {
   slug: string;

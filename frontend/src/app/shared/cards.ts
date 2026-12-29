@@ -1,4 +1,4 @@
-// Content cards: sector / industry / pillar, practice, article, testimonial.
+// Content cards: sector, practice, article, testimonial.
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { isBanner } from '../core/banners';
@@ -9,34 +9,26 @@ import { IconComponent } from './icon.component';
 
 const cardHost = `:host { display: flex; } :host > * { flex: 1 1 auto; min-width: 0; }`;
 
-/** Sector or industry card (photo header) or strategic pillar card (`variant="pillar"`, amber top rule). */
+/** Sector card: banner photo header, or a navy panel with the sector icon when there is no photo. */
 @Component({
   selector: 'app-sector-card',
   imports: [RouterLink, IconComponent, BannerImageComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <article class="card card-interactive group d-flex flex-column overflow-hidden" [class.pillar]="variant() === 'pillar'">
-      @if (variant() === 'sector') {
-        @if (photo()) {
-          <div class="media position-relative overflow-hidden">
-            <img [banner]="item().banner!" [widths]="[480, 720]" sizes="(min-width:1024px) 400px, 100vw" class="media-img gh-zoom" />
-            <div class="media-shade"></div>
-            <span class="tag media-tag bg-navy-2 text-white">{{ item().tag }}</span>
-          </div>
-        } @else {
-          <div class="media position-relative d-flex align-items-end navy-field p-5">
-            <span class="tag media-tag bg-white-10 text-white">{{ item().tag }}</span>
-            <span [icon]="item().icon" [size]="56" class="text-periwinkle-70"></span>
-          </div>
-        }
+    <article class="card card-interactive group d-flex flex-column overflow-hidden">
+      @if (photo()) {
+        <div class="media position-relative overflow-hidden">
+          <img [banner]="item().banner!" [widths]="[480, 720]" sizes="(min-width:1024px) 400px, 100vw" class="media-img gh-zoom" />
+          <div class="media-shade"></div>
+          <span class="tag media-tag bg-navy-2 text-white">{{ item().tag }}</span>
+        </div>
+      } @else {
+        <div class="media position-relative d-flex align-items-end navy-field p-5">
+          <span class="tag media-tag bg-white-10 text-white">{{ item().tag }}</span>
+          <span [icon]="item().icon" [size]="56" class="text-periwinkle-70"></span>
+        </div>
       }
       <div class="d-flex flex-1 flex-column p-6">
-        @if (variant() === 'pillar') {
-          <div class="mb-5 d-flex align-items-center justify-content-between">
-            <span class="icon-tile pillar-tile bg-mist text-navy gh-bg-navy"><span [icon]="item().icon" [size]="24"></span></span>
-            <span class="tag bg-mist text-muted">{{ item().tag }}</span>
-          </div>
-        }
         <h3 class="card-title"><a [routerLink]="href()" class="stretched">{{ item().title }}</a></h3>
         <p class="mt-2 flex-1 fs-small text-muted">{{ item().summary }}</p>
         <ul class="mt-4 stack-1h fs-small text-ink-2">
@@ -51,18 +43,15 @@ const cardHost = `:host { display: flex; } :host > * { flex: 1 1 auto; min-width
     </article>
   `,
   styles: `${cardHost}
-    .pillar { border-top: 3px solid var(--c-amber); }
     .media { height: 12rem; }
     .media-img { height: 100%; width: 100%; object-fit: cover; }
     .media-shade { position: absolute; inset: 0; background: rgb(10 25 47 / 0.35); }
     .media-tag { position: absolute; left: 1rem; top: 1rem; }
-    .pillar-tile { width: 3rem; height: 3rem; }
   `,
 })
 export class SectorCardComponent {
   readonly item = input.required<{ title: string; summary: string; highlights: string[]; tag: string; icon: string; banner?: string }>();
   readonly href = input.required<string>();
-  readonly variant = input<'sector' | 'pillar'>('sector');
   readonly photo = computed(() => isBanner(this.item().banner));
 }
 

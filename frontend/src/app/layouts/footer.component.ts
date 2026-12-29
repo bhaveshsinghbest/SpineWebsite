@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import type { Site } from '../core/models';
 import { IconComponent } from '../shared/icon.component';
 import { OfficeGridComponent } from '../shared/sections';
-import { aboutLinks, industryLinks, serviceLinks } from './navigation';
+import { aboutLinks, sectorLinks, serviceLinks } from './navigation';
 
 @Component({
   selector: 'app-footer',
@@ -28,7 +28,8 @@ import { aboutLinks, industryLinks, serviceLinks } from './navigation';
               </p>
             }
           </div>
-          <div class="g-col-12 g-col-lg-8 grid cols gap-8 keep-col-gap">
+          <!-- Phones: a 1rem column gap (eleven 2rem gaps are wider than a 360px screen and made the page scroll sideways). -->
+          <div class="g-col-12 g-col-lg-8 grid cols row-gap-8 column-gap-4 column-gap-sm-8 keep-col-gap">
             @for (c of cols(); track c.title) {
               <div class="g-col-6 g-col-sm-3">
                 <h2 class="eyebrow mb-4 text-white">{{ c.title }}</h2>
@@ -41,7 +42,7 @@ import { aboutLinks, industryLinks, serviceLinks } from './navigation';
         </div>
         <div class="border-bottom border-white-10 py-10">
           <h2 class="eyebrow mb-4 text-white">Our offices</h2>
-          <app-office-grid [offices]="site().offices" tone="dark" [cols4]="true" />
+          <app-office-grid [offices]="site().offices" tone="dark" [cols4]="site().offices.length > 2" />
         </div>
         <div class="d-flex flex-column align-items-start justify-content-between gap-4 pt-8 fs-small text-periwinkle-80 flex-md-row align-items-md-center">
           <div class="stack-1">
@@ -87,12 +88,16 @@ export class FooterComponent {
     return [
       { title: 'About Us', links: aboutLinks },
       { title: 'Services', links: serviceLinks(s) },
-      { title: 'Industries & Sectors', links: [...industryLinks(s), { label: 'Infrastructure Sectors', href: '/sectors' }, { label: 'Strategic Pillars', href: '/strategic-pillars' }] },
+      { title: 'Sectors', links: sectorLinks(s) },
       {
         title: 'Company',
         links: [
-          { label: 'Projects', href: '/projects' }, { label: 'Clientele', href: '/clientele' }, { label: 'Career', href: '/careers' }, { label: 'Association', href: '/association' },
-          { label: 'Testimonials', href: '/testimonials' }, { label: 'News', href: '/news' }, { label: 'Insights', href: '/insights' }, { label: 'FAQs', href: '/faq' }, { label: 'Contact Us', href: '/contact' },
+          { label: 'Projects', href: '/projects' }, { label: 'Clientele', href: '/clientele' }, { label: 'Career', href: '/careers' },
+          // Hidden pages (Admin Panel → Website Settings → Page visibility) are left out.
+          ...(s.visibility?.association ? [{ label: 'Association', href: '/association' }] : []),
+          ...(s.visibility?.testimonials ? [{ label: 'Testimonials', href: '/testimonials' }] : []),
+          ...(s.visibility?.news ? [{ label: 'News', href: '/news' }] : []),
+          { label: 'Insights', href: '/insights' }, { label: 'FAQs', href: '/faq' }, { label: 'Contact Us', href: '/contact' },
         ],
       },
     ];

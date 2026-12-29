@@ -1,24 +1,23 @@
 import type { Leader } from './types';
-import { practices } from './practices';
-import { sectors } from './sectors';
-import { industries } from './industries';
 
-// Facts below are taken from the legacy spineadvisory.com. Anything marked
-// VERIFY must be confirmed by the firm before launch (see CONTENT-REVIEW.md).
+// Company facts follow the official company profile (Spine Company Profile, December 2026), which is
+// the source of truth for company information. Do not add project, client or empanelment claims that
+// the profile does not support.
 
 export const company = {
   name: 'Spine Advisory',
   legalName: 'Spine Advisory Private Limited',
-  tagline: 'Infrastructure, Transaction & Enterprise Advisory',
+  tagline: 'The Spine of Modern Infrastructure',
   description:
-    'Spine Advisory is an Indian advisory firm, founded in 2010, with offices in Mumbai, New Delhi, Chennai and Bengaluru, providing transaction advisory, PPP structuring, investment banking, engineering and risk advisory to government authorities and infrastructure developers across India.',
+    'Spine Advisory is a multi-disciplinary consulting firm delivering strategic, financial and technical advisory across India’s infrastructure spectrum. Its engineers, economists and finance professionals have advised on high-impact projects in transport, logistics, real estate, digital infrastructure and urban development since 2010.',
   founded: 2010,
   url: 'https://spineadvisory.com',
   email: 'info@spineadvisory.com',
-  phoneMobile: '+91 90154 35450',
-  phoneMobileHref: '+919015435450',
-  phoneLandline: '011-4505 3697',
-  phoneLandlineHref: '+911145053697',
+  /** Optional second number; empty hides it on the website. */
+  phoneMobile: '',
+  phoneMobileHref: '',
+  phoneLandline: '+91 11 4057 0777',
+  phoneLandlineHref: '+911140570777',
   // VERIFY and fill in before launch; empty entries are not rendered.
   social: {
     linkedin: '',
@@ -38,19 +37,16 @@ export const company = {
 export interface Office {
   city: string;
   region: string;
-  /** Street-level lines; omit until the firm confirms the full address. */
+  /** Street-level lines. */
   lines?: string[];
   postalCode?: string;
   headOffice?: boolean;
 }
 
-// VERIFY: only the Delhi office has street-level detail (Hanuman Road, Connaught Place).
-// Add building/floor for Delhi and full addresses for the other three once confirmed.
+/** Corporate office and Mumbai branch office, as listed in the company profile. */
 export const offices: Office[] = [
-  { city: 'Mumbai', region: 'Maharashtra' },
-  { city: 'New Delhi', region: 'Delhi', lines: ['Hanuman Road', 'Connaught Place'], postalCode: '110001', headOffice: true },
-  { city: 'Chennai', region: 'Tamil Nadu' },
-  { city: 'Bengaluru', region: 'Karnataka' },
+  { city: 'New Delhi', region: 'Delhi', lines: ['D-21, Corporate Park', 'Dwarka'], postalCode: '110077', headOffice: true },
+  { city: 'Mumbai', region: 'Maharashtra', lines: ['1103, The Summit Business Bay – Omkar', 'Andheri-Kurla Road, Gundavali', 'Andheri East'], postalCode: '400093' },
 ];
 
 export const headOffice = offices.find((o) => o.headOffice)!;
@@ -59,37 +55,49 @@ export function officeAddress(o: Office, sep = ', '): string {
   return [...(o.lines ?? []), o.postalCode ? `${o.city} – ${o.postalCode}` : o.city, 'India'].join(sep);
 }
 
-export function officeMapsUrl(o: Office): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([...(o.lines ?? []), o.city, o.postalCode].filter(Boolean).join(' '))}`;
-}
-
-/** "Mumbai · New Delhi · Chennai · Bengaluru" */
+/** "New Delhi · Mumbai" */
 export const officeCities = offices.map((o) => o.city);
 
-/** Headline figures. Only verifiable facts are live; the Stitch mock-up figures
- *  are kept commented out until the firm confirms them. */
+/** Headline figures (homepage hero and About Us), from the company profile. */
 export const stats = [
-  { label: 'Established', value: '2010', unit: '', note: 'Founded in New Delhi by Chartered Accountants, MBAs and engineers' },
-  { label: 'Practice Areas', value: String(practices.length), unit: '', note: 'Consulting, risk, investment banking, engineering and technology' },
-  { label: 'Advisory Services', value: String(practices.reduce((n, p) => n + p.items.length, 0)), unit: '', note: 'From bid process management to construction supervision' },
-  { label: 'Sectors & Industries', value: String(sectors.length + industries.length), unit: '+', note: 'Highways, rail, metro, ports, urban, manufacturing, real estate, logistics' },
-  // VERIFY before enabling:
-  // { label: 'Highways & Corridors', value: '50,000', unit: '+ KM', note: 'National & state highway concessions structured under HAM & BOT' },
-  // { label: 'PPP Project Value', value: '1.8', prefix: '₹', unit: '+ L Cr', note: 'Facilitated via techno-economic valuation & capital syndication' },
-  // { label: 'Geographic Footprint', value: '14', unit: '+ States', note: 'Active mandates across state PWDs, ULBs & PSUs' },
+  { label: 'Highway Projects', value: '150', unit: '+', note: 'National and state highways and expressways under NHAI and MoRTH' },
+  { label: 'Ropeways', value: '10', unit: '+', note: 'Ropeway projects across India, including Sonprayag–Kedarnath and Varanasi' },
+  { label: 'KM of Metro', value: '50', unit: '+', note: 'Design and planning support for metro advisory projects' },
+  { label: 'Wayside Amenity Sites', value: '300', unit: '+', note: 'Wayside amenity sites across India, covering more than 2,000 acres' },
 ];
 
+/** Clients. Government clients (Clientele page of the company profile, with their logos) are listed before private sector clients. */
 export const clients = [
-  { short: 'AKASVA', name: 'Akasva Infrastructure (P) Ltd.' },
-  { short: 'COASTAL', name: 'Coastal Projects Ltd.' },
-  { short: 'GALFAR', name: 'Galfar Engineering & Contracting (India) Pvt. Ltd.' },
-  { short: 'GRIL', name: 'G R Infraprojects Ltd.' },
-  { short: 'RDS', name: 'RDS Project Ltd.' },
-  { short: 'TRANSYS', name: 'Transys Consulting Pvt. Ltd.' },
-  { short: 'UB INFRA', name: 'UB Infrastructure Ltd.' },
-  { short: 'WELSPUN', name: 'Welspun Projects Ltd.' },
-];
+  { short: 'MSRDC', name: 'Maharashtra State Road Development Corporation', segment: 'government', logo: '/assets/clients/msrdc.webp' },
+  { short: 'NHAI', name: 'National Highways Authority of India', segment: 'government', logo: '/assets/clients/nhai.webp' },
+  { short: 'NHLML', name: 'National Highways Logistics Management Limited', segment: 'government', logo: '/assets/clients/nhlml.webp' },
+  { short: 'PWD', name: 'Public Works Department, Government of Maharashtra', segment: 'government', logo: '/assets/clients/pwd-maharashtra.webp' },
+  { short: 'WAPCOS', name: 'WAPCOS Limited', segment: 'government', logo: '/assets/clients/wapcos.webp' },
+  { short: 'RLDA', name: 'Rail Land Development Authority', segment: 'government', logo: '/assets/clients/rlda.webp' },
+  { short: 'MoRTH', name: 'Ministry of Road Transport and Highways', segment: 'government', logo: '/assets/clients/morth.webp' },
+  { short: 'JNPA', name: 'Jawaharlal Nehru Port Authority', segment: 'government', logo: '/assets/clients/jnpa.webp' },
+  { short: 'SIPCOT', name: 'State Industries Promotion Corporation of Tamil Nadu', segment: 'government', logo: '/assets/clients/sipcot.webp' },
+  { short: 'MTNL', name: 'Mahanagar Telephone Nigam Limited', segment: 'government', logo: '/assets/clients/mtnl.webp' },
+  // VERIFY: the profile shows only the MAHAPREIT logo; add the full name once confirmed.
+  { short: 'MAHAPREIT', name: 'MAHAPREIT', segment: 'government', logo: '/assets/clients/mahapreit.webp' },
+  { short: 'BSNL', name: 'Bharat Sanchar Nigam Limited', segment: 'government', logo: '/assets/clients/bsnl.webp' },
+  { short: 'PMRDA', name: 'Pune Metropolitan Region Development Authority', segment: 'government', logo: '/assets/clients/pmrda.webp' },
+  { short: 'APRDC', name: 'Andhra Pradesh Road Development Corporation', segment: 'government', logo: '/assets/clients/aprdc.webp' },
+  { short: 'DSIIDC', name: 'Delhi State Industrial and Infrastructure Development Corporation', segment: 'government', logo: '/assets/clients/dsiidc.webp' },
+  { short: 'CIDCO', name: 'City and Industrial Development Corporation of Maharashtra', segment: 'government', logo: '/assets/clients/cidco.webp' },
+  { short: 'TEXTILES', name: 'Ministry of Textiles, Government of India', segment: 'government', logo: '/assets/clients/ministry-of-textiles.webp' },
+  { short: 'AKASVA', name: 'Akasva Infrastructure (P) Ltd.', segment: 'private' },
+  { short: 'COASTAL', name: 'Coastal Projects Ltd.', segment: 'private' },
+  { short: 'GALFAR', name: 'Galfar Engineering & Contracting (India) Pvt. Ltd.', segment: 'private' },
+  { short: 'GRIL', name: 'G R Infraprojects Ltd.', segment: 'private' },
+  { short: 'RDS', name: 'RDS Project Ltd.', segment: 'private' },
+  { short: 'TRANSYS', name: 'Transys Consulting Pvt. Ltd.', segment: 'private' },
+  { short: 'UB INFRA', name: 'UB Infrastructure Ltd.', segment: 'private' },
+  { short: 'WELSPUN', name: 'Welspun Projects Ltd.', segment: 'private' },
+] as const;
 
+/** Associate firms from the legacy website. VERIFY: none of them appears in the company profile, so they
+ *  are loaded as drafts (hidden) until the firm confirms each one in the Admin Panel. */
 export const associates = [
   'M/s Arun Singh & Co.',
   'M/s Explico Consulting Pvt. Ltd.',
@@ -98,14 +106,15 @@ export const associates = [
   'M/s Arora Jain & Associates',
   'M/s Meticulous Advisory Solutions Pvt. Ltd.',
 ];
+export const associatesVerified = false;
 
-/** Company Overview (About Us → Overview), as supplied by the firm. Only "Karney" was corrected to "Kearney". */
+/** Company Overview (About Us → Overview), from the company profile. */
 export const overview = [
-  'Spine Advisory is a unique combination of synergistic skills set built into an organisational structure with highly experienced Professionals from different industries.',
-  'Journey of the Spine Advisory started in the year 2010 as a Partnership Firm by a group of Experts consists of CAs, MBAs and Engineers who are dedicated to Advisory profession, leading professor, members having extensive exposure in Transaction Advisory, Infrastructure Advisory, Operational Consulting, Investment Banking, Risk management and experience of working in leading consultancy organizations like BIG4s, McKinsey, Kearney, BCG etc.',
-  'Since inception Spine Advisory has maintained a steady track record with clients and successfully caters to their requirements in the best possible manner. We have developed strong Market Intelligence through our extensive professional network and multi sectorial working experience.',
-  'Our core strength is the in-depth understanding, of the dynamics of business, operations, processes, accounting, transactions and necessary skills to blend practical business & commercial insights to identify effective solutions to all business problems.',
-  'We provide specialized services in Project Advisory, Investment Banking, Infrastructure Business Advisory, Risk due diligence & management, buy & sell side Transaction and Tax Advisory in multi sectors such as Hospitals/ Health Care, Real Estate, Hotel/Hospitality, Staple Food Processing/Exporters, Manufacturing Units and Education Sector.',
+  'Spine Advisory is a multi-disciplinary consulting firm delivering strategic, financial and technical advisory solutions across India’s infrastructure spectrum.',
+  'Our team brings together engineers, economists and finance professionals. Since 2010 the firm has advised on high-impact projects in transport, logistics, real estate, digital infrastructure and urban development.',
+  'We offer comprehensive consulting across the infrastructure lifecycle — project identification, feasibility studies, detailed project reports, transaction design and implementation oversight — and structure projects under HAM, BOT, EPC and DBFOT models, with deep experience in financial modelling, risk analysis and investor positioning.',
+  'Empanelled with leading agencies such as NHAI, NHLML, MSRDC and SIPCOT, we are entrusted with drafting policy documents and model contracts and with managing strategic infrastructure initiatives. Spine Advisory is the Programme Management Consultant for NHLML across its nationwide logistics and ropeway programmes.',
+  'Our leadership includes professionals who have worked with Deloitte and Feedback Infra, and our domain experts in transport, logistics, real estate, ropeways and digital infrastructure ground every recommendation in sector realities and stakeholder needs. Each engagement is tailored to its local, technical and regulatory context, so that projects move seamlessly from concept to execution.',
 ];
 
 export const mission = {
@@ -156,29 +165,40 @@ export const approach = [
   { title: 'Establishing a self-sustaining organization', text: 'Leave behind systems and capability so results endure.' },
 ];
 
-/** Why clients and government organisations engage the firm (homepage). Grounded in the Overview and Mission. */
+
+/** Why clients and government organisations engage the firm (homepage): the distinct value proposition in the company profile. */
 export const whyChoose = [
-  { icon: 'groups', title: 'One multidisciplinary bench', text: 'Chartered Accountants, MBAs and engineers work on the same mandate, so finance, engineering and risk questions are answered together.' },
-  { icon: 'account_tree', title: 'The full project lifecycle', text: 'From feasibility and structuring through bid process, financing and construction supervision — one accountable team.' },
-  { icon: 'lock', title: 'Confidentiality first', text: 'The highest standards of confidentiality for public authorities, developers and investors alike.' },
-  { icon: 'travel_explore', title: 'Market intelligence', text: 'A strong professional network and multi-sector experience built since 2010 inform every recommendation.' },
-  { icon: 'gavel', title: 'Independent and ethical', text: 'Advice that adheres to the highest ethical and professional standards — defensible for authorities, bankable for lenders.' },
-  { icon: 'handshake', title: 'Partner-led delivery', text: 'Clients work directly with the firm’s leadership from the first briefing to the final milestone.' },
+  { icon: 'insights', title: 'Sector-specific expertise', text: 'Tailored solutions built on deep domain knowledge in transport, logistics, real estate, ropeways and digital infrastructure.' },
+  { icon: 'account_tree', title: 'End-to-end advisory support', text: 'We support the full project lifecycle — from conceptualisation and structuring to execution, compliance and post-award support.' },
+  { icon: 'account_balance', title: 'Government empanelments', text: 'Empanelled with NHAI and MoRTH, NHLML, DEA, MSIDC, MAHAPREIT, RLDA and BSNL — trusted access and execution credibility on every mandate.' },
+  { icon: 'groups', title: 'People-driven excellence', text: 'Led by experienced engineers, economists and finance professionals with sectoral and policy expertise for high-quality outcomes.' },
+  { icon: 'monitoring', title: 'Results you can measure', text: 'Consultants for 150+ highway projects and more than ₹20,000 crore of project value supported through technical and financial advisory.' },
+  { icon: 'task_alt', title: 'Customised, execution-ready support', text: 'Every engagement is tailored to its local, technical and regulatory context, so projects move seamlessly from concept to execution.' },
 ];
 
-// Team (About Us → Team). Names and titles are from spineadvisory.com/team. The legacy site has
-// no bios or photos: these bios describe each role's remit and are DRAFTS for the
-// individuals to review. Add headshots at public/images/team/<slug>.jpg and set `photo`.
-export const leaders: Leader[] = [
+// Team (About Us → Team). Designations and credentials of the leadership come from the "Our Leadership"
+// page of the company profile; photos are served from public/assets/team (`photoUrl`) or copied into
+// managed uploads (`photo`). `draft: true` keeps a profile hidden until its details are confirmed.
+export const leaders: (Leader & { photoUrl?: string; draft?: boolean })[] = [
+  {
+    slug: 'op-mishra',
+    name: 'O.P. Mishra',
+    role: 'IAS (Retd.)',
+    photoUrl: '/assets/team/op-mishra.webp',
+    credentials: '30+ years in government infrastructure advisory',
+    focus: ['Government infrastructure advisory'],
+    bio: ['O.P. Mishra is a retired officer of the Indian Administrative Service with more than 30 years of experience in government infrastructure advisory.'],
+  },
   {
     slug: 'sanjeet-kumar',
     name: 'Sanjeet Kumar',
     role: 'Co-founder & Managing Director',
     photo: '/images/team/sanjeet-kumar.jpg',
-    focus: ['Firm strategy & governance', 'Client leadership', 'Infrastructure transaction advisory'],
+    credentials: 'Finance expert · MBA · 16+ years in finance structuring and project finance',
+    focus: ['Firm strategy & governance', 'Finance structuring', 'Project finance'],
     bio: [
-      'Sanjeet Kumar co-founded Spine Advisory in 2010 and, as Managing Director, leads the firm’s strategy, governance and senior client relationships.',
-      'He oversees the firm’s infrastructure and transaction advisory mandates, bringing together its finance, engineering and risk practices so that clients — from public authorities to infrastructure developers — receive one integrated team from feasibility through financial close and implementation.',
+      'Sanjeet Kumar co-founded Spine Advisory and, as Managing Director, leads the firm’s strategy, governance and senior client relationships.',
+      'A finance expert with an MBA and more than 16 years of experience in finance structuring and project finance, he brings together the firm’s finance, engineering and risk practices so that clients — from public authorities to infrastructure developers — receive one integrated team from feasibility through financial close and implementation.',
     ],
   },
   {
@@ -186,23 +206,78 @@ export const leaders: Leader[] = [
     name: 'Sujeet Kumar',
     role: 'Co-founder & Chief Executive Officer',
     photo: '/images/team/sujeet-kumar.jpg',
-    credentials: 'Formerly with Deloitte and Feedback Infra',
-    focus: ['Transaction advisory & PPP structuring', 'Practice development', 'Delivery excellence'],
+    credentials: 'PPP policy & finance · IIM Lucknow · 16+ years with Deloitte and Feedback Infra',
+    focus: ['PPP policy & finance', 'Transaction advisory & PPP structuring', 'Delivery excellence'],
     bio: [
-      'Sujeet Kumar is a co-founder of Spine Advisory and its Chief Executive Officer. Before founding the firm he worked with Deloitte and with Feedback Infra, one of India’s established infrastructure services companies.',
+      'Sujeet Kumar is a co-founder of Spine Advisory and its Chief Executive Officer. An alumnus of IIM Lucknow, he has more than 16 years of experience in PPP policy and finance, including with Deloitte and with Feedback Infra.',
       'As CEO he is responsible for the firm’s advisory practices and engagement delivery, with a particular focus on infrastructure transaction advisory, project structuring and bid process management for public and private sector clients.',
     ],
   },
   {
+    slug: 'dinesh-singh',
+    name: 'Dinesh Singh',
+    role: 'Finance & Transport Expert',
+    photoUrl: '/assets/team/dinesh-singh.webp',
+    credentials: 'CA (ICAI) and MBA · 20+ years in project finance',
+    focus: ['Project finance', 'Transport'],
+    bio: ['Dinesh Singh is a Chartered Accountant (ICAI) and MBA with more than 20 years of experience in project finance.'],
+  },
+  {
+    slug: 'surendra-chopra',
+    name: 'Surendra Chopra',
+    role: 'Infrastructure Finance',
+    photoUrl: '/assets/team/surendra-chopra.webp',
+    credentials: 'ICAI · 20+ years in PPP advisory, financial modelling and project structuring',
+    focus: ['PPP advisory', 'Financial modelling', 'Project structuring'],
+    bio: ['Surendra Chopra is a Chartered Accountant (ICAI) with more than 20 years of experience in PPP advisory, financial modelling and project structuring.'],
+  },
+  {
+    slug: 'vimlesh-kumar',
+    name: 'Vimlesh Kumar',
+    role: 'Transport Planning',
+    photoUrl: '/assets/team/vimlesh-kumar.webp',
+    credentials: 'M.Tech · 22+ years in quantity surveying, DPRs and multi-modal integration',
+    focus: ['Quantity surveying', 'Detailed project reports', 'Multi-modal integration'],
+    bio: ['Vimlesh Kumar holds an M.Tech and has more than 22 years of experience in quantity surveying, detailed project reports (DPRs) and multi-modal integration.'],
+  },
+  {
+    slug: 'prakash-gowda',
+    name: 'Prakash Gowda',
+    role: 'Business Development',
+    photoUrl: '/assets/team/prakash-gowda.webp',
+    credentials: '10+ years in strategy and transactions',
+    focus: ['Business development', 'Strategy', 'Transactions'],
+    bio: ['Prakash Gowda works in business development and has more than 10 years of experience in strategy and transactions.'],
+  },
+  {
+    slug: 'mohit-sinha',
+    name: 'Mohit Sinha',
+    role: 'Roadways and Transport',
+    photoUrl: '/assets/team/mohit-sinha.webp',
+    credentials: 'DU · 15+ years in procurement and business development',
+    focus: ['Roadways and transport', 'Procurement', 'Business development'],
+    bio: ['Mohit Sinha (Delhi University) has more than 15 years of experience in procurement and business development in roadways and transport.'],
+  },
+  {
     slug: 'sumit-chaturvedi',
-    photo: '/images/team/sumit-chaturvedi.jpg',
     name: 'Sumit Chaturvedi',
     role: 'Chief Financial Officer',
-    focus: ['Financial strategy & control', 'Financial modelling oversight', 'Regulatory compliance'],
+    photo: '/images/team/sumit-chaturvedi.jpg',
+    credentials: 'Real estate & finance · MBA · 15+ years in planning and structuring',
+    focus: ['Financial strategy & control', 'Real estate & finance', 'Planning and structuring'],
     bio: [
       'Sumit Chaturvedi is Chief Financial Officer of Spine Advisory, responsible for the firm’s finance function, financial controls and statutory compliance.',
-      'He also supports the investment banking and financial advisory practices, bringing financial discipline to project financing, valuation and debt syndication work for clients.',
+      'An MBA with more than 15 years of experience in planning and structuring, he also supports the firm’s real estate and finance mandates.',
     ],
+  },
+  {
+    slug: 'ghulam-mohammad',
+    name: 'Ghulam Mohammad',
+    role: 'Infrastructure Finance',
+    photoUrl: '/assets/team/ghulam-mohammad.webp',
+    credentials: 'ICAI · 20+ years in PPP advisory, financial modelling and project structuring',
+    focus: ['PPP advisory', 'Financial modelling', 'Project structuring'],
+    bio: ['Ghulam Mohammad is a Chartered Accountant (ICAI) with more than 20 years of experience in PPP advisory, financial modelling and project structuring.'],
   },
   {
     slug: 'lovely-singh',
@@ -215,4 +290,46 @@ export const leaders: Leader[] = [
       'The role covers engagement planning, resourcing, quality and process management, ensuring the firm’s multidisciplinary teams deliver on time and to standard for every client.',
     ],
   },
+  {
+    // VERIFY: Satyam Singh is not in the company profile. The profile stays hidden (draft) until the
+    // designation, description and photograph are added in the Admin Panel.
+    slug: 'satyam-singh',
+    name: 'Satyam Singh',
+    role: 'Designation to be confirmed',
+    draft: true,
+    focus: [],
+    bio: [],
+  },
 ];
+
+/** Government empanelments (Empanelments and Government Associations page of the company profile). */
+export const empanelments = [
+  { short: 'NHAI & MoRTH', name: 'National Highways Authority of India and Ministry of Road Transport and Highways', role: 'Consultants for HAM, EPC, BOT and other projects under NHAI and MoRTH.', logoUrl: '/assets/clients/nhai.webp' },
+  { short: 'NHLML', name: 'National Highways Logistics Management Limited', role: 'Consultants for HAM, EPC, BOT and other projects under NHLML, and Programme Management Consultant across its nationwide logistics and ropeway programmes.', logoUrl: '/assets/clients/nhlml.webp' },
+  { short: 'DEA', name: 'Department of Economic Affairs, Ministry of Finance', role: 'Transaction advisors for PPP projects.', logoUrl: '' },
+  // VERIFY: full names of MSIDC and MAHAPREIT are not given in the profile.
+  { short: 'MSIDC', name: '', role: 'Consultants for the preparation of DPRs for road projects in Maharashtra, and DPR, design and proof consultants.', logoUrl: '' },
+  { short: 'MAHAPREIT', name: '', role: 'Consultants for environmental, social and governance (ESG) transition.', logoUrl: '/assets/clients/mahapreit.webp' },
+  { short: 'RLDA', name: 'Rail Land Development Authority', role: 'Financial and marketing consultants for various sites of Indian Railways.', logoUrl: '/assets/clients/rlda.webp' },
+  { short: 'BSNL', name: 'Bharat Sanchar Nigam Limited', role: 'Transaction advisors for the monetisation of surplus land parcels.', logoUrl: '/assets/clients/bsnl.webp' },
+];
+
+/** National Footprint: the 12 locations on the map in the company profile. x and y place each marker on
+ *  /assets/footprint/india-map.webp, in per cent of the image width and height. */
+export const footprint = [
+  { name: 'New Delhi', clients: 'NHAI, DSIIDC, MoRTH, NHLML', headquarters: true, x: 31.61, y: 27.61 },
+  { name: 'UT of Jammu & Kashmir', clients: 'NHAI, NHLML', headquarters: false, x: 30.51, y: 7.37 },
+  { name: 'Uttar Pradesh', clients: 'NHAI, MoRTH, NHLML, UPEIDA', headquarters: false, x: 49.51, y: 33.93 },
+  { name: 'Patna & Gaya, Bihar', clients: 'NHAI, NHLML, BSRDC, BUIDCO', headquarters: false, x: 54.63, y: 40.49 },
+  { name: 'Agartala, Tripura', clients: 'WAPCOS', headquarters: false, x: 80.38, y: 44.29 },
+  { name: 'Indore, Madhya Pradesh', clients: 'MPRDC, NHAI, NHLML', headquarters: false, x: 35.76, y: 46.64 },
+  { name: 'Nashik, Maharashtra', clients: 'NHAI, NHLML', headquarters: false, x: 19.8, y: 57.17 },
+  { name: 'Mumbai, Maharashtra', clients: 'JNPA, MSRDC, MoRTH, NHAI, NHLML, CIDCO', headquarters: false, x: 17.77, y: 61.21 },
+  { name: 'Pune, Maharashtra', clients: 'PMRDA, MSRDC, NHLML', headquarters: false, x: 23.94, y: 62.43 },
+  { name: 'Andhra Pradesh', clients: 'NHAI, APRDC', headquarters: false, x: 48.28, y: 65.02 },
+  { name: 'Chennai, Tamil Nadu', clients: 'NHLML, SIPCOT, TNRDC', headquarters: false, x: 39.9, y: 86.56 },
+  { name: 'Calicut, Kerala', clients: 'NHAI, RBDCK, Viswa Samudra', headquarters: false, x: 28.7, y: 88.02 },
+];
+
+/** Pages hidden from the public navigation until verified or updated content is available. */
+export const visibility = { testimonials: false, news: false, association: false };

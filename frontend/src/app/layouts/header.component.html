@@ -4,24 +4,29 @@
       <img [src]="site().company.logoUrl || '/assets/brand/logo.png'" [alt]="site().company.name + ' home'" class="logo" width="247" height="99" />
       <span class="brand-text d-none d-sm-flex flex-column border-start ps-3">
         <span class="brand-name">SPINE ADVISORY</span>
-        <span class="eyebrow mt-1 brand-sub text-muted">Public &amp; Enterprise Advisory</span>
+        <span class="eyebrow mt-1 brand-sub text-muted">{{ site().company.tagline || 'Public & Enterprise Advisory' }}</span>
       </span>
     </a>
 
-    <nav class="d-none d-xl-flex align-items-center gap-0h" aria-label="Primary">
-      @for (m of menus(); track m.href) {
-        <div class="nav-item position-relative">
-          <a [routerLink]="m.href" class="nav-link-spine d-flex align-items-center gap-1 rounded px-2 py-2 fs-sm fw-medium"
-             [class.is-active]="isActive(m.href)" [attr.aria-current]="isActive(m.href) ? 'page' : null" [attr.aria-haspopup]="m.children ? 'true' : null">
+    <!-- Dropdowns: open on hover (mouse), on click of the chevron, or on the first tap of the item (touch). -->
+    <nav #primaryNav class="d-none d-xl-flex align-items-center gap-0h" aria-label="Primary" (pointerdown)="lastPointer = $event.pointerType">
+      @for (m of menus(); track m.href; let i = $index) {
+        <div class="nav-item position-relative d-flex align-items-center" [class.has-menu]="!!m.children" [class.is-open]="openMenu() === m.href"
+             (pointerenter)="menuEnter(m, $event)" (pointerleave)="menuLeave(m, $event)" (focusout)="menuFocusOut(m, $event)">
+          <a [routerLink]="m.href" class="nav-link-spine d-flex align-items-center rounded py-2 fs-sm fw-medium" [attr.data-menu]="m.children ? m.href : null"
+             [class.is-active]="isActive(m.href)" [attr.aria-current]="isActive(m.href) ? 'page' : null" (click)="linkClicked(m.href)">
             {{ m.label }}
-            @if (m.children) { <span icon="expand_more" [size]="16" class="text-muted chevron"></span> }
           </a>
           @if (m.children) {
-            <div class="dropdown-panel">
+            <button type="button" class="nav-toggle d-flex align-items-center justify-content-center rounded" [attr.aria-expanded]="openMenu() === m.href"
+                    [attr.aria-controls]="'nav-menu-' + i" [attr.aria-label]="m.label + ' menu'" (click)="toggleMenu(m.href, $event)">
+              <span icon="expand_more" [size]="16" class="chevron"></span>
+            </button>
+            <div class="dropdown-panel" [id]="'nav-menu-' + i">
               <ul class="card dropdown-list p-2 shadow-overlay">
                 @for (l of m.children; track l.href) {
                   <li>
-                    <a [routerLink]="l.href" class="dropdown-link d-flex align-items-center gap-3 rounded px-3 py-2h fs-sm"
+                    <a [routerLink]="l.href" class="dropdown-link d-flex align-items-center gap-3 rounded px-3 py-2h fs-sm" (click)="linkClicked(m.href)"
                        [class.current]="isCurrent(l.href)" [attr.aria-current]="isCurrent(l.href) ? 'page' : null">
                       @if (l.icon) { <span class="icon-tile square-8 bg-mist text-cobalt"><span [icon]="l.icon" [size]="18"></span></span> }
                       <span>
@@ -42,8 +47,9 @@
       <a [routerLink]="contact().href" class="btn btn-primary btn-compact d-none d-sm-inline-flex" [attr.aria-current]="isActive(contact().href) ? 'page' : null">
         <span icon="call" [size]="16"></span> {{ contact().label }}
       </a>
-      <a routerLink="/admin/login" class="admin-btn d-inline-flex align-items-center gap-1 rounded border fw-medium" aria-label="Admin login" title="Admin login">
-        <span icon="lock" [size]="15"></span><span class="admin-label">Admin</span>
+      <!-- Admin Login: a small icon kept apart from the public menus (header only, never in the nav lists). -->
+      <a routerLink="/admin/login" class="admin-btn d-inline-flex align-items-center justify-content-center rounded border" aria-label="Admin login" title="Admin login">
+        <span icon="lock" [size]="18"></span>
       </a>
       <button #openBtn type="button" class="menu-btn d-flex d-xl-none align-items-center justify-content-center rounded border text-navy"
               aria-label="Open menu" aria-controls="mobile-menu" [attr.aria-expanded]="open()" (click)="setOpen(true)">
@@ -65,7 +71,7 @@
       <nav class="flex-1 px-5 py-2" aria-label="Mobile">
         @for (m of nav(); track m.href) {
           @if (m.children) {
-            <details class="border-bottom" [open]="isActive(m.href)">
+            <details class="border-bottom" name="mobile-nav" [open]="isActive(m.href)">
               <summary class="d-flex no-marker align-items-center justify-content-between py-4 fs-base fw-semibold text-navy">
                 {{ m.label }}
                 <span icon="expand_more" [size]="22" class="text-muted open-rotate"></span>

@@ -4,6 +4,16 @@ import * as r from './pages/resolvers';
 
 // Page URLs are unchanged from the original website (the trailing "/" is added by TrailingSlashLocationStrategy).
 // Every page is lazy-loaded; data is resolved before rendering so pages are complete when server-rendered.
+
+/** Industries and Strategic Pillars were merged into Sectors. The server answers old URLs with a 301 (redirects
+ *  table); these routes cover links followed inside an already-loaded page. */
+const MERGED_INTO_SECTOR: Record<string, string> = {
+  manufacturing: 'real-estate', 'real-estate': 'real-estate', 'logistics-transportation': 'logistics-transportation', 'green-energy': 'energy-utilities',
+};
+const toSector = (slug: unknown) => {
+  const target = typeof slug === 'string' ? MERGED_INTO_SECTOR[slug] : undefined;
+  return target ? `/sectors/${target}` : '/sectors';
+};
 export const routes: Routes = [
   { path: 'admin', loadChildren: () => import('./admin/admin.routes').then((m) => m.ADMIN_ROUTES) },
   {
@@ -18,16 +28,18 @@ export const routes: Routes = [
       { path: 'about/vision', loadComponent: () => import('./pages/about/about.pages').then((m) => m.AboutVisionPage), resolve: { page: r.siteResolver } },
       { path: 'about/team', loadComponent: () => import('./pages/about/about.pages').then((m) => m.AboutTeamPage), resolve: { page: r.siteResolver } },
       { path: 'about/team/:slug', loadComponent: () => import('./pages/about/about.pages').then((m) => m.TeamMemberPage), resolve: { page: r.teamMemberResolver } },
+      { path: 'about/empanelments', loadComponent: () => import('./pages/about/presence.pages').then((m) => m.EmpanelmentsPage), resolve: { page: r.siteResolver } },
+      { path: 'about/footprint', loadComponent: () => import('./pages/about/presence.pages').then((m) => m.FootprintPage), resolve: { page: r.siteResolver } },
 
       { path: 'services', loadComponent: () => import('./pages/services/services.pages').then((m) => m.ServicesPage), resolve: { page: r.servicesResolver } },
       { path: 'services/:slug', loadComponent: () => import('./pages/services/services.pages').then((m) => m.ServicePage), resolve: { page: r.serviceResolver } },
 
-      { path: 'industries', loadComponent: () => import('./pages/collections/collections.pages').then((m) => m.IndustriesPage), resolve: { page: r.industriesIndexResolver } },
-      { path: 'industries/:slug', loadComponent: () => import('./pages/collections/collections.pages').then((m) => m.SectorDetailPage), resolve: { page: r.sectorDetailResolver }, data: { kind: 'industry' } },
       { path: 'sectors', loadComponent: () => import('./pages/collections/collections.pages').then((m) => m.SectorsPage), resolve: { page: r.sectorsIndexResolver } },
-      { path: 'sectors/:slug', loadComponent: () => import('./pages/collections/collections.pages').then((m) => m.SectorDetailPage), resolve: { page: r.sectorDetailResolver }, data: { kind: 'sector' } },
-      { path: 'strategic-pillars', loadComponent: () => import('./pages/collections/collections.pages').then((m) => m.PillarsPage), resolve: { page: r.pillarsIndexResolver } },
-      { path: 'strategic-pillars/:slug', loadComponent: () => import('./pages/collections/collections.pages').then((m) => m.SectorDetailPage), resolve: { page: r.sectorDetailResolver }, data: { kind: 'pillar' } },
+      { path: 'sectors/:slug', loadComponent: () => import('./pages/collections/collections.pages').then((m) => m.SectorDetailPage), resolve: { page: r.sectorDetailResolver } },
+      { path: 'industries', redirectTo: 'sectors' },
+      { path: 'industries/:slug', redirectTo: ({ params }) => toSector(params['slug']) },
+      { path: 'strategic-pillars', redirectTo: 'sectors' },
+      { path: 'strategic-pillars/:slug', redirectTo: ({ params }) => toSector(params['slug']) },
 
       { path: 'projects', loadComponent: () => import('./pages/projects/projects.pages').then((m) => m.ProjectsPage), resolve: { page: r.projectsResolver } },
       { path: 'projects/:slug', loadComponent: () => import('./pages/projects/projects.pages').then((m) => m.ProjectPage), resolve: { page: r.projectResolver } },

@@ -30,8 +30,7 @@ export class LookupService {
       jobs['projectCategories'] = this.api.list('project-categories', { pageSize: 100 }).pipe(map((r) => ({ projectCategories: r.data.map((c) => ({ value: c['id'], label: c['name'] })) })));
     }
     if (missing.includes('sectors')) {
-      const kindLabel: Record<string, string> = { industry: 'Industry', sector: 'Sector', pillar: 'Pillar' };
-      jobs['sectors'] = this.api.list('sectors', { pageSize: 100 }).pipe(map((r) => ({ sectors: r.data.map((x) => ({ value: x['id'], label: `${x['title']} (${kindLabel[x['kind']] ?? x['kind']})` })) })));
+      jobs['sectors'] = this.api.list('sectors', { pageSize: 100 }).pipe(map((r) => ({ sectors: r.data.map((x) => ({ value: x['id'], label: x['title'] })) })));
     }
     if (missing.some((k) => careerKeys.includes(k))) {
       jobs['career'] = this.api.getContent<CareerOptions>('careerOptions').pipe(map((r) => ({

@@ -20,16 +20,16 @@ function overviewFaqs(site: Site): Faq[] {
   const c = site.company;
   const cities = site.offices.map((o) => o.city);
   const head = site.offices.find((o) => o.headOffice) ?? site.offices[0];
-  const [a, b] = site.leaders;
+  const founders = site.leaders.filter((l) => /co-?founder/i.test(l.role));
   return [
-    { q: 'What is Spine Advisory?', a: `${c.description} The firm brings finance, engineering and risk specialists together on every mandate.` },
+    { q: 'What is Spine Advisory?', a: `${c.description} The firm brings engineers, economists and finance professionals together on every mandate.` },
     {
       q: 'When was Spine Advisory founded and by whom?',
-      a: `Spine Advisory was founded in ${c.founded} as a partnership firm by a group of Chartered Accountants, MBAs and engineers, several of whom had worked with leading consultancies and Big Four firms.${a && b ? ` It is led by co-founders ${a.name} (${a.role}) and ${b.name} (${b.role}).` : ''}`,
+      a: `Spine Advisory was founded in ${c.founded} by a team of engineers, economists and finance professionals; members of its leadership have worked with firms such as Deloitte and Feedback Infra.${founders.length ? ` It is led by ${joinAnd(founders.map((f) => `${f.name} (${f.role})`))}.` : ''}`,
     },
     {
       q: 'Where is Spine Advisory located?',
-      a: `Spine Advisory has offices in ${joinAnd(cities)}, with its head office at ${head ? officeAddress(head) : 'New Delhi, India'}. The firm serves public authorities and private clients across India; briefings can be held at any office, at the client’s premises or virtually.`,
+      a: `Spine Advisory has offices in ${joinAnd(cities)}, with its corporate office at ${head ? officeAddress(head) : 'New Delhi, India'}. The firm advises central and state agencies across India; briefings can be held at any office, at the client’s premises or virtually.`,
     },
   ];
 }
@@ -41,7 +41,7 @@ function overviewFaqs(site: Site): Faq[] {
   template: `
     @if (ok(); as p) {
       <app-page-hero [eyebrow]="'Est. ' + p.site.company.founded + ' · ' + p.site.offices.length + ' offices across India'" title="Company Overview" [content]="p.site.pages?.['about']"
-        lead="A synergistic bench of Chartered Accountants, MBAs and engineers advising public authorities and enterprises across the full project lifecycle."
+        lead="A multi-disciplinary team of engineers, economists and finance professionals advising government authorities and enterprises across the full project lifecycle."
         banner="urban" [crumbs]="crumbs" />
       <app-sub-nav [links]="links" label="About Us" />
 
@@ -96,7 +96,8 @@ function overviewFaqs(site: Site): Faq[] {
       <section class="py-20">
         <div class="wrap grid gap-10">
           <div class="g-col-12 g-col-lg-4">
-            <app-section-header eyebrow="Pan-India presence" title="Four offices, one firm" lead="Teams in India’s principal commercial and administrative centres, working as one bench for clients nationwide." />
+            <app-section-header eyebrow="Pan-India presence" [title]="officesTitle()" lead="Our corporate office in New Delhi and branch office in Mumbai serve central and state agencies across India." />
+            <a routerLink="/about/footprint" class="link-arrow mt-6">Our national footprint <span icon="arrow_forward" [size]="16"></span></a>
           </div>
           <app-office-grid [offices]="p.site.offices" class="g-col-12 g-col-lg-8" />
         </div>
@@ -117,15 +118,19 @@ export class AboutOverviewPage extends PageBase<null> {
     const s = this.ok()?.site;
     if (!s) return [];
     return [
-      { ...aboutLinks[1], text: `“${s.mission.statement}” — ten objectives and seven approaches that guide every engagement.` },
-      { ...aboutLinks[2], text: `“${s.vision.statement}” — the conviction the firm is built around.` },
       { ...aboutLinks[3], text: `Meet the ${s.leaders.length} leaders who head the firm and lead its mandates.` },
+      { ...aboutLinks[4], text: `Empanelled with ${s.empanelments.length ? joinAnd(s.empanelments.map((e) => e.short)) : 'government agencies'} as consultants and transaction advisors.` },
+      { ...aboutLinks[5], text: `Projects and clients across ${s.footprint.length || 'many'} locations in India, from Jammu & Kashmir to Kerala.` },
     ];
+  });
+  readonly officesTitle = computed(() => {
+    const cities = this.ok()?.site.offices.map((o) => o.city) ?? [];
+    return cities.length ? `Offices in ${joinAnd(cities)}` : 'Our offices';
   });
   protected meta(site: Site) {
     return {
       title: 'About Us — Company Overview',
-      description: 'Spine Advisory: founded in 2010 by CAs, MBAs and engineers. Transaction, infrastructure and operational advisory, investment banking and risk management across India.',
+      description: 'Spine Advisory: a multi-disciplinary infrastructure consulting firm of engineers, economists and finance professionals, founded in 2010 and empanelled with NHAI and NHLML.',
       schema: [breadcrumbs(this.crumbs), { '@type': 'AboutPage', name: 'About Spine Advisory', mainEntity: { '@id': 'https://spineadvisory.com/#organization' } }, faqPage(overviewFaqs(site))],
     };
   }
@@ -324,7 +329,7 @@ export class AboutVisionPage extends PageBase<null> {
           <div>
             <p class="eyebrow text-cobalt">Join the team</p>
             <h2 class="mt-2 serif-h2">Build your career with Spine Advisory</h2>
-            <p class="mt-2 text-muted">We look for Chartered Accountants, MBAs, engineers and technologists who want to shape India’s infrastructure.</p>
+            <p class="mt-2 text-muted">We look for engineers, economists and finance professionals who want to shape India’s infrastructure.</p>
           </div>
           <a routerLink="/careers" class="btn btn-primary flex-shrink-0">View openings <span icon="arrow_forward" [size]="18"></span></a>
         </div>

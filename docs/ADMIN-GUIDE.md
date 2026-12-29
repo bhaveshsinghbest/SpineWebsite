@@ -21,7 +21,7 @@ This guide is for the person who updates the Spine Advisory website. Everything 
 | **Enquiry Management** | All website enquiries: status, internal remarks, follow-up date, filters and export |
 | **Project Management** | Projects with images, status and categories; published projects appear on the **Projects** page |
 | **Announcements & News** | News items and announcements, with scheduling and archiving; shown on the **News** page and the homepage |
-| **Website Content Management** | Homepage (hero, banner image, promotional section, section headings), page headings, About Us, services, industries and sectors, team, clients, testimonials, insights, media library, redirects |
+| **Website Content Management** | Homepage (hero, banner image, promotional section, section headings), page headings, About Us, services, sectors, team, clients (government or private), government empanelments, national footprint map, testimonials, insights, media library, redirects. **Website Settings → Page visibility** shows or hides the Testimonials, News and Association pages |
 | **Audit Log** | Read-only record of sign-ins, failed sign-ins, sign-outs and every change |
 | **Website Settings** | Company name, logo, contact numbers and emails, social media links, footer text and office addresses |
 
@@ -44,7 +44,7 @@ Every list has search, filters, sortable column headings (click a heading; click
 - **Draft** items are saved but hidden. **Published** (or **Open** for jobs) shows them.
 - **Announcements**: set **Publication date and time** in the future and status **Published** to schedule it — it appears automatically when due (the list shows *Scheduled*). **Archive** hides an old item but keeps it. Untick **Show on the homepage** to keep it off the homepage.
 - **Job openings** also disappear automatically after their closing date.
-- **Projects**: tick **Feature on the homepage** to show the project in the homepage's *Featured projects* section.
+- **Projects**: tick **Feature on the homepage** to show the project in the homepage's *Featured projects* section. A project without a **Cover image** shows its sector's photo on its card; upload the project's own photo as the cover image to replace it.
 - **Testimonials** can only be published when **Written client consent on file** is ticked.
 - **URL slugs** are generated from the title and must be unique. Changing a published slug changes its web address, so add a **Redirect** from the old address.
 

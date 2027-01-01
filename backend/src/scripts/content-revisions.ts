@@ -236,7 +236,26 @@ const sectorPhotos2026: Revision = {
   },
 };
 
-export const REVISIONS: Revision[] = [companyProfile2026, sectorPhotos2026];
+/**
+ * Services menu (December 2026): Consulting is renamed Strategy and Management Consultant (only where the title is
+ * still the earlier default, so a name chosen in the Admin Panel stays), and the five services follow the order of
+ * the seed file: Strategy and Management Consultant, Engineering Services, Operation and Risk Advisory, Investment
+ * Banking, Digital Infrastructure. Services added in the Admin Panel keep their own sort order. URLs do not change.
+ */
+const servicesOrder2026: Revision = {
+  id: '2026-12-services-order',
+  summary: 'Services renamed and reordered in the menu',
+  async run(tx) {
+    const { practices } = await load('practices.ts');
+    await tx.update(s.practices).set({ title: 'Strategy and Management Consultant', updatedAt: new Date() })
+      .where(and(eq(s.practices.slug, 'consulting'), eq(s.practices.title, 'Consulting')));
+    for (const [i, p] of (practices as { slug: string }[]).entries()) {
+      await tx.update(s.practices).set({ sortOrder: i }).where(eq(s.practices.slug, p.slug));
+    }
+  },
+};
+
+export const REVISIONS: Revision[] = [companyProfile2026, sectorPhotos2026, servicesOrder2026];
 
 async function appliedRevisions(): Promise<string[]> {
   const [row] = await db().select({ data: s.siteContent.data }).from(s.siteContent).where(eq(s.siteContent.key, REVISIONS_KEY));

@@ -51,13 +51,6 @@ export const offices: Office[] = [
 
 export const headOffice = offices.find((o) => o.headOffice)!;
 
-export function officeAddress(o: Office, sep = ', '): string {
-  return [...(o.lines ?? []), o.postalCode ? `${o.city} – ${o.postalCode}` : o.city, 'India'].join(sep);
-}
-
-/** "New Delhi · Mumbai" */
-export const officeCities = offices.map((o) => o.city);
-
 /** Headline figures (homepage hero and About Us), from the company profile. */
 export const stats = [
   { label: 'Highway Projects', value: '150', unit: '+', note: 'National and state highways and expressways under NHAI and MoRTH' },

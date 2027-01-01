@@ -26,7 +26,7 @@ export const AUTH_CARD_START = `
     <div class="auth-card card shadow-sm">
       <div class="card-body p-4 p-sm-5">
         <div class="text-center mb-4">
-          <a routerLink="/" aria-label="Back to the website"><img src="/assets/brand/logo.png" alt="Spine Advisory" class="auth-logo" /></a>
+          <a routerLink="/" aria-label="Back to the website"><img src="/assets/brand/logo.webp" alt="Spine Advisory" class="auth-logo" /></a>
           <p class="auth-brand mt-3 mb-0">SPINE ADVISORY <span>ADMIN PANEL</span></p>
         </div>`;
 export const AUTH_CARD_END = `

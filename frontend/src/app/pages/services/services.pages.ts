@@ -78,8 +78,8 @@ export class ServicesPage extends PageBase<Practice[]> {
   protected meta(_site: Site, data: Practice[]) {
     const total = data.reduce((n, p) => n + p.items.length, 0);
     return {
-      title: 'Our Services — Consulting, Risk, Investment Banking, Engineering & Digital Infrastructure',
-      description: `${total} advisory services across consulting, operation and risk advisory, investment banking, engineering services and digital infrastructure for clients across India.`,
+      title: 'Our Services — Strategy & Management Consulting, Engineering, Risk, Investment Banking & Digital Infrastructure',
+      description: `${total} advisory services across strategy and management consulting, engineering services, operation and risk advisory, investment banking and digital infrastructure for clients across India.`,
       schema: [breadcrumbs(this.crumbs), faqPage(servicesFaqs(data))],
     };
   }

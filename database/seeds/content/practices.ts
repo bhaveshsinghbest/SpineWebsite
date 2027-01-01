@@ -1,6 +1,6 @@
 import type { Practice } from './types';
 
-// The five practices of Spine Advisory. Item ids are the old WordPress URL
+// The five practices of Spine Advisory, in menu order. Item ids are the old WordPress URL
 // slugs and drive redirects: do not rename them. Project management is one service (Engineering → PMC & PMUs);
 // the former Information Technology practice was refocused on Digital Infrastructure (company profile). The old private-equity, venture-capital and
 // angle-investment pages now redirect to the single 'investment' item.
@@ -8,7 +8,7 @@ import type { Practice } from './types';
 export const practices: Practice[] = [
   {
     slug: 'consulting',
-    title: 'Consulting',
+    title: 'Strategy and Management Consultant',
     icon: 'handshake',
     banner: 'highway-mountains',
     metaDescription:
@@ -133,6 +133,146 @@ export const practices: Practice[] = [
       {
         q: 'What makes a financial model acceptable to lenders and authorities?',
         a: 'A model is acceptable when its logic is transparent, its assumptions are documented and sourced, and its outputs can be traced and tested. Spine separates inputs, calculations and outputs, avoids hard-coded values, includes integrity checks and provides an assumptions book. This allows lenders\' model auditors and authority reviewers to verify results and run their own sensitivities with confidence.',
+      },
+    ],
+  },
+  {
+    slug: 'engineering',
+    title: 'Engineering Services',
+    icon: 'engineering',
+    banner: 'railways',
+    metaDescription:
+      'Feasibility studies, traffic surveys, DPRs, detailed design, proof checking, safety audit and construction supervision for roads, railways and urban works.',
+    summary:
+      'Engineering studies, design review and supervision that carry infrastructure projects from feasibility through construction and operation.',
+    answer:
+      'Engineering Services at Spine Advisory span the technical lifecycle of infrastructure projects, from feasibility studies, traffic analysis and detailed project reports to design, proof checking and construction supervision. The team acts for authorities as Independent Engineer or Authority\'s Engineer and for developers as design and project management consultant, working to applicable IRC codes and MoRTH specifications.',
+    tags: ['Detailed Project Reports', 'Independent Engineer', 'Road Safety Audit'],
+    items: [
+      {
+        id: 'feasibility-report',
+        title: 'Feasibility Report',
+        description:
+          'Pre-investment studies that establish whether a project is technically sound, economically justified and financially viable. Spine examines alignment options, site conditions, traffic or demand, preliminary cost estimates, environmental and social considerations and land requirements, and recommends whether and how the project should proceed. A rigorous feasibility study prevents costly changes of scope later in the project cycle.',
+        deliverables: [
+          'Feasibility study report',
+          'Alignment options analysis',
+          'Preliminary cost estimate',
+          'Economic and financial viability assessment',
+        ],
+      },
+      {
+        id: 'traffic-analysis',
+        title: 'Traffic Analysis',
+        description:
+          'Traffic surveys and forecasting for highway, urban and transport projects. Spine plans and conducts classified volume counts, origin-destination and axle load surveys, and turning movement counts, and analyses the data to estimate base-year traffic, growth rates, diverted and generated traffic, and capacity requirements. Forecasts inform lane configuration, pavement design, toll revenue estimates and the financial model.',
+        deliverables: [
+          'Traffic survey data and analysis',
+          'Traffic forecast report',
+          'Capacity and level of service analysis',
+          'Toll revenue estimates',
+        ],
+      },
+      {
+        id: 'detailed-project-report',
+        title: 'Detailed Project Report',
+        description:
+          'Preparation of detailed project reports (DPRs) that provide the technical basis for sanction, procurement and construction. A DPR covers topographic and geotechnical surveys, alignment design, pavement and structure design, drainage, quantities and cost estimates, land acquisition and utility shifting requirements, and environmental and social assessments, prepared in line with the applicable IRC codes, MoRTH specifications and client terms of reference.',
+        deliverables: [
+          'Detailed project report',
+          'Engineering drawings',
+          'Bill of quantities and cost estimate',
+          'Land acquisition and utility shifting plans',
+        ],
+      },
+      {
+        id: 'detailed-design',
+        title: 'Detailed Design',
+        description:
+          'Detailed engineering design of highways, bridges, structures and associated works for construction. Spine prepares geometric design, pavement design, structural design of bridges, culverts and retaining structures, and drainage and road furniture layouts, with supporting design calculations. Designs are developed to the applicable IRC codes and contract specifications and coordinated with the construction schedule.',
+        deliverables: [
+          'Design basis report',
+          'Design calculations',
+          'Good-for-construction drawings',
+          'Quantity estimates',
+        ],
+      },
+      {
+        id: 'project-management-consulting',
+        title: 'Project Management Consultancy & PMUs',
+        description:
+          'One project management service for authorities, owners and developers from pre-construction to completion: project planning and scheduling, cost management (budgets, estimates and monitoring), risk management, quality assurance, stakeholder coordination, and progress monitoring and reporting. Spine deploys technical and financial experts in on-site and remote Project Management and Monitoring Units (PMUs) that track KPIs, resolve bottlenecks and coordinate multi-agency tasks, and reviews contractor programmes, claims and payments so that delays and cost overruns are addressed early.',
+        deliverables: [
+          'Project master schedule and control framework',
+          'Monthly progress and cost reports',
+          'Risk and issue register',
+          'Claims and payment review',
+        ],
+      },
+      {
+        id: 'project-implementation-operation',
+        title: 'Project Implementation & Operation',
+        description:
+          'Support during commissioning and the operation and maintenance period of infrastructure assets. Spine monitors compliance with maintenance obligations and performance standards in the concession agreement, reviews maintenance programmes, and assesses asset condition through periodic inspections. In the Independent Engineer role, this includes certifying compliance and reporting on the concessionaire\'s performance during operations.',
+        deliverables: [
+          'Operation and maintenance compliance reports',
+          'Asset condition inspection reports',
+          'Maintenance programme review',
+          'Performance standards monitoring',
+        ],
+      },
+      {
+        id: 'proof-checking',
+        title: 'Proof Checking',
+        description:
+          'Independent verification of designs prepared by contractors or design consultants before construction. Spine checks design assumptions, loadings, calculations and drawings for structures, pavements and geometric elements against the applicable codes and contract requirements, and issues observations for resolution. Proof checking reduces the risk of structural deficiency, rework and disputes, and is frequently mandated by authorities for major structures.',
+        deliverables: [
+          'Proof checking observations',
+          'Design compliance certificate',
+          'Reviewed drawings record',
+        ],
+      },
+      {
+        id: 'safety-audit',
+        title: 'Safety Audit',
+        description:
+          'Road safety audits at the feasibility, design, construction and pre-opening stages, and of existing roads in operation. Spine\'s auditors examine geometry, junctions, signage, markings, crash barriers, pedestrian facilities and work zone traffic management, and identify hazards with recommended corrective measures. Audits follow the approach set out in the IRC Manual on Road Safety Audit (IRC:SP:88).',
+        deliverables: [
+          'Road safety audit report',
+          'Hazard identification register',
+          'Recommended corrective measures',
+          'Compliance verification report',
+        ],
+      },
+      {
+        id: 'construction-supervision',
+        title: 'Construction Supervision',
+        description:
+          'Supervision of construction on behalf of the authority as Authority\'s Engineer for EPC contracts or Independent Engineer for PPP concessions. Spine reviews and approves contractor submissions, inspects works and materials testing, monitors progress against milestones, certifies payments and completion, and reports on quality and safety. The role requires impartial application of the contract between authority and contractor.',
+        deliverables: [
+          'Monthly progress reports',
+          'Quality assurance and inspection records',
+          'Payment and milestone certificates',
+          'Completion certificates',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the role of an Independent Engineer on a PPP highway project?',
+        a: 'An Independent Engineer is an impartial technical consultant appointed under the concession agreement to monitor the project on behalf of both the authority and the concessionaire. The Independent Engineer reviews designs, inspects construction, monitors progress, certifies milestones and completion, and during operations reports on compliance with maintenance obligations. Lenders also rely on these certifications.',
+      },
+      {
+        q: 'How is an Authority\'s Engineer different from an Independent Engineer?',
+        a: 'An Authority\'s Engineer supervises EPC contracts, while an Independent Engineer is appointed for PPP concessions such as BOT and HAM. Both review designs, inspect works and certify progress, but the Authority\'s Engineer administers an EPC contract on the authority\'s behalf, whereas the Independent Engineer acts impartially between authority and concessionaire under the concession agreement.',
+      },
+      {
+        q: 'What does a detailed project report include?',
+        a: 'A detailed project report includes the surveys, engineering design, cost estimates and implementation plan required to sanction and procure a project. Typical contents are topographic, geotechnical and traffic surveys, alignment and pavement design, structures, drainage, bill of quantities, land acquisition and utility shifting plans, environmental and social assessment, and an economic and financial analysis.',
+      },
+      {
+        q: 'When should a road safety audit be carried out?',
+        a: 'A road safety audit should be carried out at several stages: feasibility, preliminary and detailed design, during construction, before opening to traffic, and periodically on existing roads. Early audits are the most cost-effective because design changes are cheaper before construction. Pre-opening and operational audits identify hazards that emerge once the road carries real traffic.',
       },
     ],
   },
@@ -379,146 +519,6 @@ export const practices: Practice[] = [
       {
         q: 'Can Spine Advisory help evaluate an asset for an InvIT or REIT?',
         a: 'Yes, Spine can assess whether operating assets are suitable for transfer to an InvIT or REIT. The review covers cash flow stability, remaining concession life, debt and covenant position, and readiness under the SEBI (Infrastructure Investment Trusts) Regulations, 2014 or SEBI (Real Estate Investment Trusts) Regulations, 2014. Formal valuation and legal structuring are coordinated with the registered valuer and counsel.',
-      },
-    ],
-  },
-  {
-    slug: 'engineering',
-    title: 'Engineering Services',
-    icon: 'engineering',
-    banner: 'railways',
-    metaDescription:
-      'Feasibility studies, traffic surveys, DPRs, detailed design, proof checking, safety audit and construction supervision for roads, railways and urban works.',
-    summary:
-      'Engineering studies, design review and supervision that carry infrastructure projects from feasibility through construction and operation.',
-    answer:
-      'Engineering Services at Spine Advisory span the technical lifecycle of infrastructure projects, from feasibility studies, traffic analysis and detailed project reports to design, proof checking and construction supervision. The team acts for authorities as Independent Engineer or Authority\'s Engineer and for developers as design and project management consultant, working to applicable IRC codes and MoRTH specifications.',
-    tags: ['Detailed Project Reports', 'Independent Engineer', 'Road Safety Audit'],
-    items: [
-      {
-        id: 'feasibility-report',
-        title: 'Feasibility Report',
-        description:
-          'Pre-investment studies that establish whether a project is technically sound, economically justified and financially viable. Spine examines alignment options, site conditions, traffic or demand, preliminary cost estimates, environmental and social considerations and land requirements, and recommends whether and how the project should proceed. A rigorous feasibility study prevents costly changes of scope later in the project cycle.',
-        deliverables: [
-          'Feasibility study report',
-          'Alignment options analysis',
-          'Preliminary cost estimate',
-          'Economic and financial viability assessment',
-        ],
-      },
-      {
-        id: 'traffic-analysis',
-        title: 'Traffic Analysis',
-        description:
-          'Traffic surveys and forecasting for highway, urban and transport projects. Spine plans and conducts classified volume counts, origin-destination and axle load surveys, and turning movement counts, and analyses the data to estimate base-year traffic, growth rates, diverted and generated traffic, and capacity requirements. Forecasts inform lane configuration, pavement design, toll revenue estimates and the financial model.',
-        deliverables: [
-          'Traffic survey data and analysis',
-          'Traffic forecast report',
-          'Capacity and level of service analysis',
-          'Toll revenue estimates',
-        ],
-      },
-      {
-        id: 'detailed-project-report',
-        title: 'Detailed Project Report',
-        description:
-          'Preparation of detailed project reports (DPRs) that provide the technical basis for sanction, procurement and construction. A DPR covers topographic and geotechnical surveys, alignment design, pavement and structure design, drainage, quantities and cost estimates, land acquisition and utility shifting requirements, and environmental and social assessments, prepared in line with the applicable IRC codes, MoRTH specifications and client terms of reference.',
-        deliverables: [
-          'Detailed project report',
-          'Engineering drawings',
-          'Bill of quantities and cost estimate',
-          'Land acquisition and utility shifting plans',
-        ],
-      },
-      {
-        id: 'detailed-design',
-        title: 'Detailed Design',
-        description:
-          'Detailed engineering design of highways, bridges, structures and associated works for construction. Spine prepares geometric design, pavement design, structural design of bridges, culverts and retaining structures, and drainage and road furniture layouts, with supporting design calculations. Designs are developed to the applicable IRC codes and contract specifications and coordinated with the construction schedule.',
-        deliverables: [
-          'Design basis report',
-          'Design calculations',
-          'Good-for-construction drawings',
-          'Quantity estimates',
-        ],
-      },
-      {
-        id: 'project-management-consulting',
-        title: 'Project Management Consultancy & PMUs',
-        description:
-          'One project management service for authorities, owners and developers from pre-construction to completion: project planning and scheduling, cost management (budgets, estimates and monitoring), risk management, quality assurance, stakeholder coordination, and progress monitoring and reporting. Spine deploys technical and financial experts in on-site and remote Project Management and Monitoring Units (PMUs) that track KPIs, resolve bottlenecks and coordinate multi-agency tasks, and reviews contractor programmes, claims and payments so that delays and cost overruns are addressed early.',
-        deliverables: [
-          'Project master schedule and control framework',
-          'Monthly progress and cost reports',
-          'Risk and issue register',
-          'Claims and payment review',
-        ],
-      },
-      {
-        id: 'project-implementation-operation',
-        title: 'Project Implementation & Operation',
-        description:
-          'Support during commissioning and the operation and maintenance period of infrastructure assets. Spine monitors compliance with maintenance obligations and performance standards in the concession agreement, reviews maintenance programmes, and assesses asset condition through periodic inspections. In the Independent Engineer role, this includes certifying compliance and reporting on the concessionaire\'s performance during operations.',
-        deliverables: [
-          'Operation and maintenance compliance reports',
-          'Asset condition inspection reports',
-          'Maintenance programme review',
-          'Performance standards monitoring',
-        ],
-      },
-      {
-        id: 'proof-checking',
-        title: 'Proof Checking',
-        description:
-          'Independent verification of designs prepared by contractors or design consultants before construction. Spine checks design assumptions, loadings, calculations and drawings for structures, pavements and geometric elements against the applicable codes and contract requirements, and issues observations for resolution. Proof checking reduces the risk of structural deficiency, rework and disputes, and is frequently mandated by authorities for major structures.',
-        deliverables: [
-          'Proof checking observations',
-          'Design compliance certificate',
-          'Reviewed drawings record',
-        ],
-      },
-      {
-        id: 'safety-audit',
-        title: 'Safety Audit',
-        description:
-          'Road safety audits at the feasibility, design, construction and pre-opening stages, and of existing roads in operation. Spine\'s auditors examine geometry, junctions, signage, markings, crash barriers, pedestrian facilities and work zone traffic management, and identify hazards with recommended corrective measures. Audits follow the approach set out in the IRC Manual on Road Safety Audit (IRC:SP:88).',
-        deliverables: [
-          'Road safety audit report',
-          'Hazard identification register',
-          'Recommended corrective measures',
-          'Compliance verification report',
-        ],
-      },
-      {
-        id: 'construction-supervision',
-        title: 'Construction Supervision',
-        description:
-          'Supervision of construction on behalf of the authority as Authority\'s Engineer for EPC contracts or Independent Engineer for PPP concessions. Spine reviews and approves contractor submissions, inspects works and materials testing, monitors progress against milestones, certifies payments and completion, and reports on quality and safety. The role requires impartial application of the contract between authority and contractor.',
-        deliverables: [
-          'Monthly progress reports',
-          'Quality assurance and inspection records',
-          'Payment and milestone certificates',
-          'Completion certificates',
-        ],
-      },
-    ],
-    faqs: [
-      {
-        q: 'What is the role of an Independent Engineer on a PPP highway project?',
-        a: 'An Independent Engineer is an impartial technical consultant appointed under the concession agreement to monitor the project on behalf of both the authority and the concessionaire. The Independent Engineer reviews designs, inspects construction, monitors progress, certifies milestones and completion, and during operations reports on compliance with maintenance obligations. Lenders also rely on these certifications.',
-      },
-      {
-        q: 'How is an Authority\'s Engineer different from an Independent Engineer?',
-        a: 'An Authority\'s Engineer supervises EPC contracts, while an Independent Engineer is appointed for PPP concessions such as BOT and HAM. Both review designs, inspect works and certify progress, but the Authority\'s Engineer administers an EPC contract on the authority\'s behalf, whereas the Independent Engineer acts impartially between authority and concessionaire under the concession agreement.',
-      },
-      {
-        q: 'What does a detailed project report include?',
-        a: 'A detailed project report includes the surveys, engineering design, cost estimates and implementation plan required to sanction and procure a project. Typical contents are topographic, geotechnical and traffic surveys, alignment and pavement design, structures, drainage, bill of quantities, land acquisition and utility shifting plans, environmental and social assessment, and an economic and financial analysis.',
-      },
-      {
-        q: 'When should a road safety audit be carried out?',
-        a: 'A road safety audit should be carried out at several stages: feasibility, preliminary and detailed design, during construction, before opening to traffic, and periodically on existing roads. Early audits are the most cost-effective because design changes are cheaper before construction. Pre-opening and operational audits identify hazards that emerge once the road carries real traffic.',
       },
     ],
   },

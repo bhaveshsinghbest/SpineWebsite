@@ -59,10 +59,34 @@ async function ensureAdminPanelDefaults() {
   return added;
 }
 
+/**
+ * Puts back the seeded team photos (uploads/public/team-<slug>.jpg) that are still in use but missing from the
+ * upload folder, e.g. on a host without a persistent disk, where the folder is emptied on every restart.
+ * Writes files only; never changes the database or a photo uploaded in the Admin Panel.
+ */
+async function restoreSeedTeamPhotos() {
+  const site = await load('site.ts');
+  const inUse = new Set((await db().select({ url: s.teamMembers.photoUrl }).from(s.teamMembers)).map((r) => r.url));
+  const restored: string[] = [];
+  for (const l of site.leaders as { slug: string; photo?: string }[]) {
+    if (!l.photo) continue;
+    const storedName = `team-${l.slug}.jpg`;
+    if (!inUse.has(`/uploads/${storedName}`)) continue;
+    const target = path.join(env.publicUploadDir, storedName);
+    if (await fs.stat(target).then(() => true, () => false)) continue;
+    await fs.mkdir(env.publicUploadDir, { recursive: true });
+    await fs.copyFile(path.join(SEEDS, 'media', 'team', path.basename(l.photo)), target);
+    restored.push(storedName);
+  }
+  return restored;
+}
+
 const [{ n }] = await db().select({ n: count() }).from(s.siteContent);
 if (n > 0 && !force) {
   const revised = await applyContentRevisions();
   if (revised.length) console.log(`Applied content revisions: ${revised.join(', ')}.`);
+  const photos = await restoreSeedTeamPhotos();
+  if (photos.length) console.log(`Restored ${photos.length} team photo(s) missing from the upload folder.`);
   const added = await ensureAdminPanelDefaults();
   console.log(added.length ? `Added Admin Panel defaults: ${added.join(', ')}.` : 'Admin Panel defaults already present.');
   console.log('Website content already present — nothing else to do. Use `npm run db:seed -- --force` to replace it with the seed content.');

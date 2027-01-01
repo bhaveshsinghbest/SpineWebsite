@@ -1,0 +1,27 @@
+// Bootstrap generates about 3,600 utility classes; the website and admin templates use under 400 of them.
+// This file drops the utility groups that no template uses and the breakpoint variants (-sm-, -md-, …)
+// of groups that are only used without one. It roughly halves the global stylesheet.
+//
+// To use a removed utility again, delete its name from $unused-utilities. To use a breakpoint variant
+// (e.g. mt-lg-4), delete the group's name from $no-breakpoint-variants.
+@use 'sass:map';
+
+$unused-utilities: (
+  'align', 'flex', 'order', 'object-fit', 'user-select', 'pointer-events', 'z-index', 'font-family', 'font-style',
+  'word-wrap', 'gradient', 'top', 'bottom', 'start', 'end', 'translate-middle', 'border-end', 'border-width', 'border-color',
+  'border-opacity', 'subtle-border-color', 'subtle-background-color', 'text-color', 'text-opacity', 'bg-opacity',
+  'link-opacity', 'link-offset', 'link-underline', 'link-underline-opacity', 'focus-ring', 'overflow-y',
+  'rounded-top', 'rounded-end', 'rounded-bottom', 'rounded-start', 'margin-y', 'padding-end',
+  'max-width', 'max-height', 'viewport-width', 'viewport-height', 'min-viewport-width', 'min-viewport-height',
+);
+@each $key in $unused-utilities {
+  $utilities: map.remove($utilities, $key);
+}
+
+$no-breakpoint-variants: (
+  'margin', 'margin-x', 'margin-top', 'margin-end', 'margin-bottom', 'margin-start', 'padding-start',
+  'gap', 'row-gap', 'float', 'align-content', 'align-self', 'flex-wrap', 'flex-grow', 'flex-shrink', 'text-align',
+);
+@each $key in $no-breakpoint-variants {
+  $utilities: map.set($utilities, $key, 'responsive', false);
+}

@@ -37,6 +37,9 @@
   height: 1em;
   overflow: hidden;
 }
+// The public site loads the icon font without blocking the first paint; until it is ready, the ligature
+// names (e.g. "arrow_forward") would show in the fallback font, so the glyphs are hidden.
+html:not(.icons-ready) app-public-layout .icon { color: transparent; }
 
 // ---- Card ----
 .card {

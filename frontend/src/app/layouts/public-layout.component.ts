@@ -59,9 +59,13 @@ export class PublicLayoutComponent {
       const href = iconFontUrl(s?.icons ?? []);
       let link = this.doc.getElementById('icon-font') as HTMLLinkElement | null;
       if (!link) {
+        // Loaded without blocking the first paint (media="print" until it arrives). Icons stay invisible until
+        // then (.icon rule in styles/_components.scss), and their 1em box keeps the layout from shifting.
         link = this.doc.createElement('link');
         link.id = 'icon-font';
         link.rel = 'stylesheet';
+        link.media = 'print';
+        link.setAttribute('onload', "this.media='all';document.documentElement.classList.add('icons-ready')");
         this.doc.head.appendChild(link);
       }
       if (link.getAttribute('href') !== href) link.setAttribute('href', href);

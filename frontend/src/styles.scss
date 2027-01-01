@@ -1,4 +1,5 @@
 // Global stylesheet for the public website: Bootstrap 5 (configured with the brand tokens) + brand components.
+// Only the Bootstrap parts the templates use are imported (the admin panel adds its own in styles/admin.scss).
 @import 'bootstrap/scss/functions';
 @import 'styles/variables';
 @import 'bootstrap/scss/variables';
@@ -6,13 +7,23 @@
 @import 'bootstrap/scss/maps';
 @import 'bootstrap/scss/mixins';
 @import 'bootstrap/scss/utilities';
+@import 'styles/utilities-trim';
 
 @import 'bootstrap/scss/root';
 @import 'bootstrap/scss/reboot';
 @import 'bootstrap/scss/grid';
-@import 'bootstrap/scss/forms';
+@import 'bootstrap/scss/forms/labels';
+@import 'bootstrap/scss/forms/form-text';
+@import 'bootstrap/scss/forms/form-control';
+@import 'bootstrap/scss/forms/form-select';
+@import 'bootstrap/scss/forms/form-check';
+@import 'bootstrap/scss/forms/input-group';
+@import 'bootstrap/scss/forms/validation';
 @import 'bootstrap/scss/buttons';
-@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/helpers/color-bg';
+@import 'bootstrap/scss/helpers/position';
+@import 'bootstrap/scss/helpers/visually-hidden';
+@import 'bootstrap/scss/helpers/text-truncation';
 @import 'bootstrap/scss/utilities/api';
 
 @import 'styles/base';

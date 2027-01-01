@@ -15,7 +15,7 @@ import { aboutLinks, sectorLinks, serviceLinks } from './navigation';
         <div class="grid gap-12 border-bottom border-white-10 pb-12">
           <div class="g-col-12 g-col-lg-4 stack-5">
             <a routerLink="/" class="footer-brand d-flex align-items-center gap-3" [attr.aria-label]="site().company.name + ' — home'">
-              <img [src]="site().company.logoWhiteUrl || '/assets/brand/logo-white.png'" alt="" class="logo" [class.as-is]="!!site().company.logoWhiteUrl" width="264" height="99" loading="lazy" />
+              <img [src]="site().company.logoWhiteUrl || '/assets/brand/logo-white.webp'" alt="" class="logo" [class.as-is]="!!site().company.logoWhiteUrl" width="264" height="99" loading="lazy" />
             </a>
             <p class="mw-sm fs-small text-periwinkle-90">{{ site().footer?.about || site().company.description }}</p>
             <address class="stack-2 fs-small">

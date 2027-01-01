@@ -24,6 +24,11 @@ export function createApp() {
     logger,
     autoLogging: { ignore: (req) => req.url === '/api/health' },
     customLogLevel: (_req, res, err) => (err || res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'warn' : 'info'),
+    // One compact line per request (not every request and response header), without secrets.
+    serializers: {
+      req: (req) => ({ id: req.id, method: req.method, url: req.url, ip: req.remoteAddress, userAgent: req.headers['user-agent'] }),
+      res: (res) => ({ statusCode: res.statusCode }),
+    },
   }));
   // The API returns JSON only, so its own CSP is fully locked down. The website's CSP is set by the Angular server.
   app.use(helmet({

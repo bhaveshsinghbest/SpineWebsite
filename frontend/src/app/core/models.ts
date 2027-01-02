@@ -47,7 +47,23 @@ export interface Article {
   faqs: Faq[];
 }
 
-export interface Leader { slug: string; name: string; role: string; photo?: string; credentials?: string; focus: string[]; bio: string[] }
+export interface Leader {
+  slug: string;
+  name: string;
+  role: string;
+  photo?: string;
+  credentials?: string;
+  /** Short experience label, e.g. "20+ years". */
+  experience?: string;
+  qualifications?: string[];
+  /** Areas of expertise. */
+  focus: string[];
+  /** One-page introduction shown in the expanded profile card; empty means the biography is shown instead. */
+  introduction?: string[];
+  /** Professional background. */
+  bio: string[];
+  linkedin?: string;
+}
 export interface Office { city: string; region: string; lines: string[]; postalCode: string | null; headOffice: boolean }
 export interface Stat { label: string; value: string; unit: string; note: string }
 export interface IconCard { icon: string; title: string; text: string }

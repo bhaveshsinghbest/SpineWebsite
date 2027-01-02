@@ -80,7 +80,9 @@ export function getSite() {
 }
 
 const toLeader = (m: typeof s.teamMembers.$inferSelect) => ({
-  slug: m.slug, name: m.name, role: m.role, photo: m.photoUrl ?? undefined, credentials: m.credentials ?? undefined, focus: m.focus, bio: m.bio,
+  slug: m.slug, name: m.name, role: m.role, photo: m.photoUrl ?? undefined, credentials: m.credentials ?? undefined,
+  experience: m.experience ?? undefined, qualifications: m.qualifications, focus: m.focus, introduction: m.introduction, bio: m.bio,
+  linkedin: m.linkedinUrl ?? undefined,
 });
 
 async function faqsFor(column: 'practiceId' | 'sectorId' | 'articleId', ids: number[]) {

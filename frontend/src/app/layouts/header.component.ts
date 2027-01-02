@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, computed, inject, input, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -42,6 +42,10 @@ export class HeaderComponent {
   private primaryNav = viewChild<ElementRef<HTMLElement>>('primaryNav');
 
   // ---- Desktop dropdowns: at most one open at a time ----
+  /** Menus with more items than this are shown in two columns. */
+  readonly twoColumnsAfter = 6;
+  /** Rows of a two-column menu. */
+  rows = (n: number) => Math.ceil(n / 2);
   /** The href of the top-level item whose dropdown is open. */
   readonly openMenu = signal<string | null>(null);
   /** Pointer type of the last press inside the menu bar ('mouse', 'touch' or 'pen'). */
@@ -80,6 +84,23 @@ export class HeaderComponent {
       this.setOpen(false);
       this.closeMenu();
     });
+    // Keep an open dropdown inside the window (a wide menu near the right edge shifts left).
+    afterRenderEffect(() => {
+      const href = this.openMenu();
+      if (href) this.fitPanel(href);
+    });
+  }
+
+  private fitPanel(href: string) {
+    const item = this.primaryNav()?.nativeElement.querySelector<HTMLElement>(`a[data-menu="${CSS.escape(href)}"]`)?.closest('.nav-item');
+    const panel = item?.querySelector<HTMLElement>('.dropdown-panel');
+    if (!panel) return;
+    panel.style.setProperty('--dx', '0px');
+    const r = panel.getBoundingClientRect();
+    const right = this.doc.documentElement.clientWidth - 16;
+    let dx = r.right > right ? right - r.right : 0;
+    if (r.left + dx < 16) dx = 16 - r.left;
+    if (dx) panel.style.setProperty('--dx', `${Math.round(dx)}px`);
   }
 
   private currentPath() {

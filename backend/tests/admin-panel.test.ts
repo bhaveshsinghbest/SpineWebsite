@@ -182,6 +182,69 @@ describe('projects', () => {
   });
 });
 
+describe('team members', () => {
+  const member = {
+    slug: 'asha-verma', name: 'Asha Verma', role: 'Director – Transaction Advisory', photoUrl: '/uploads/team-asha.webp',
+    credentials: 'CA (ICAI) · 18+ years in PPP advisory', experience: '18+ years', qualifications: ['Chartered Accountant (ICAI)', 'MBA'],
+    focus: ['PPP structuring', 'Bid process management'], introduction: ['Asha leads the firm’s transaction advisory mandates.'],
+    bio: ['Before joining the firm she advised state agencies on PPP projects.'], linkedinUrl: 'https://www.linkedin.com/in/asha-verma',
+    status: 'draft', sortOrder: 3,
+  };
+  const leader = async (slug: string) => ((await request(app).get('/api/site')).body.leaders as { slug: string }[]).find((l) => l.slug === slug) as Record<string, unknown> | undefined;
+
+  it('creates, edits and deletes profiles, and the website shows each change at once', async () => {
+    const admin = await signIn();
+    const created = await admin.post('/api/admin/team').set(XHR).send(member);
+    expect(created.status).toBe(201);
+    expect(created.body).toMatchObject({ experience: '18+ years', qualifications: ['Chartered Accountant (ICAI)', 'MBA'], linkedinUrl: member.linkedinUrl });
+    // Drafts stay hidden.
+    expect(await leader('asha-verma')).toBeUndefined();
+    expect((await request(app).get('/api/team/asha-verma')).status).toBe(404);
+
+    await admin.patch(`/api/admin/team/${created.body.id}/status`).set(XHR).send({ status: 'published' });
+    expect(await leader('asha-verma')).toMatchObject({
+      name: 'Asha Verma', role: 'Director – Transaction Advisory', photo: '/uploads/team-asha.webp', experience: '18+ years',
+      qualifications: ['Chartered Accountant (ICAI)', 'MBA'], focus: ['PPP structuring', 'Bid process management'],
+      introduction: ['Asha leads the firm’s transaction advisory mandates.'], bio: ['Before joining the firm she advised state agencies on PPP projects.'],
+      linkedin: 'https://www.linkedin.com/in/asha-verma',
+    });
+
+    // Remove the photo and the LinkedIn link (the Admin Panel sends emptied fields as null), rewrite the introduction.
+    const updated = await admin.put(`/api/admin/team/${created.body.id}`).set(XHR).send({
+      ...member, status: 'published', photoUrl: null, role: 'Partner', introduction: ['New introduction.', 'Second paragraph.'], linkedinUrl: null,
+    });
+    expect(updated.status).toBe(200);
+    const shown = await leader('asha-verma');
+    expect(shown).toMatchObject({ role: 'Partner', introduction: ['New introduction.', 'Second paragraph.'] });
+    expect(shown!.photo).toBeUndefined();
+    expect(shown!.linkedin).toBeUndefined();
+    expect((await request(app).get('/api/team/asha-verma')).body.role).toBe('Partner');
+
+    expect((await admin.delete(`/api/admin/team/${created.body.id}`).set(XHR)).status).toBe(204);
+    expect(await leader('asha-verma')).toBeUndefined();
+    expect((await admin.get(`/api/admin/team/${created.body.id}`)).status).toBe(404);
+
+    await settle();
+    const log = (await audit()).filter((a) => a.entity === 'team');
+    expect(log.map((a) => a.action)).toEqual(expect.arrayContaining(['create', 'publish', 'update', 'delete']));
+  });
+
+  it('validates profiles and requires a signed-in administrator', async () => {
+    const admin = await signIn();
+    const bad = await admin.post('/api/admin/team').set(XHR).send({
+      ...member, slug: 'bad-profile', linkedinUrl: 'http://linkedin.com/in/x', photoUrl: 'javascript:alert(1)',
+      qualifications: Array.from({ length: 21 }, (_, i) => `Qualification ${i}`), experience: 'x'.repeat(61),
+    });
+    expect(bad.status).toBe(400);
+    expect(Object.keys(bad.body.error.details)).toEqual(expect.arrayContaining(['linkedinUrl', 'photoUrl', 'qualifications', 'experience']));
+    expect((await admin.post('/api/admin/team').set(XHR).send({ ...member, slug: 'no-name', name: '' })).body.error.details.name).toBeTruthy();
+    // Text is stored as plain text.
+    const clean = await admin.post('/api/admin/team').set(XHR).send({ ...member, slug: 'clean-text', introduction: ['<b>Bold</b> claim<script>x</script>'] });
+    expect(clean.body.introduction[0]).not.toMatch(/[<>]/);
+    expect((await request(app).post('/api/admin/team').set(XHR).send(member)).status).toBe(401);
+  });
+});
+
 describe('announcements and news', () => {
   it('shows published items, hides drafts and archived items, and publishes scheduled items when due', async () => {
     const admin = await signIn();

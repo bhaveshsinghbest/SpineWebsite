@@ -43,10 +43,11 @@ export interface Office {
   headOffice?: boolean;
 }
 
-/** Corporate office and Mumbai branch office, as listed in the company profile. */
+/** The three official offices (January 2027), in the firm's order. New Delhi remains the corporate office. */
 export const offices: Office[] = [
-  { city: 'New Delhi', region: 'Delhi', lines: ['D-21, Corporate Park', 'Dwarka'], postalCode: '110077', headOffice: true },
-  { city: 'Mumbai', region: 'Maharashtra', lines: ['1103, The Summit Business Bay – Omkar', 'Andheri-Kurla Road, Gundavali', 'Andheri East'], postalCode: '400093' },
+  { city: 'Patna', region: 'Bihar', lines: ['407, GV Mall', 'Ram Charitra Singh Path Crossing', 'Sri Krishna Puri, Boring Chauraha'], postalCode: '800001' },
+  { city: 'Mumbai', region: 'Maharashtra', lines: ['506, 5th Floor, B-Wing, 3903', 'Kohinoor Square', 'Dadar West'], postalCode: '400028' },
+  { city: 'New Delhi', region: 'Delhi', lines: ['401, D21 Corporate Park', 'Sector 21', 'Dwarka'], postalCode: '110077', headOffice: true },
 ];
 
 export const headOffice = offices.find((o) => o.headOffice)!;
@@ -179,6 +180,8 @@ export const leaders: (Leader & { photoUrl?: string; draft?: boolean })[] = [
     role: 'IAS (Retd.)',
     photoUrl: '/assets/team/op-mishra.webp',
     credentials: '30+ years in government infrastructure advisory',
+    experience: '30+ years',
+    qualifications: ['Indian Administrative Service (Retd.)'],
     focus: ['Government infrastructure advisory'],
     bio: ['O.P. Mishra is a retired officer of the Indian Administrative Service with more than 30 years of experience in government infrastructure advisory.'],
   },
@@ -188,6 +191,8 @@ export const leaders: (Leader & { photoUrl?: string; draft?: boolean })[] = [
     role: 'Co-founder & Managing Director',
     photo: '/images/team/sanjeet-kumar.jpg',
     credentials: 'Finance expert · MBA · 16+ years in finance structuring and project finance',
+    experience: '16+ years',
+    qualifications: ['MBA'],
     focus: ['Firm strategy & governance', 'Finance structuring', 'Project finance'],
     bio: [
       'Sanjeet Kumar co-founded Spine Advisory and, as Managing Director, leads the firm’s strategy, governance and senior client relationships.',
@@ -200,6 +205,8 @@ export const leaders: (Leader & { photoUrl?: string; draft?: boolean })[] = [
     role: 'Co-founder & Chief Executive Officer',
     photo: '/images/team/sujeet-kumar.jpg',
     credentials: 'PPP policy & finance · IIM Lucknow · 16+ years with Deloitte and Feedback Infra',
+    experience: '16+ years',
+    qualifications: ['Alumnus, IIM Lucknow'],
     focus: ['PPP policy & finance', 'Transaction advisory & PPP structuring', 'Delivery excellence'],
     bio: [
       'Sujeet Kumar is a co-founder of Spine Advisory and its Chief Executive Officer. An alumnus of IIM Lucknow, he has more than 16 years of experience in PPP policy and finance, including with Deloitte and with Feedback Infra.',
@@ -212,6 +219,8 @@ export const leaders: (Leader & { photoUrl?: string; draft?: boolean })[] = [
     role: 'Finance & Transport Expert',
     photoUrl: '/assets/team/dinesh-singh.webp',
     credentials: 'CA (ICAI) and MBA · 20+ years in project finance',
+    experience: '20+ years',
+    qualifications: ['Chartered Accountant (ICAI)', 'MBA'],
     focus: ['Project finance', 'Transport'],
     bio: ['Dinesh Singh is a Chartered Accountant (ICAI) and MBA with more than 20 years of experience in project finance.'],
   },
@@ -221,6 +230,8 @@ export const leaders: (Leader & { photoUrl?: string; draft?: boolean })[] = [
     role: 'Infrastructure Finance',
     photoUrl: '/assets/team/surendra-chopra.webp',
     credentials: 'ICAI · 20+ years in PPP advisory, financial modelling and project structuring',
+    experience: '20+ years',
+    qualifications: ['Chartered Accountant (ICAI)'],
     focus: ['PPP advisory', 'Financial modelling', 'Project structuring'],
     bio: ['Surendra Chopra is a Chartered Accountant (ICAI) with more than 20 years of experience in PPP advisory, financial modelling and project structuring.'],
   },
@@ -230,6 +241,8 @@ export const leaders: (Leader & { photoUrl?: string; draft?: boolean })[] = [
     role: 'Transport Planning',
     photoUrl: '/assets/team/vimlesh-kumar.webp',
     credentials: 'M.Tech · 22+ years in quantity surveying, DPRs and multi-modal integration',
+    experience: '22+ years',
+    qualifications: ['M.Tech'],
     focus: ['Quantity surveying', 'Detailed project reports', 'Multi-modal integration'],
     bio: ['Vimlesh Kumar holds an M.Tech and has more than 22 years of experience in quantity surveying, detailed project reports (DPRs) and multi-modal integration.'],
   },
@@ -239,6 +252,7 @@ export const leaders: (Leader & { photoUrl?: string; draft?: boolean })[] = [
     role: 'Business Development',
     photoUrl: '/assets/team/prakash-gowda.webp',
     credentials: '10+ years in strategy and transactions',
+    experience: '10+ years',
     focus: ['Business development', 'Strategy', 'Transactions'],
     bio: ['Prakash Gowda works in business development and has more than 10 years of experience in strategy and transactions.'],
   },
@@ -248,6 +262,8 @@ export const leaders: (Leader & { photoUrl?: string; draft?: boolean })[] = [
     role: 'Roadways and Transport',
     photoUrl: '/assets/team/mohit-sinha.webp',
     credentials: 'DU · 15+ years in procurement and business development',
+    experience: '15+ years',
+    qualifications: ['Delhi University'],
     focus: ['Roadways and transport', 'Procurement', 'Business development'],
     bio: ['Mohit Sinha (Delhi University) has more than 15 years of experience in procurement and business development in roadways and transport.'],
   },
@@ -257,6 +273,8 @@ export const leaders: (Leader & { photoUrl?: string; draft?: boolean })[] = [
     role: 'Chief Financial Officer',
     photo: '/images/team/sumit-chaturvedi.jpg',
     credentials: 'Real estate & finance · MBA · 15+ years in planning and structuring',
+    experience: '15+ years',
+    qualifications: ['MBA'],
     focus: ['Financial strategy & control', 'Real estate & finance', 'Planning and structuring'],
     bio: [
       'Sumit Chaturvedi is Chief Financial Officer of Spine Advisory, responsible for the firm’s finance function, financial controls and statutory compliance.',
@@ -269,6 +287,8 @@ export const leaders: (Leader & { photoUrl?: string; draft?: boolean })[] = [
     role: 'Infrastructure Finance',
     photoUrl: '/assets/team/ghulam-mohammad.webp',
     credentials: 'ICAI · 20+ years in PPP advisory, financial modelling and project structuring',
+    experience: '20+ years',
+    qualifications: ['Chartered Accountant (ICAI)'],
     focus: ['PPP advisory', 'Financial modelling', 'Project structuring'],
     bio: ['Ghulam Mohammad is a Chartered Accountant (ICAI) with more than 20 years of experience in PPP advisory, financial modelling and project structuring.'],
   },

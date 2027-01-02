@@ -193,8 +193,16 @@ export const teamMembers = pgTable('team_members', {
   role: varchar('role', { length: 160 }).notNull(),
   photoUrl: varchar('photo_url', { length: 300 }),
   credentials: varchar('credentials', { length: 200 }),
+  /** Short experience label shown on the profile card, e.g. "20+ years". */
+  experience: varchar('experience', { length: 60 }),
+  qualifications: textArray('qualifications'),
+  /** Areas of expertise. */
   focus: textArray('focus'),
+  /** One-page introduction shown when a visitor opens the profile card (falls back to the biography). */
+  introduction: textArray('introduction'),
+  /** Professional background (biography). */
   bio: textArray('bio'),
+  linkedinUrl: varchar('linkedin_url', { length: 300 }),
   sortOrder: integer('sort_order').notNull().default(0),
   status: publishStatus('status').notNull().default('published'),
   ...timestamps,

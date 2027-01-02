@@ -61,8 +61,11 @@ export function robotsTxt() {
   ].join('\n');
 }
 
-const address = (o: { lines: string[]; postalCode: string | null; city: string }) =>
-  [...o.lines, o.postalCode ? `${o.city} – ${o.postalCode}` : o.city, 'India'].join(', ');
+/** Same format as the website (frontend/src/app/core/format.ts): the state follows the city unless the city names it. */
+const address = (o: { lines: string[]; postalCode: string | null; city: string; region?: string }) => {
+  const place = o.region && !o.city.toLowerCase().includes(o.region.toLowerCase()) ? `${o.city}, ${o.region}` : o.city;
+  return [...o.lines, o.postalCode ? `${place} – ${o.postalCode}` : place, 'India'].join(', ');
+};
 
 // llms.txt (https://llmstxt.org): a plain-markdown map of the site for LLMs and answer engines.
 export function llmsTxt() {

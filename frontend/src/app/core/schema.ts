@@ -98,7 +98,7 @@ export function article(opts: { title: string; description: string; path: string
   };
 }
 
-export function person(opts: { name: string; role: string; path: string; description: string; image?: string }) {
+export function person(opts: { name: string; role: string; path: string; description: string; image?: string; sameAs?: string }) {
   return {
     '@type': 'Person',
     name: opts.name,
@@ -107,6 +107,7 @@ export function person(opts: { name: string; role: string; path: string; descrip
     url: abs(opts.path),
     worksFor: { '@id': ORG_ID },
     ...(opts.image ? { image: abs(opts.image) } : {}),
+    ...(opts.sameAs ? { sameAs: [opts.sameAs] } : {}),
   };
 }
 

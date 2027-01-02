@@ -13,7 +13,8 @@ import { IconComponent } from '../../shared/icon.component';
 import { MOTION } from '../../shared/motion.directives';
 import { PageBase, PageFallbackComponent } from '../../shared/page-base';
 import { SectionHeaderComponent } from '../../shared/section-header.component';
-import { ClientBarComponent, FaqSectionComponent, LeaderPortraitComponent, OfficeGridComponent } from '../../shared/sections';
+import { ClientBarComponent, FaqSectionComponent, OfficeGridComponent } from '../../shared/sections';
+import { TeamGridComponent } from '../../shared/team.components';
 import { AnnouncementCardComponent, ProjectCardComponent } from '../../shared/content-cards';
 
 export interface HomeData {
@@ -28,7 +29,7 @@ export interface HomeData {
   selector: 'app-home-page',
   imports: [
     RouterLink, IconComponent, BannerImageComponent, SectionHeaderComponent, SectorCardComponent, PracticeCardComponent, ArticleCardComponent,
-    TestimonialCardComponent, ProjectCardComponent, AnnouncementCardComponent, ClientBarComponent, LeaderPortraitComponent, FaqSectionComponent, OfficeGridComponent, BriefingFormComponent,
+    TestimonialCardComponent, ProjectCardComponent, AnnouncementCardComponent, ClientBarComponent, TeamGridComponent, FaqSectionComponent, OfficeGridComponent, BriefingFormComponent,
     PageFallbackComponent, ...MOTION,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -86,6 +87,8 @@ export class HomePage extends PageBase<HomeData> {
       { icon: 'call', label: 'Contact Us', text: 'Get in touch', href: '/contact' },
     ];
   });
+  /** The first eight team members (Admin Panel order); the Team page lists everyone. */
+  readonly homeLeaders = computed(() => this.ok()?.site.leaders.slice(0, 8) ?? []);
   readonly faqs = computed<Faq[]>(() => {
     const p = this.ok();
     return p ? homeFaqs(p.site, p.data.practices.length) : [];

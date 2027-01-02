@@ -243,15 +243,7 @@
         <app-section-header [eyebrow]="sec('team').eyebrow" [title]="sec('team').title" [lead]="sec('team').lead" />
         <a routerLink="/about/team" class="link-arrow flex-shrink-0">Meet the team <span icon="arrow_forward" [size]="16"></span></a>
       </div>
-      <div class="grid gap-6 keep-col-gap" revealGroup>
-        @for (l of p.site.leaders.slice(0, 8); track l.slug) {
-          <a [routerLink]="'/about/team/' + l.slug" class="group g-col-6 g-col-lg-3 d-block">
-            <div class="overflow-hidden rounded"><app-leader-portrait [leader]="l" class="gh-zoom-sm" /></div>
-            <h3 class="mt-4 fw-semibold text-ink gh-text-cobalt fs-md-h3">{{ l.name }}</h3>
-            <p class="fs-small text-muted">{{ l.role }}</p>
-          </a>
-        }
-      </div>
+      <app-team-grid [leaders]="homeLeaders()" [fullWidth]="true" />
     </div>
   </section>
 
@@ -322,7 +314,7 @@
     <div class="wrap grid gap-12 align-items-start">
       <div class="g-col-12 g-col-lg-5 stack-8">
         <app-section-header [eyebrow]="sec('consultation').eyebrow" [title]="sec('consultation').title" [lead]="sec('consultation').lead" />
-        <app-office-grid [offices]="p.site.offices" />
+        <app-office-grid [offices]="p.site.offices" [maxCols]="2" [entity]="p.site.company.legalName" />
         <p class="d-flex flex-wrap align-items-center column-gap-5 row-gap-2 fs-small text-ink-2">
           <span class="d-flex align-items-center gap-2"><span icon="mail" [size]="18" class="text-cobalt"></span><a class="hover-cobalt" [href]="'mailto:' + p.site.company.email">{{ p.site.company.email }}</a></span>
           <span class="d-flex align-items-center gap-2"><span icon="call" [size]="18" class="text-cobalt"></span><a class="hover-cobalt" [href]="'tel:' + p.site.company.phoneLandlineHref">{{ p.site.company.phoneLandline }}</a></span>

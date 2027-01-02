@@ -100,6 +100,13 @@ export interface Leader {
   /** Path under /public, e.g. /images/team/sanjeet-kumar.jpg. Leave undefined until a real photo exists. */
   photo?: string;
   credentials?: string;
+  /** Short experience label, e.g. "20+ years". */
+  experience?: string;
+  qualifications?: string[];
+  /** Areas of expertise. */
   focus: string[];
+  /** One-page introduction for the profile card; empty shows the biography. */
+  introduction?: string[];
   bio: string[];
+  linkedin?: string;
 }

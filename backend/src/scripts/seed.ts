@@ -185,7 +185,9 @@ await db().transaction(async (tx) => {
       photoUrl = `/uploads/${storedName}`;
     }
     await tx.insert(s.teamMembers).values({
-      slug: l.slug, name: l.name, role: l.role, photoUrl, credentials: l.credentials ?? null, focus: l.focus, bio: l.bio, sortOrder: i, status: l.draft ? 'draft' : 'published',
+      slug: l.slug, name: l.name, role: l.role, photoUrl, credentials: l.credentials ?? null,
+      experience: l.experience ?? null, qualifications: l.qualifications ?? [], focus: l.focus, introduction: l.introduction ?? [], bio: l.bio,
+      linkedinUrl: l.linkedin ?? null, sortOrder: i, status: l.draft ? 'draft' : 'published',
     });
   }
 

@@ -68,18 +68,25 @@ export class CtaBandComponent {
   readonly phoneHref = input<string | undefined>();
 }
 
-/** The firm's offices. `tone="dark"` on navy backgrounds (footer). */
+/**
+ * The firm's offices. `tone="dark"` on navy backgrounds (footer). `maxCols` caps the offices per row on desktops
+ * (4 across the full page width, 3 in a wide column, 2 in a narrow one); on tablets two per row, and an odd last
+ * office spans the row so no empty cell is left.
+ */
 @Component({
   selector: 'app-office-grid',
   imports: [IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ul class="tile-grid offices" [class.on-dark]="dark()" [class.cols-lg-4]="cols4()">
+    <ul class="tile-grid offices" [class.on-dark]="dark()" [class.lg-3]="lgCols() === 3" [class.lg-4]="lgCols() === 4">
       @for (o of offices(); track o.city) {
         <li class="d-flex flex-column p-5" [class.bg-navy]="dark()" [class.bg-white]="!dark()">
           <p class="eyebrow" [class.text-amber-soft]="dark()" [class.text-cobalt]="!dark()">{{ o.headOffice ? 'Corporate office' : 'Branch office' }}</p>
           <p class="mt-1 font-serif fs-h3 fw-semibold" [class.text-white]="dark()" [class.text-ink]="!dark()">{{ o.city }}</p>
-          <p class="mt-1 flex-1 fs-small" [class.text-periwinkle-90]="dark()" [class.text-muted]="!dark()">{{ o.lines.length ? address(o) : o.region + ', India' }}</p>
+          <address class="mt-1 flex-1 fs-small" [class.text-periwinkle-90]="dark()" [class.text-muted]="!dark()">
+            @if (entity() && o.lines.length) { <span class="d-block fw-semibold" [class.text-white]="dark()" [class.text-ink-2]="!dark()">{{ entity() }}</span> }
+            {{ o.lines.length ? address(o) : o.region + ', India' }}
+          </address>
           @if (o.lines.length) {
             <p class="mt-3 d-flex flex-wrap gap-4 fs-small fw-semibold">
               <a [href]="maps(o)" target="_blank" rel="noopener" class="d-inline-flex align-items-center gap-1"
@@ -99,15 +106,32 @@ export class CtaBandComponent {
   styles: `
     :host { display: block; }
     .offices { grid-template-columns: minmax(0, 1fr); }
-    @media (min-width: 640px) { .offices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 1024px) { .offices.cols-lg-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 640px) {
+      .offices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .offices > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+    @media (min-width: 1024px) {
+      .offices.lg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .offices.lg-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .offices.lg-3 > li:last-child, .offices.lg-4 > li:last-child { grid-column: auto; }
+    }
     .dir-dark:hover { color: var(--c-amber-soft) !important; }
   `,
 })
 export class OfficeGridComponent {
   readonly offices = input.required<Office[]>();
   readonly tone = input<'light' | 'dark'>('light');
-  readonly cols4 = input(false);
+  /** Most offices per row on desktops (the width available to the grid decides). */
+  readonly maxCols = input<2 | 3 | 4>(3);
+  /** Company name printed above each street address (the legal name). */
+  readonly entity = input<string | undefined>();
+  readonly lgCols = computed(() => {
+    const n = this.offices().length;
+    const max = this.maxCols();
+    if (max >= 4 && n >= 4) return 4;
+    if (max >= 3 && n === 3) return 3;
+    return 2;
+  });
   readonly dark = computed(() => this.tone() === 'dark');
   address = (o: Office) => officeAddress(o);
   maps = (o: Office) => officeMapsUrl(o);

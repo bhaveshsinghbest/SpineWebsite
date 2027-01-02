@@ -5,7 +5,7 @@
 // applications, the audit log, media or administrator accounts.
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { and, eq, inArray, ne, sql } from 'drizzle-orm';
+import { and, eq, inArray, isNull, ne, sql } from 'drizzle-orm';
 import { db } from '../config/db.ts';
 import * as s from '../models/schema.ts';
 
@@ -255,7 +255,45 @@ const servicesOrder2026: Revision = {
   },
 };
 
-export const REVISIONS: Revision[] = [companyProfile2026, sectorPhotos2026, servicesOrder2026];
+/**
+ * Office addresses (January 2027): every earlier address is removed and replaced by the firm's three official
+ * offices — Patna, Mumbai and New Delhi (corporate office), in that order — from the seed file.
+ */
+const offices2027: Revision = {
+  id: '2027-01-offices',
+  summary: 'Office addresses replaced by the Patna, Mumbai and New Delhi offices',
+  async run(tx) {
+    const site = await load('site.ts');
+    await tx.delete(s.offices);
+    await tx.insert(s.offices).values(site.offices.map((o: any, i: number) => ({
+      city: o.city, region: o.region, lines: o.lines ?? [], postalCode: o.postalCode ?? null, headOffice: Boolean(o.headOffice), sortOrder: i,
+    })));
+  },
+};
+
+/**
+ * Team profiles (January 2027): the new experience and qualifications fields are filled from the seed file for
+ * existing profiles (matched by slug), only where they are still empty, so nothing entered in the Admin Panel changes.
+ */
+const teamProfiles2027: Revision = {
+  id: '2027-01-team-profiles',
+  summary: 'Experience and qualifications added to the team profiles',
+  async run(tx) {
+    const site = await load('site.ts');
+    for (const l of site.leaders as { slug: string; experience?: string; qualifications?: string[] }[]) {
+      if (l.experience) {
+        await tx.update(s.teamMembers).set({ experience: l.experience })
+          .where(and(eq(s.teamMembers.slug, l.slug), isNull(s.teamMembers.experience)));
+      }
+      if (l.qualifications?.length) {
+        await tx.update(s.teamMembers).set({ qualifications: l.qualifications })
+          .where(and(eq(s.teamMembers.slug, l.slug), sql`cardinality(${s.teamMembers.qualifications}) = 0`));
+      }
+    }
+  },
+};
+
+export const REVISIONS: Revision[] = [companyProfile2026, sectorPhotos2026, servicesOrder2026, offices2027, teamProfiles2027];
 
 async function appliedRevisions(): Promise<string[]> {
   const [row] = await db().select({ data: s.siteContent.data }).from(s.siteContent).where(eq(s.siteContent.key, REVISIONS_KEY));

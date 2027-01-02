@@ -1,7 +1,7 @@
 // Clientele, Association, Testimonials, Contact Us.
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { officeAddress } from '../../core/format';
+import { officeAddress, officesSentence } from '../../core/format';
 import type { Site, Testimonial } from '../../core/models';
 import { pageResolver } from '../../core/page-data';
 import { breadcrumbs } from '../../core/schema';
@@ -245,10 +245,10 @@ export class TestimonialsPage extends PageBase<Testimonial[]> {
           <div class="g-col-12 g-col-lg-4">
             <p class="eyebrow text-cobalt">Pan-India presence</p>
             <h2 class="mt-2 section-title">Our offices</h2>
-            <p class="mt-3 text-muted">Our corporate office in New Delhi and branch office in Mumbai serve central and state agencies across India.</p>
+            <p class="mt-3 text-muted">{{ officesLead() }}</p>
             <a routerLink="/about/footprint" class="link-arrow mt-5">Our national footprint <span icon="arrow_forward" [size]="16"></span></a>
           </div>
-          <app-office-grid [offices]="p.site.offices" class="g-col-12 g-col-lg-8" />
+          <app-office-grid [offices]="p.site.offices" [entity]="c.legalName" class="g-col-12 g-col-lg-8" />
         </div>
       </section>
     } @else { <app-page-fallback [page]="page()" /> }
@@ -261,6 +261,7 @@ export class ContactPage extends PageBase<null> {
     const head = s?.offices.find((o) => o.headOffice) ?? s?.offices[0];
     return head ? officeAddress(head) : '';
   });
+  readonly officesLead = computed(() => officesSentence(this.ok()?.site.offices ?? []));
   protected meta(site: Site) {
     return {
       title: 'Contact Us — Schedule a Briefing',

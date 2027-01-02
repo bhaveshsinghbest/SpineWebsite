@@ -35,9 +35,16 @@ export const sectorInput = z.object({
   relatedPractices: z.array(slug).default([]),
 });
 
+/** Optional https:// link (empty means none). */
+const optHttpsUrl = z.string().trim().max(300).regex(/^https:\/\/[^\s"'<>]+$/, 'Use a full https:// address').optional().nullable().or(z.literal('')).transform((v) => v || null);
+
 export const teamInput = z.object({
   slug, name: text(120), role: text(160), photoUrl: optImageUrl, credentials: optText(200),
-  focus: textList(200), bio: textList(3000), sortOrder, status: publish,
+  experience: optText(60),
+  qualifications: z.array(text(300)).max(20, 'Up to 20 qualifications').default([]),
+  focus: z.array(text(200)).max(20, 'Up to 20 areas of expertise').default([]),
+  introduction: z.array(text(3000)).max(12, 'Up to 12 paragraphs').default([]),
+  bio: textList(3000), linkedinUrl: optHttpsUrl, sortOrder, status: publish,
 });
 
 export const clientInput = z.object({

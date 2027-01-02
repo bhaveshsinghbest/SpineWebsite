@@ -29,6 +29,13 @@
       "when": 1798279306224,
       "tag": "0003_company_profile_update",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798869463207,
+      "tag": "0004_team_profiles",
+      "breakpoints": true
     }
   ]
 }

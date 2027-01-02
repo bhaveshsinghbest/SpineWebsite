@@ -8,7 +8,7 @@ export const UI_ICONS = [
   'lock', 'chevron_right', 'format_quote', 'lightbulb', 'calendar_today', 'link', 'download', 'hub',
   'travel_explore', 'account_tree', 'help', 'flag', 'visibility', 'upload_file', 'work', 'school', 'favorite',
   'account_balance', 'engineering', 'insights', 'factory', 'handshake', 'verified_user', 'refresh', 'error',
-  'map', 'search', 'straighten', 'assignment_ind', 'category',
+  'map', 'search', 'straighten', 'assignment_ind', 'category', 'chevron_left',
 ];
 
 export function iconFontUrl(contentIcons: string[] = []): string {

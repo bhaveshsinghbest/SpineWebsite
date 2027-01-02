@@ -218,3 +218,7 @@ th.sortable[aria-sort] .sort-icon { opacity: 1; color: $cobalt; }
   strong { color: $ink; }
   &:hover { background: #e7ecf2; color: $navy; }
 }
+
+// Photo thumbnails in admin lists (e.g. Team).
+.admin-shell .list-thumb { width: 2.5rem; height: 3.125rem; object-fit: cover; object-position: top; }
+.admin-shell span.list-thumb .icon { font-size: 20px; }

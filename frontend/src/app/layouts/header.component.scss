@@ -58,7 +58,8 @@
    dropdown is open at a time and it never stays open after a link is chosen or the pointer has left. */
 .dropdown-panel {
   position: absolute;
-  left: 0;
+  /* --dx is set by the component when the menu would run past the right edge of the window. */
+  left: var(--dx, 0px);
   top: 100%;
   padding-top: 0.5rem; /* bridge between the item and the menu, so moving down to it keeps it open */
   visibility: hidden;
@@ -74,7 +75,24 @@
   .nav-link-spine::after { transform: scaleX(1); }
   .chevron { transform: rotate(180deg); color: var(--c-navy); }
 }
-.dropdown-list { min-width: 20rem; }
+.dropdown-list {
+  min-width: 20rem;
+  /* The header is fixed, so a menu taller than the window could never be scrolled into view: cap it and let it scroll. */
+  max-height: calc(100vh - var(--header-h) - 1.25rem);
+  max-height: calc(100dvh - var(--header-h) - 1.25rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Two columns, filled top to bottom (so the Tab order matches the reading order). */
+.dropdown-list.cols-2 {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows, 5), auto);
+  grid-template-columns: repeat(2, minmax(15rem, 1fr));
+  column-gap: 0.25rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+}
 .dropdown-link {
   color: var(--c-ink-2);
   &:hover, &.current { background: var(--c-mist); color: var(--c-navy); }

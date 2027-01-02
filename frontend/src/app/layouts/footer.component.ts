@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import type { Site } from '../core/models';
 import { IconComponent } from '../shared/icon.component';
 import { OfficeGridComponent } from '../shared/sections';
+import { SocialLinksComponent } from '../shared/social-links.component';
 import { aboutLinks, sectorLinks, serviceLinks } from './navigation';
 
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink, IconComponent, OfficeGridComponent],
+  imports: [RouterLink, IconComponent, OfficeGridComponent, SocialLinksComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <footer class="navy-field text-periwinkle">
@@ -22,10 +23,11 @@ import { aboutLinks, sectorLinks, serviceLinks } from './navigation';
               <p class="d-flex align-items-center gap-2"><span icon="mail" [size]="16" class="text-amber-soft"></span><a class="hover-white" [href]="'mailto:' + site().company.email">{{ site().company.email }}</a></p>
               <p class="d-flex align-items-center gap-2"><span icon="call" [size]="16" class="text-amber-soft"></span><a class="hover-white" [href]="'tel:' + site().company.phoneLandlineHref">{{ site().company.phoneLandline }}</a></p>
             </address>
-            @if (social().length) {
-              <p class="d-flex gap-4 fs-small">
-                @for (s of social(); track s.label) { <a class="hover-white" [href]="s.href" rel="noopener noreferrer" target="_blank">{{ s.label }}</a> }
-              </p>
+            @if (hasSocial()) {
+              <div class="stack-3">
+                <p class="eyebrow text-white">Follow us</p>
+                <app-social-links [company]="site().company" tone="dark" />
+              </div>
             }
           </div>
           <!-- Phones: a 1rem column gap (eleven 2rem gaps are wider than a 360px screen and made the page scroll sideways). -->
@@ -42,7 +44,7 @@ import { aboutLinks, sectorLinks, serviceLinks } from './navigation';
         </div>
         <div class="border-bottom border-white-10 py-10">
           <h2 class="eyebrow mb-4 text-white">Our offices</h2>
-          <app-office-grid [offices]="site().offices" tone="dark" [cols4]="site().offices.length > 2" />
+          <app-office-grid [offices]="site().offices" tone="dark" [maxCols]="4" [entity]="site().company.legalName" />
         </div>
         <div class="d-flex flex-column align-items-start justify-content-between gap-4 pt-8 fs-small text-periwinkle-80 flex-md-row align-items-md-center">
           <div class="stack-1">
@@ -76,13 +78,8 @@ export class FooterComponent {
     const custom = this.site().footer?.copyright;
     return custom ? custom.replace(/{year}/g, String(this.year)) : `© ${this.year} ${this.site().company.legalName}. All rights reserved.`;
   });
-  readonly social = computed(() =>
-    [
-      { label: 'LinkedIn', href: this.site().company.social?.linkedin }, { label: 'X', href: this.site().company.social?.x },
-      { label: 'Facebook', href: this.site().company.social?.facebook }, { label: 'Instagram', href: this.site().company.social?.instagram },
-      { label: 'YouTube', href: this.site().company.social?.youtube },
-    ].filter((s) => !!s.href) as { label: string; href: string }[],
-  );
+  /** Social media links are set in Admin Panel → Website Settings → Company information; empty ones are not shown. */
+  readonly hasSocial = computed(() => Object.values(this.site().company.social ?? {}).some(Boolean));
   readonly cols = computed(() => {
     const s = this.site();
     return [

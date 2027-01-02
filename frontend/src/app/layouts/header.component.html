@@ -22,8 +22,9 @@
                     [attr.aria-controls]="'nav-menu-' + i" [attr.aria-label]="m.label + ' menu'" (click)="toggleMenu(m.href, $event)">
               <span icon="expand_more" [size]="16" class="chevron"></span>
             </button>
+            <!-- Long menus (Sectors) use two columns, read top to bottom, so every item fits on laptop screens. -->
             <div class="dropdown-panel" [id]="'nav-menu-' + i">
-              <ul class="card dropdown-list p-2 shadow-overlay">
+              <ul class="card dropdown-list p-2 shadow-overlay" [class.cols-2]="m.children.length > twoColumnsAfter" [style.--rows]="rows(m.children.length)">
                 @for (l of m.children; track l.href) {
                   <li>
                     <a [routerLink]="l.href" class="dropdown-link d-flex align-items-center gap-3 rounded px-3 py-2h fs-sm" (click)="linkClicked(m.href)"

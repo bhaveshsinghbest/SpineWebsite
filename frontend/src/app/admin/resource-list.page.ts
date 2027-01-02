@@ -71,17 +71,21 @@ import { ADMIN_UI, ConfirmService, ToastService, cleanQuery, type SortState } fr
               } @else {
                 @for (row of result()?.data; track row['id']) {
                   <tr [class.opacity-50]="busyId() === row['id']">
-                    @for (col of c.columns; track col.key; let first = $first) {
+                    @for (col of c.columns; track col.key) {
                       @let v = col.value ? col.value(row) : row[col.key];
-                      <td>
+                      <td [class.py-1]="col.kind === 'image'">
                         @switch (col.kind) {
                           @case ('status') { <app-status [value]="$any(v)" /> }
                           @case ('date') { <span class="text-nowrap">{{ v ? ($any(v) | date: 'd MMM y') : '—' }}</span> }
                           @case ('datetime') { <span class="text-nowrap">{{ v ? ($any(v) | date: 'd MMM y, HH:mm') : '—' }}</span> }
                           @case ('bool') { {{ v ? 'Yes' : '—' }} }
                           @case ('count') { <span class="badge text-bg-light border">{{ v ?? 0 }}</span> }
+                          @case ('image') {
+                            @if (v) { <img [src]="v" alt="" class="rounded border bg-white list-thumb" loading="lazy" /> }
+                            @else { <span class="list-thumb rounded border bg-light d-inline-flex align-items-center justify-content-center text-muted" title="No photo"><span class="icon" aria-hidden="true">person</span></span> }
+                          }
                           @default {
-                            @if (first) { <a [routerLink]="[base(), row['id']]" class="fw-semibold">{{ v }}</a> }
+                            @if (col.key === linkKey()) { <a [routerLink]="[base(), row['id']]" class="fw-semibold">{{ v }}</a> }
                             @else { {{ v ?? '—' }} }
                           }
                         }
@@ -131,6 +135,8 @@ export class ResourceListPage {
   readonly String = String;
   readonly cfg = computed(() => resourceByName(this.resource()));
   readonly base = computed(() => this.basePath() ?? `/admin/content/r/${this.resource()}`);
+  /** The column whose value links to the edit page: the first plain-text column (not a photo or status). */
+  readonly linkKey = computed(() => this.cfg()?.columns.find((col) => !col.kind)?.key ?? this.cfg()?.columns[0]?.key);
 
   readonly qInput = signal('');
   readonly q = signal('');

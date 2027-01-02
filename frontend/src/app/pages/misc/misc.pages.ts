@@ -84,7 +84,6 @@ export class FaqPage extends PageBase<FaqGroup[]> {
       <app-page-hero eyebrow="Legal" title="Privacy Policy" [crumbs]="crumbs" />
       <section class="py-16">
         <div class="wrap prose-spine mw-3xl">
-          <p><strong>Draft — to be reviewed by the firm’s legal counsel before publication.</strong></p>
           <p>{{ c.legalName }} (“Spine Advisory”, “we”) respects the privacy of visitors to this website. This policy explains what personal data we collect, why we collect it and how it is protected, in line with the Digital Personal Data Protection Act, 2023 and other applicable Indian law.</p>
           <p><strong>Information we collect.</strong> When you submit the briefing form or write to us, we collect the details you provide: your name, designation, organisation, contact details and a description of your requirement. We do not use advertising trackers on this website.</p>
           <p><strong>Job applications.</strong> When you apply through the Careers page, we collect your name, contact details, location, qualifications, experience, any message you include and your CV. We use this only to assess your application, contact you about the role and, if you applied for future opportunities, about suitable openings. Applications are accessible only to the people involved in recruitment.</p>

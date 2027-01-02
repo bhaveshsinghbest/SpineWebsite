@@ -1,7 +1,7 @@
 // About Us: Overview, Mission, Vision, Team (and individual team profiles).
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { joinAnd, officeAddress, pad2 } from '../../core/format';
+import { joinAnd, officeAddress, officesSentence, pad2 } from '../../core/format';
 import type { Faq, Leader, Site } from '../../core/models';
 import { pageResolver } from '../../core/page-data';
 import { breadcrumbs, faqPage, person } from '../../core/schema';
@@ -12,6 +12,8 @@ import { PageBase, PageFallbackComponent } from '../../shared/page-base';
 import { PageHeroComponent } from '../../shared/page-hero.component';
 import { SectionHeaderComponent } from '../../shared/section-header.component';
 import { CtaBandComponent, FaqSectionComponent, LeaderPortraitComponent, OfficeGridComponent, SubNavComponent } from '../../shared/sections';
+import { SocialIconComponent } from '../../shared/social-links.component';
+import { TeamGridComponent } from '../../shared/team.components';
 
 const SHARED = [RouterLink, IconComponent, PageHeroComponent, SubNavComponent, SectionHeaderComponent, CtaBandComponent, PageFallbackComponent, ...MOTION];
 const about = { name: 'About Us', href: '/about/' };
@@ -96,10 +98,10 @@ function overviewFaqs(site: Site): Faq[] {
       <section class="py-20">
         <div class="wrap grid gap-10">
           <div class="g-col-12 g-col-lg-4">
-            <app-section-header eyebrow="Pan-India presence" [title]="officesTitle()" lead="Our corporate office in New Delhi and branch office in Mumbai serve central and state agencies across India." />
+            <app-section-header eyebrow="Pan-India presence" [title]="officesTitle()" [lead]="officesLead()" />
             <a routerLink="/about/footprint" class="link-arrow mt-6">Our national footprint <span icon="arrow_forward" [size]="16"></span></a>
           </div>
-          <app-office-grid [offices]="p.site.offices" class="g-col-12 g-col-lg-8" />
+          <app-office-grid [offices]="p.site.offices" [entity]="p.site.company.legalName" class="g-col-12 g-col-lg-8" />
         </div>
       </section>
 
@@ -127,6 +129,7 @@ export class AboutOverviewPage extends PageBase<null> {
     const cities = this.ok()?.site.offices.map((o) => o.city) ?? [];
     return cities.length ? `Offices in ${joinAnd(cities)}` : 'Our offices';
   });
+  readonly officesLead = computed(() => officesSentence(this.ok()?.site.offices ?? []));
   protected meta(site: Site) {
     return {
       title: 'About Us — Company Overview',
@@ -296,7 +299,7 @@ export class AboutVisionPage extends PageBase<null> {
 
 @Component({
   selector: 'app-about-team-page',
-  imports: [...SHARED, LeaderPortraitComponent],
+  imports: [...SHARED, TeamGridComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (ok(); as p) {
@@ -304,23 +307,15 @@ export class AboutVisionPage extends PageBase<null> {
         lead="Every Spine Advisory mandate is led personally by a member of the leadership team, with direct access for clients throughout the engagement." [crumbs]="crumbs" />
       <app-sub-nav [links]="links" label="About Us" />
 
-      <section class="py-20">
-        <div class="wrap stack-12">
-          <app-section-header eyebrow="Leadership" title="The people behind the firm" lead="Select a profile to read more about each leader’s role and areas of focus." />
-          <ul class="grid gap-6" revealGroup>
-            @for (l of p.site.leaders; track l.slug; let i = $index) {
-              <li class="g-col-12 g-col-sm-6 g-col-lg-3">
-                <a [routerLink]="'/about/team/' + l.slug" class="card card-interactive group d-block overflow-hidden h-100">
-                  <div class="overflow-hidden"><app-leader-portrait [leader]="l" [eager]="i < 2" [square]="true" class="gh-zoom-sm" /></div>
-                  <div class="member-body p-5">
-                    <h2 class="card-title gh-text-cobalt">{{ l.name }}</h2>
-                    <p class="mt-1 fs-small fw-medium text-muted">{{ l.role }}</p>
-                    <span class="mt-4 d-inline-flex align-items-center gap-1 fs-sm fw-semibold text-cobalt gh-gap-2">View profile <span icon="arrow_forward" [size]="16"></span></span>
-                  </div>
-                </a>
-              </li>
-            }
-          </ul>
+      <section class="team-section py-20" aria-labelledby="team-heading">
+        <div class="wrap">
+          <div class="team-intro" reveal>
+            <p class="eyebrow text-cobalt">Our people</p>
+            <h2 id="team-heading" class="team-title font-serif">Meet the team that gives <em>shape</em> to our clients’ dreams</h2>
+            <span class="title-rule" aria-hidden="true"></span>
+            <p class="team-lead">Engineers, economists and finance professionals who personally lead every Spine Advisory mandate. Select a profile to read a one-page introduction.</p>
+          </div>
+          <app-team-grid [leaders]="p.site.leaders" [eagerCount]="4" class="mt-12" />
         </div>
       </section>
 
@@ -338,8 +333,12 @@ export class AboutVisionPage extends PageBase<null> {
     } @else { <app-page-fallback [page]="page()" /> }
   `,
   styles: `
-    .member-body { border-top: 3px solid transparent; transition: border-color 150ms ease; }
-    .group:hover .member-body { border-top-color: var(--c-amber); }
+    .team-section { background: radial-gradient(70rem 26rem at 50% 0%, #fff 0%, rgb(255 255 255 / 0) 70%), linear-gradient(180deg, #f5f7fa 0%, var(--c-canvas) 100%); }
+    .team-intro { max-width: 46rem; margin-inline: auto; text-align: center; }
+    .team-title { margin-top: 0.75rem; font-size: clamp(2.125rem, 1.35rem + 2.9vw, 3.5rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; color: var(--c-ink); text-wrap: balance; }
+    .team-title em { font-style: italic; font-weight: 400; color: var(--c-cobalt); }
+    .title-rule { display: block; width: 3.5rem; height: 3px; margin: 1.5rem auto 0; border-radius: 3px; background: var(--c-amber); }
+    .team-lead { margin-top: 1.25rem; font-size: 1.0625rem; line-height: 1.65; color: var(--c-muted); text-wrap: pretty; }
   `,
 })
 export class AboutTeamPage extends PageBase<null> {
@@ -349,7 +348,7 @@ export class AboutTeamPage extends PageBase<null> {
     return {
       title: 'Our Team — Leadership',
       description: `Meet the Spine Advisory team: ${site.leaders.map((l) => `${l.name}, ${l.role}`).join('; ')}.`,
-      schema: [breadcrumbs(this.crumbs), ...site.leaders.map((l) => person({ name: l.name, role: l.role, path: `/about/team/${l.slug}/`, description: l.bio[0] ?? l.role, image: l.photo }))],
+      schema: [breadcrumbs(this.crumbs), ...site.leaders.map((l) => person({ name: l.name, role: l.role, path: `/about/team/${l.slug}/`, description: l.introduction?.[0] ?? l.bio[0] ?? l.role, image: l.photo, sameAs: l.linkedin }))],
     };
   }
 }
@@ -357,7 +356,7 @@ export class AboutTeamPage extends PageBase<null> {
 
 @Component({
   selector: 'app-team-member-page',
-  imports: [...SHARED, LeaderPortraitComponent],
+  imports: [...SHARED, LeaderPortraitComponent, SocialIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (ok(); as p) {
@@ -366,17 +365,46 @@ export class AboutTeamPage extends PageBase<null> {
         <div class="wrap grid gap-12">
           <div class="g-col-12 g-col-md-4">
             <app-leader-portrait [leader]="p.data" [eager]="true" />
-            <div class="card mt-6 p-6">
-              <p class="eyebrow text-muted">Areas of focus</p>
-              <ul class="mt-3 stack-2">
-                @for (f of p.data.focus; track f) { <li class="d-flex align-items-start gap-2 fs-small text-ink-2"><span icon="check_circle" [size]="16" class="mt-0h text-cobalt"></span>{{ f }}</li> }
-              </ul>
-              <a routerLink="/contact" class="btn btn-primary mt-6 w-100">Request a meeting</a>
+            <div class="card mt-6 p-6 stack-6">
+              @if (p.data.experience) {
+                <div>
+                  <p class="eyebrow text-muted">Experience</p>
+                  <p class="mt-2 d-flex align-items-center gap-2 fw-semibold text-ink"><span icon="work" [size]="18" class="text-cobalt"></span>{{ p.data.experience }}</p>
+                </div>
+              }
+              @if (p.data.qualifications?.length) {
+                <div>
+                  <p class="eyebrow text-muted">Qualifications</p>
+                  <ul class="mt-3 stack-2">
+                    @for (q of p.data.qualifications; track q) { <li class="d-flex align-items-start gap-2 fs-small text-ink-2"><span icon="school" [size]="16" class="mt-0h text-cobalt"></span>{{ q }}</li> }
+                  </ul>
+                </div>
+              }
+              @if (p.data.focus.length) {
+                <div>
+                  <p class="eyebrow text-muted">Areas of expertise</p>
+                  <ul class="mt-3 stack-2">
+                    @for (f of p.data.focus; track f) { <li class="d-flex align-items-start gap-2 fs-small text-ink-2"><span icon="check_circle" [size]="16" class="mt-0h text-cobalt"></span>{{ f }}</li> }
+                  </ul>
+                </div>
+              }
+              <div class="stack-2">
+                <a routerLink="/contact" class="btn btn-primary w-100">Request a meeting</a>
+                @if (p.data.linkedin) {
+                  <a [href]="p.data.linkedin" target="_blank" rel="noopener noreferrer" class="btn btn-outline w-100"><app-social-icon network="linkedin" [size]="16" /> LinkedIn profile</a>
+                }
+              </div>
             </div>
           </div>
           <article class="g-col-12 g-col-md-8">
             <p class="eyebrow text-cobalt">Profile</p>
             <h2 class="mt-2 serif-h1">About {{ firstName() }}</h2>
+            @if (p.data.introduction?.length) {
+              <div class="prose-spine mt-6">
+                @for (para of p.data.introduction; track $index) { <p>{{ para }}</p> }
+              </div>
+              @if (p.data.bio.length) { <h3 class="mt-10 serif-h2">Professional background</h3> }
+            }
             <div class="prose-spine mt-6">
               @for (para of p.data.bio; track $index) { <p>{{ para }}</p> }
             </div>
@@ -415,10 +443,10 @@ export class TeamMemberPage extends PageBase<Leader> {
     const path = `/about/team/${l.slug}/`;
     return {
       title: `${l.name} — ${l.role}`,
-      description: `${l.name} is ${l.role} of ${site.company.name}. ${l.bio[0] ?? ''}`.slice(0, 155),
+      description: `${l.name} is ${l.role} of ${site.company.name}. ${l.introduction?.[0] ?? l.bio[0] ?? ''}`.slice(0, 155),
       type: 'profile' as const,
       image: l.photo,
-      schema: [breadcrumbs(this.crumbs()), { ...person({ name: l.name, role: l.role, path, description: l.bio.join(' '), image: l.photo }), knowsAbout: l.focus }],
+      schema: [breadcrumbs(this.crumbs()), { ...person({ name: l.name, role: l.role, path, description: [...(l.introduction ?? []), ...l.bio].join(' ') || l.role, image: l.photo, sameAs: l.linkedin }), knowsAbout: l.focus }],
     };
   }
 }

@@ -8,7 +8,7 @@ import type { LookupKey } from './lookups.service';
 export interface Column {
   key: string;
   label: string;
-  kind?: 'status' | 'date' | 'datetime' | 'bool' | 'count';
+  kind?: 'status' | 'date' | 'datetime' | 'bool' | 'count' | 'image';
   /** Sort key accepted by the API (?sort=). */
   sort?: string;
   /** Computed cell value (defaults to row[key]). */
@@ -131,19 +131,29 @@ export const RESOURCES: ResourceConfig[] = [
   },
   {
     name: 'team', label: 'Team', singular: 'team member', permission: 'content', icon: 'groups',
-    description: 'Leadership profiles shown on About Us → Team.',
-    columns: [{ key: 'name', label: 'Name', sort: 'name' }, { key: 'role', label: 'Designation', sort: 'role' }, { key: 'sortOrder', label: 'Order', sort: 'sortOrder' }, { key: 'status', label: 'Status', kind: 'status', sort: 'status' }],
+    description: 'Team member cards on About Us → Team and the homepage. Visitors click a card to open the member’s one-page introduction.',
+    columns: [
+      { key: 'photoUrl', label: 'Photo', kind: 'image' }, { key: 'name', label: 'Name', sort: 'name' }, { key: 'role', label: 'Designation', sort: 'role' },
+      { key: 'experience', label: 'Experience' }, { key: 'sortOrder', label: 'Order', sort: 'sortOrder' }, { key: 'status', label: 'Status', kind: 'status', sort: 'status' },
+    ],
     statuses: published, slugFrom: 'name', defaults: { status: 'published', sortOrder: 0 }, quickActions: publishActions(),
     publicUrl: (r) => (r['status'] === 'published' ? `/about/team/${r['slug']}/` : null),
     fields: [
       { key: 'name', label: 'Name', type: 'text', required: true, max: 120 },
-      { key: 'slug', label: 'URL slug', type: 'slug', required: true, max: 100 },
-      { key: 'role', label: 'Designation', type: 'text', required: true, max: 160 },
-      { key: 'credentials', label: 'Credentials line', type: 'text', max: 200 },
-      { key: 'photoUrl', label: 'Photo (4:5 portrait)', type: 'image' },
+      { key: 'slug', label: 'URL slug', type: 'slug', required: true, max: 100, hint: 'Full profile page: /about/team/<slug>/' },
+      { key: 'role', label: 'Designation', type: 'text', required: true, max: 160, hint: 'Shown on the card, e.g. "Chief Financial Officer".' },
+      { key: 'experience', label: 'Experience', type: 'text', max: 60, placeholder: 'e.g. 20+ years', hint: 'Keep it short: shown large on the profile card.' },
+      { key: 'credentials', label: 'Credentials line', type: 'text', max: 200, wide: true, hint: 'One line under the name, e.g. "CA (ICAI) and MBA · 20+ years in project finance".' },
+      { key: 'photoUrl', label: 'Profile photograph', type: 'image', hint: 'Portrait, 4:5 (e.g. 800 × 1000 px) with the face in the upper half. Without a photo the card shows the initials.' },
+      { key: 'linkedinUrl', label: 'LinkedIn profile (optional)', type: 'url', max: 300, placeholder: 'https://www.linkedin.com/in/…' },
       status, sortOrder,
-      { key: 'focus', label: 'Areas of focus', type: 'list', itemLabel: 'area' },
-      { key: 'bio', label: 'Biography', type: 'list', itemLabel: 'paragraph', multiline: true },
+      {
+        key: 'introduction', label: 'One-page introduction', type: 'list', itemLabel: 'paragraph', multiline: true,
+        hint: 'Opens when a visitor clicks the card. One to four short paragraphs introducing the person. Leave empty to show the professional background instead.',
+      },
+      { key: 'bio', label: 'Professional background (biography)', type: 'list', itemLabel: 'paragraph', multiline: true, hint: 'Career history and roles. Also shown on the full profile page.' },
+      { key: 'focus', label: 'Areas of expertise', type: 'list', itemLabel: 'area' },
+      { key: 'qualifications', label: 'Qualifications', type: 'list', itemLabel: 'qualification', hint: 'e.g. "Chartered Accountant (ICAI)", "MBA, IIM Lucknow".' },
     ],
   },
   {
